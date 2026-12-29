@@ -1,0 +1,67 @@
+=== M14 Track C: Real Multi-Node Rust-Flink Standalone Cluster (1xJM + 2xTM) ===
+Timestamp: 2026-12-28 06:47:54 PST
+Minimal Resource Config: 1 thread/process (tokio current_thread), 1 slot/TM (2 slots total), heartbeat.interval=250ms, heartbeat.timeout=2000ms
+Reserved Ports: JM REST=18081, JM RPC=16123, TM1 RPC=16124, TM2 RPC=16125
+
+=== 1. Start JM + 2xTM ===
+Started JM PID=3361810
+Started TM1 (tm-1) PID=3361817, TM2 (tm-2) PID=3361818
+
+=== 2. Verify /overview & /taskmanagers (2 Real TMs Registered) ===
+$ curl -s http://127.0.0.1:18081/overview
+{"taskmanagers":2,"slots-total":2,"slots-available":2,"jobs-running":0,"jobs-finished":0,"jobs-cancelled":0,"jobs-failed":0,"flink-version":"0.1.0"}
+$ curl -s http://127.0.0.1:18081/taskmanagers
+{"taskmanagers":[{"id":"tm-1"},{"id":"tm-2"}]}
+
+=== 3. Submit Job 1 via REST POST /jobs (parallelism=1, checkpoint=800ms) ===
+POST /jobs -> {"job_id":"cf112649ebca416ab088dbe1fef21190","status":"RUNNING"}
+
+=== 4. Query Job 1 Status, Periodic Checkpoints & Capture Live Web UI Screenshot ===
+$ curl -s http://127.0.0.1:18081/jobs/cf112649ebca416ab088dbe1fef21190
+{"jid":"cf112649ebca416ab088dbe1fef21190","name":"m14-track-c-live-job","state":"RUNNING","start-time":1798469274255,"end-time":-1,"duration":1838,"vertices":[{"id":"5b5a05d440b0490b9325a3e445d90677","name":"source","status":"RUNNING","parallelism":1},{"id":"6fff891fbea544bbaa25f90f32dded06","name":"sink","status":"RUNNING","parallelism":1}]}
+$ curl -s http://127.0.0.1:18081/jobs/cf112649ebca416ab088dbe1fef21190/checkpoints
+{"counts":{"total":2,"completed":2,"in_progress":0,"failed":0,"restored":0},"latest":{"completed":{"id":2,"status":"COMPLETED","is_savepoint":false,"external_path":"/tmp/m14-data/cluster_pyflink/checkpoints/cf112649ebca416ab088dbe1fef21190/chk-2"},"savepoint":null},"history":[{"id":2,"status":"COMPLETED","is_savepoint":false,"external_path":"/tmp/m14-data/cluster_pyflink/checkpoints/cf112649ebca416ab088dbe1fef21190/chk-2"},{"id":1,"status":"COMPLETED","is_savepoint":false,"external_path":null}]}
+-rw-r--r-- 1 box box 73K Dec 28 06:47 /workspace/rust-flink/docs/reports/m14-evidence/screenshots/track_c_rust_flink_webui_overview.png
+
+=== 5. Trigger Real Savepoint & Verify Persisted Checkpoint/Savepoint Files ===
+POST /jobs/cf112649ebca416ab088dbe1fef21190/savepoints -> {"request-id":"b770dc9ed9d14ad8a27a8d26b1521927","checkpoint-id":4,"location":"/tmp/m14-data/cluster_pyflink/savepoints/savepoint-4-18f572475d670d2f-334c12-6","status":"COMPLETED"}
+--- Persisted files under /tmp/m14-data/cluster_pyflink/checkpoints and /tmp/m14-data/cluster_pyflink/savepoints ---
+-rw-r--r-- 1 box box  48 Dec 28 06:47 /tmp/m14-data/cluster_pyflink/checkpoints/cf112649ebca416ab088dbe1fef21190/_index
+-rw-r--r-- 1 box box 309 Dec 28 06:47 /tmp/m14-data/cluster_pyflink/checkpoints/cf112649ebca416ab088dbe1fef21190/chk-2/_metadata
+-rw-r--r-- 1 box box 310 Dec 28 06:47 /tmp/m14-data/cluster_pyflink/checkpoints/cf112649ebca416ab088dbe1fef21190/chk-3/_metadata
+-rw-r--r-- 1 box box 307 Dec 28 06:47 /tmp/m14-data/cluster_pyflink/savepoints/savepoint-4-18f572475d670d2f-334c12-6/_metadata
+
+=== 6. Real Fault Injection: kill -9 on TM1 (tm-1, PID=3361817) ===
+$ kill -9 3361817
+Waiting 3.2s for JM heartbeat timeout (2000ms) & automatic failover onto tm-2...
+$ curl -s http://127.0.0.1:18081/overview
+{"taskmanagers":1,"slots-total":1,"slots-available":0,"jobs-running":1,"jobs-finished":0,"jobs-cancelled":0,"jobs-failed":0,"flink-version":"0.1.0"}
+$ curl -s http://127.0.0.1:18081/taskmanagers
+{"taskmanagers":[{"id":"tm-2"}]}
+$ curl -s http://127.0.0.1:18081/taskmanagers/tm-2/log
+1798469280302 TaskManager tm-2 registered, 0 of 1 slots free
+
+$ curl -s http://127.0.0.1:18081/jobs/cf112649ebca416ab088dbe1fef21190
+{"jid":"cf112649ebca416ab088dbe1fef21190","name":"m14-track-c-live-job","state":"RUNNING","start-time":1798469274255,"end-time":-1,"duration":6055,"vertices":[{"id":"5b5a05d440b0490b9325a3e445d90677","name":"source","status":"RUNNING","parallelism":1},{"id":"6fff891fbea544bbaa25f90f32dded06","name":"sink","status":"RUNNING","parallelism":1}]}
+$ curl -s http://127.0.0.1:18081/jobs/cf112649ebca416ab088dbe1fef21190/checkpoints
+{"counts":{"total":5,"completed":5,"in_progress":0,"failed":0,"restored":1},"latest":{"completed":{"id":8,"status":"COMPLETED","is_savepoint":false,"external_path":"/tmp/m14-data/cluster_pyflink/checkpoints/cf112649ebca416ab088dbe1fef21190/chk-8"},"savepoint":{"id":4,"status":"COMPLETED","is_savepoint":true,"external_path":"/tmp/m14-data/cluster_pyflink/savepoints/savepoint-4-18f572475d670d2f-334c12-6"}},"history":[{"id":8,"status":"COMPLETED","is_savepoint":false,"external_path":"/tmp/m14-data/cluster_pyflink/checkpoints/cf112649ebca416ab088dbe1fef21190/chk-8"},{"id":4,"status":"COMPLETED","is_savepoint":true,"external_path":"/tmp/m14-data/cluster_pyflink/savepoints/savepoint-4-18f572475d670d2f-334c12-6"},{"id":3,"status":"COMPLETED","is_savepoint":false,"external_path":null},{"id":2,"status":"COMPLETED","is_savepoint":false,"external_path":null},{"id":1,"status":"COMPLETED","is_savepoint":false,"external_path":null}]}
+
+=== 7. Cancel Job 1 & Restore Job 2 from Savepoint on Surviving TM (tm-2) ===
+$ curl -s -X PATCH http://127.0.0.1:18081/jobs/cf112649ebca416ab088dbe1fef21190?mode=cancel
+{}
+POST /jobs (restore from savepoint) -> {"job_id":"2ecf3d4aecbc4de3a348d78ecbd53ce5","status":"RUNNING"}
+$ curl -s http://127.0.0.1:18081/jobs/2ecf3d4aecbc4de3a348d78ecbd53ce5
+{"jid":"2ecf3d4aecbc4de3a348d78ecbd53ce5","name":"m14-track-c-restored-job","state":"FINISHED","start-time":1798469280842,"end-time":1798469283197,"duration":2355,"vertices":[{"id":"9d5729607c004c91a0ee69a22abc4a94","name":"source","status":"FINISHED","parallelism":1},{"id":"1b3f50428be74bfb9d1acadfb3cd768a","name":"sink","status":"FINISHED","parallelism":1}]}
+$ curl -s http://127.0.0.1:18081/overview
+{"taskmanagers":1,"slots-total":1,"slots-available":1,"jobs-running":0,"jobs-finished":1,"jobs-cancelled":1,"jobs-failed":0,"flink-version":"0.1.0"}
+
+=== 8. JobManager Log ===
+2026-12-28T14:47:54.205608Z  INFO flink_cluster: Flink JobManager ready role=JobManager rpc=127.0.0.1:16123 rest=127.0.0.1:18081
+2026-12-28T14:47:57.548678Z  WARN flink_cluster::rest::job_submit_handler: periodic checkpoint failed job=cf112649ebca416ab088dbe1fef21190 result=Ok(Err(RhError { code: Network, message: "RPC peer disconnected", source: None }))
+2026-12-28T14:47:58.367022Z  WARN flink_cluster::rest::job_submit_handler: periodic checkpoint failed job=cf112649ebca416ab088dbe1fef21190 result=Ok(Err(RhError { code: Network, message: "RPC peer disconnected", source: None }))
+2026-12-28T14:47:59.184571Z  WARN flink_cluster::rest::job_submit_handler: periodic checkpoint failed job=cf112649ebca416ab088dbe1fef21190 result=Ok(Err(RhError { code: Network, message: "RPC peer disconnected", source: None }))
+
+=== 9. Cleanup: Stopping all JM/TM processes & cleaning temp data ===
+OK: 0 residual flink-jobmanager/flink-taskmanager processes
+OK: ports 18081, 16123, 16124, 16125 all released
+OK: cleaned /tmp/m14-data/cluster_pyflink

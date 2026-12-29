@@ -1,0 +1,26 @@
+# Rust / Cargo build outputs
+/target/
+**/target/
+**/.*-target/
+**/*.rs.bk
+
+# Local downloaded toolchains & reference binaries (not tracked in Git)
+/tools/jdk/
+/tools/flink-2.0.0/
+/tools/flink-jvm-bridge/build/
+/tools/flink-jvm-bridge/out/
+/tools/flink-jvm-bridge/*.class
+
+# Large compiled doc bundles (publish via GitHub Releases; rebuild with scripts/build_product_docs.py)
+/docs/reports/*.chm
+/docs/reports/rust-flink-product-docs.html
+
+# OS / Editor / Temp files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.tmp

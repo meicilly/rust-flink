@@ -1,0 +1,185 @@
+=== M17 Track 2 — Step 4b: Real Apache Hadoop 3.4.3 (WebHDFS + YARN REST v1 + Native hrpc v9 TOKEN/TLS) ===
+Timestamp: 2026-12-28 22:34:05 PST
+
+$ hadoop version
+Hadoop 3.4.3
+Source code repository https://github.com/apache/hadoop.git -r 9d50c6884666e794e45102260a4017bb31802e1b
+Compiled by stevel on 2026-02-13T14:23Z
+Compiled on platform linux-x86_64
+Compiled with protoc 3.23.4
+From source with checksum 2331238c4c2929e66645316a32a8613
+This command was run using /opt/m14-services/hadoop/share/hadoop/common/hadoop-common-3.4.3.jar
+
+=== Daemon PIDs & Heap ===
+hadoop-box-datanode pid=15538 rss=207484KB -XX:ActiveProcessorCount=2 -Xmx256m -Xms128m 
+hadoop-box-namenode pid=15424 rss=246532KB -XX:ActiveProcessorCount=2 -Xmx256m -Xms128m 
+hadoop-box-nodemanager pid=15771 rss=236168KB -XX:ActiveProcessorCount=2 -Xmx256m -Xms128m 
+hadoop-box-resourcemanager pid=15654 rss=259232KB -XX:ActiveProcessorCount=2 -Xmx256m -Xms128m 
+
+=== Readiness ===
+2026-12-29T06:34:04.523015+00:00
+GET http://127.0.0.1:19870/webhdfs/v1/?op=GETFILESTATUS HTTP 200
+{'FileStatus': {'accessTime': 0, 'blockSize': 0, 'childrenNum': 0, 'fileId': 16385, 'group': 'supergroup', 'length': 0, 'modificationTime': 0, 'owner': 'box', 'pathSuffix': '', 'permission': '755', 'replication': 0, 'snapshotEnabled': True, 'storagePolicy': 0, 'type': 'DIRECTORY'}}
+GET http://127.0.0.1:19870/jmx?qry=Hadoop:service=NameNode,name=NameNodeInfo HTTP 200
+NameNode 3.4.3, r9d50c6884666e794e45102260a4017bb31802e1b Safemode=OFF liveDataNodes=1 127.0.0.1:19866 http=127.0.0.1:9864
+GET http://127.0.0.1:18088/ws/v1/cluster/info HTTP 200
+{'id': 1798526042979, 'startedOn': 1798526042979, 'state': 'STARTED', 'haState': 'ACTIVE', 'rmStateStoreName': 'org.apache.hadoop.yarn.server.resourcemanager.recovery.NullRMStateStore', 'resourceManagerVersion': '3.4.3', 'resourceManagerBuildVersion': '3.4.3 from 9d50c6884666e794e45102260a4017bb31802e1b by stevel source checksum c9603bc1c4231988d03efcad81a27cf', 'resourceManagerVersionBuiltOn': '2026-02-13T14:31Z', 'hadoopVersion': '3.4.3', 'hadoopBuildVersion': '3.4.3 from 9d50c6884666e794e45102260a4017bb31802e1b by stevel source checksum 2331238c4c2929e66645316a32a8613', 'hadoopVersionBuiltOn': '2026-02-13T14:23Z', 'haZooKeeperConnectionState': 'Could not find leader elector. Verify both HA and automatic failover are enabled.'}
+GET http://127.0.0.1:18088/ws/v1/cluster/nodes HTTP 200
+NodeManager {'version': '3.4.3', 'state': 'RUNNING', 'id': 'localhost:18041', 'nodeHTTPAddress': 'localhost:18042', 'availMemoryMB': 1024, 'availableVirtualCores': 2}
+PASS HDFS + YARN readiness
+
+=== 1. WebHDFS Read/Write/Rename/Delete/Error Semantics ===
+HadoopFileSystem NN=http://127.0.0.1:19870 root=hdfs://127.0.0.1:19000/m14-hdfs-16010
+PASS mkdirs nested + idempotent, directories=2
+PASS CREATE/OPEN 01.txt bytes=29 identical=true stat/exists/list(file)=OK mtime=1798526046925
+PASS CREATE/OPEN 02.bin bytes=512 identical=true stat/exists/list(file)=OK mtime=1798526047430
+PASS CREATE/OPEN 03-large.bin bytes=1310851 identical=true stat/exists/list(file)=OK mtime=1798526047897
+PASS list_status ["01.txt", "02.bin", "03-large.bin"]
+PASS rename_atomic cross-directory bytes=1310851 identical=true
+PASS rename_atomic NoOverwrite conflict src/dst unchanged | Io: RENAME failed with HTTP 403
+PASS rename_atomic OVERWRITE bytes=512 identical=true
+PASS delete(file), non-recursive delete(nonempty) refused | Io: DELETE failed with HTTP 403
+PASS recursive delete subtree absent
+PASS missing exists=false | Io: GETFILESTATUS failed with HTTP 404
+PASS missing exists=false | Io: OPEN failed with HTTP 404
+PASS missing exists=false | Io: LISTSTATUS failed with HTTP 404
+PASS WebHDFS all assertions
+
+=== 2. YARN Native hrpc v9 SIMPLE & Wire Protobuf Check ===
+PASS 127.0.0.1:18032 hrpc v9 SIMPLE getClusterMetrics call=0 num_node_managers=1 protobuf=[0a, 10, 08, 01, 10, 00, 18, 01, 20, 00, 28, 00, 30, 00, 38, 00, 40, 00]
+PASS 127.0.0.1:18032 hrpc v9 SIMPLE getClusterMetrics call=1 num_node_managers=1 protobuf=[0a, 10, 08, 01, 10, 00, 18, 01, 20, 00, 28, 00, 30, 00, 38, 00, 40, 00]
+getApplicationReport(missing) | Rpc: Hadoop IPC ERROR (ErrorApplication) org.apache.hadoop.yarn.exceptions.ApplicationNotFoundException: Application with id 'application_1_999999' doesn't exist in RM. Please check that the job submission was successful.
+	at org.apache.hadoop.yarn.server.resourcemanager.ClientRMService.verifyUserAccessForRMApp(ClientRMService.java:1850)
+	at org.apache.hadoop.yarn.server.resourcemanager.ClientRMService.getApplicationReport(ClientRMService.java:412)
+	at org.apache.hadoop.yarn.api.impl.pb.service.ApplicationClientProtocolPBServiceImpl.getApplicationReport(ApplicationClientProtocolPBServiceImpl.java:247)
+	at org.apache.hadoop.yarn.proto.ApplicationClientProtocol$ApplicationClientProtocolService$2.callBlockingMethod(ApplicationClientProtocol.java:615)
+	at org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:621)
+	at org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:589)
+	at org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:573)
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:1228)
+	at org.apache.hadoop.ipc.Server$RpcCall.run(Server.java:1246)
+	at org.apache.hadoop.ipc.Server$RpcCall.run(Server.java:1169)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:439)
+	at org.apache.hadoop.security.authentication.util.SubjectUtil.doAs(SubjectUtil.java:247)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1951)
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:3198)
+
+PASS 127.0.0.1:18032 getClusterMetrics on same connection after ERROR
+127.0.0.1:18030 SIMPLE registerApplicationMaster | Rpc: Hadoop IPC FATAL (FatalUnauthorized) org.apache.hadoop.security.AccessControlException: SIMPLE authentication is not enabled.  Available:[TOKEN]
+PASS AMRM SIMPLE rejection decoded
+TX 127.0.0.1:18032 preamble=[68, 72, 70, 63, 09, 00, 00] context_id=-3 len=91 call_id=0 len=106 org.apache.hadoop.yarn.api.ApplicationClientProtocolPB.getClusterMetrics proto=[]
+RX 18032 frame=46 header=27 RpcResponseHeaderProto RpcResponseHeaderProto { call_id: 0, status: Success, server_ipc_version_num: Some(9), exception_class_name: None, error_msg: None, error_detail: None, client_id: Some([109, 49, 52, 45, 114, 117, 115, 116, 45, 102, 108, 105, 110, 107, 45, 65]), retry_count: Some(0) }
+PASS 18032 status=SUCCESS getClusterMetrics protobuf=[0a, 10, 08, 01, 10, 00, 18, 01, 20, 00, 28, 00, 30, 00, 38, 00, 40, 00]
+TX 127.0.0.1:18030 preamble=[68, 72, 70, 63, 09, 00, 00] context_id=-3 len=91 call_id=0 len=138 org.apache.hadoop.yarn.api.ApplicationMasterProtocolPB.registerApplicationMaster proto=[0a, 09, 31, 32, 37, 2e, 30, 2e, 30, 2e, 31, 10, ff, ff, ff, ff, ff, ff, ff, ff, ff, 01, 1a, 00]
+RX 18030 frame=126 header=126 RpcResponseHeaderProto RpcResponseHeaderProto { call_id: 4294967295, status: Fatal, server_ipc_version_num: Some(9), exception_class_name: Some("org.apache.hadoop.security.AccessControlException"), error_msg: Some("SIMPLE authentication is not enabled.  Available:[TOKEN]"), error_detail: Some(FatalUnauthorized), client_id: Some([]), retry_count: Some(-1) }
+PASS 18030 status=FATAL exception_class_name=org.apache.hadoop.security.AccessControlException error_msg=SIMPLE authentication is not enabled.  Available:[TOKEN]
+TX 127.0.0.1:18041 preamble=[68, 72, 70, 63, 09, 00, 00] context_id=-3 len=93 call_id=0 len=111 org.apache.hadoop.yarn.api.ContainerManagementProtocolPB.getContainerStatuses proto=[]
+RX 18041 frame=126 header=126 RpcResponseHeaderProto RpcResponseHeaderProto { call_id: 4294967295, status: Fatal, server_ipc_version_num: Some(9), exception_class_name: Some("org.apache.hadoop.security.AccessControlException"), error_msg: Some("SIMPLE authentication is not enabled.  Available:[TOKEN]"), error_detail: Some(FatalUnauthorized), client_id: Some([]), retry_count: Some(-1) }
+PASS 18041 status=FATAL exception_class_name=org.apache.hadoop.security.AccessControlException error_msg=SIMPLE authentication is not enabled.  Available:[TOKEN]
+
+=== 3. YARN Real App Submit + Native AMRM/NM TOKEN Auth + Container Launch/Stop ===
+PASS HttpYarnClient GET /ws/v1/cluster/info YarnClusterInfo { id: 1798526042979, started_on: 1798526042979, state: "STARTED", ha_state: "ACTIVE", resource_manager_version: "3.4.3", hadoop_version: "3.4.3" }
+PASS GET /ws/v1/cluster/apps count=0
+GET scheduler QueueInfo { name: "default", capacity: ResourceSpec { memory_mb: 1024, vcores: 2 }, available: ResourceSpec { memory_mb: 1024, vcores: 2 } }
+PASS POST /ws/v1/cluster/apps/new-application -> application_1798526042979_0001
+PASS WebHDFS staging hdfs://127.0.0.1:19000/rust-flink-m17/.flink/application_1798526042979_0001/run.sh bytes=189 crc32=943caee0 readback=true
+PASS POST /ws/v1/cluster/apps submitted application_1798526042979_0001 managed AM=256MiB/1vcore
+GET report application_1798526042979_0001 state=Accepted queue=root.default name="Rust-Flink M14 Track A" attempt=1 diagnostics=
+PASS GET applications count=1 contains=application_1798526042979_0001
+YARN launched Rust AM id=application_1798526042979_0001 CONTAINER_ID=container_1798526042979_0001_01_000001
+HDTS token kind=YARN_AM_RM_TOKEN (value omitted)
+PASS NativeYarnAmrmClient 127.0.0.1:18030 TOKEN registerApplicationMaster application_1798526042979_0001
+PASS NativeYarnAmrmClient allocate id=container_1798526042979_0001_01_000002 node=localhost:18041 request_id=14
+PASS paired NM client localhost:18041 getContainerStatuses([]) via RM-issued NMToken
+PASS startContainers(container_1798526042979_0001_01_000002) via container launch token
+PASS getContainerStatuses(container_1798526042979_0001_01_000002) state=RUNNING
+PASS stopContainers(container_1798526042979_0001_01_000002) acknowledged
+PASS allocate completed container_1798526042979_0001_01_000002 exit=Released
+PASS native AMRM -> NM authenticated lifecycle
+GET report application_1798526042979_0001 state=Running queue=root.default name="Rust-Flink M14 Track A" attempt=1 diagnostics=
+PASS GET applications count=1 contains=application_1798526042979_0001
+PUT /ws/v1/cluster/apps/application_1798526042979_0001/state KILLED
+GET report application_1798526042979_0001 state=Killed diagnostics=Application application_1798526042979_0001 was killed by user dr.who
+PASS WebHDFS staging cleanup application_1798526042979_0001
+PASS REST application application_1798526042979_0001 KILLED (report + list)
+
+=== 4. YARN Real App Submit + NMToken Handoff + yarn_native_interop_smoke.sh ===
+PASS HttpYarnClient GET /ws/v1/cluster/info YarnClusterInfo { id: 1798526042979, started_on: 1798526042979, state: "STARTED", ha_state: "ACTIVE", resource_manager_version: "3.4.3", hadoop_version: "3.4.3" }
+PASS GET /ws/v1/cluster/apps count=1
+GET scheduler QueueInfo { name: "default", capacity: ResourceSpec { memory_mb: 1024, vcores: 2 }, available: ResourceSpec { memory_mb: 1024, vcores: 2 } }
+PASS POST /ws/v1/cluster/apps/new-application -> application_1798526042979_0002
+PASS WebHDFS staging hdfs://127.0.0.1:19000/rust-flink-m17/.flink/application_1798526042979_0002/run.sh bytes=185 crc32=0fa7645f readback=true
+PASS POST /ws/v1/cluster/apps submitted application_1798526042979_0002 managed AM=256MiB/1vcore
+GET report application_1798526042979_0002 state=Accepted queue=root.default name="Rust-Flink M14 Track A" attempt=1 diagnostics=[Mon Dec 28 22:34:13 -0800 2026] Application is Activated, waiting for resources to be assigned for AM.  Details : AM Partition = <DEFAULT_PARTITION> ; Partition Resource = <memory:1024, vCores:2> ; Queue's Absolute capacity = 100.0 % ; Queue's Absolute used capacity = 0.0 % ; Queue's Absolute max capacity = 100.0 % ; Queue's capacity (absolute resource) = <memory:1024, vCores:2> ; Queue's used capacity (absolute resource) = <memory:0, vCores:0> ; Queue's max capacity (absolute resource) = <memory:1024, vCores:2> ; 
+PASS GET applications count=2 contains=application_1798526042979_0002
+YARN launched Rust AM id=application_1798526042979_0002 CONTAINER_ID=container_1798526042979_0002_01_000001
+HDTS token kind=YARN_AM_RM_TOKEN (value omitted)
+PASS 127.0.0.1:18030 TOKEN registerApplicationMaster queue=Some("root.default") max=Some(ResourceProto { memory: Some(1024), virtual_cores: Some(2) })
+allocate response_id=1 nodes=Some(1) grants=0
+allocate response_id=2 nodes=Some(1) grants=1
+PASS apache::AllocateResponseProto.nm_tokens[0] tag=9 node=NodeIdProto { host: Some("localhost"), port: Some(18041) } kind=NMToken (value omitted)
+GET report application_1798526042979_0002 state=Running queue=root.default name="Rust-Flink M14 Track A" attempt=1 diagnostics=
+PASS GET applications count=2 contains=application_1798526042979_0002
+PASS 127.0.0.1:18041 hrpc v9 TOKEN getContainerStatuses([]) status=0 failed_requests=0
+getContainerStatuses(container_1798526042979_0002_01_999999) GetContainerStatusesResponseProto { status: [], failed_requests: [ContainerExceptionMapProto { container_id: Some(ContainerIdProto { app_id: None, app_attempt_id: Some(ApplicationAttemptIdProto { application_id: Some(ApplicationIdProto { id: Some(2), cluster_timestamp: Some(1798526042979) }), attempt_id: Some(1) }), id: Some(999999) }), exception: Some(SerializedExceptionProto { message: Some("Container container_1798526042979_0002_01_999999 is not handled by this NodeManager"), trace: Some("org.apache.hadoop.yarn.exceptions.YarnException: Container container_1798526042979_0002_01_999999 is not handled by this NodeManager\n\tat org.apache.hadoop.yarn.ipc.RPCUtil.getRemoteException(RPCUtil.java:49)\n\tat org.apache.hadoop.yarn.server.nodemanager.containermanager.ContainerManagerImpl.getContainerStatusInternal(ContainerManagerImpl.java:1558)\n\tat org.apache.hadoop.yarn.server.nodemanager.containermanager.ContainerManagerImpl.getContainerStatuses(ContainerManagerImpl.java:1532)\n\tat org.apache.hadoop.yarn.api.impl.pb.service.ContainerManagementProtocolPBServiceImpl.getContainerStatuses(ContainerManagementProtocolPBServiceImpl.java:135)\n\tat org.apache.hadoop.yarn.proto.ContainerManagementProtocol$ContainerManagementProtocolService$2.callBlockingMethod(ContainerManagementProtocol.java:249)\n\tat org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:621)\n\tat org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:589)\n\tat org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:573)\n\tat org.apache.hadoop.ipc.RPC$Server.call(RPC.java:1228)\n\tat org.apache.hadoop.ipc.Server$RpcCall.run(Server.java:1246)\n\tat org.apache.hadoop.ipc.Server$RpcCall.run(Server.java:1169)\n\tat java.base/java.security.AccessController.doPrivileged(AccessController.java:712)\n\tat java.base/javax.security.auth.Subject.doAs(Subject.java:439)\n\tat org.apache.hadoop.security.authentication.util.SubjectUtil.doAs(SubjectUtil.java:247)\n\tat org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1951)\n\tat org.apache.hadoop.ipc.Server$Handler.run(Server.java:3198)\n"), class_name: Some("org.apache.hadoop.yarn.exceptions.YarnException"), cause: None }) }] }
+PASS getContainerStatuses(unknown) failed_requests=1 class=org.apache.hadoop.yarn.exceptions.YarnException
+message=Container container_1798526042979_0002_01_999999 is not handled by this NodeManager
+PASS stopContainers([]) succeeded_requests=0 failed_requests=0
+PASS getContainerStatuses(container_1798526042979_0002_01_000001) state=RUNNING
+GET http://127.0.0.1:18088/ws/v1/cluster/info
+GET http://127.0.0.1:19870/webhdfs/v1/?op=GETFILESTATUS
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+hrpc v9 TOKEN getContainerStatuses([]) 127.0.0.1:18041
+YARN smoke OK
+PUT /ws/v1/cluster/apps/application_1798526042979_0002/state KILLED
+GET report application_1798526042979_0002 state=Killed diagnostics=Application application_1798526042979_0002 was killed by user dr.who
+PASS WebHDFS staging cleanup application_1798526042979_0002
+PASS REST application application_1798526042979_0002 KILLED (report + list)
+
+=== 5. WebHDFS & YARN TLS/HTTPS Loopback Verification ===
+   Compiling syn v3.0.12
+   Compiling serde_derive v1.0.230
+   Compiling thiserror-impl v2.0.27
+   Compiling tokio-macros v2.7.2
+   Compiling tokio v1.55.1
+   Compiling thiserror v2.0.27
+   Compiling rh-common-error v0.1.0 (/workspace/rust-flink/crates/rh-common-error)
+   Compiling serde v1.0.230
+   Compiling toml_datetime v0.6.11
+   Compiling serde_spanned v0.6.9
+   Compiling uuid v1.16.0
+   Compiling toml_edit v0.22.27
+   Compiling rh-common-fs v0.1.0 (/workspace/rust-flink/crates/rh-common-fs)
+   Compiling tokio-rustls v0.26.6
+   Compiling toml v0.8.23
+   Compiling rh-common-config v0.1.0 (/workspace/rust-flink/crates/rh-common-config)
+   Compiling flink-filesystems v0.1.0 (/workspace/rust-flink/crates/flink-filesystems)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.27s
+     Running tests/webhdfs_https_tls.rs (/tmp/flink-m17-target/debug/deps/webhdfs_https_tls-4e71f58a010f55ec)
+
+running 8 tests
+test tls_rejects_malformed_roots_incomplete_identities_and_key_mismatches ... ok
+test trusted_ca_does_not_bypass_server_name_verification ... ok
+test registry_preserves_aliases_and_rejects_plaintext_swebhdfs_endpoints ... ok
+test plaintext_redirect_requires_opt_in_and_does_not_forward_credentials ... ok
+test untrusted_namenode_and_datanode_certificates_fail_before_http ... ok
+test stalled_tls_handshake_respects_the_connect_timeout ... ok
+test swebhdfs_append_uses_mutual_tls_and_preserves_the_datanode_token ... ok
+test https_create_open_and_metadata_forward_delegation_on_both_hops ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+   Compiling flink-yarn v0.1.0 (/workspace/rust-flink/crates/flink-yarn)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.55s
+     Running tests/https.rs (/tmp/flink-m17-target/debug/deps/https-c5062d5ee971a5dd)
+
+running 5 tests
+test incomplete_or_mismatched_client_keys_fail_before_connecting ... ok
+test https_rejects_downgrade_even_to_an_explicit_http_origin ... ok
+test mutual_tls_authenticates_the_renewal_client_with_a_pem_identity ... ok
+test https_rejects_unknown_issuer_wrong_name_and_missing_client_certificate ... ok
+test https_ha_replays_put_and_refreshes_authentication_on_the_tls_hop ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

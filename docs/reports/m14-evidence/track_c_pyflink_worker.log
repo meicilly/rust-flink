@@ -1,0 +1,64 @@
+=== M14 Track C: Real PyFlink Python 3 Worker Cross-Process Verification ===
+Timestamp: 2026-12-28 06:33:37 PST
+Python: Python 3.13.5 (/usr/bin/python3)
+Minimal Resource Config: --test-threads=1, min_workers=1, max_workers=1 (pool default), TMPDIR=/tmp/m14-data/cluster_pyflink/pyflink
+Reserved PyFlink IPC Ports: 19300..19310 (verified free before run)
+
+$ TMPDIR=/tmp/m14-data/cluster_pyflink/pyflink CARGO_TARGET_DIR=/tmp/flink-m14-core-target cargo +1.85.1 test --locked -p flink-python -- --test-threads=1 tests::process tests::worker_pool tests::bindings tests::vectorized
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running unittests src/lib.rs (/tmp/flink-m14-core-target/debug/deps/flink_python-acffa6633dbb849f)
+
+running 40 tests
+test tests::bindings::datastream_filter_process_and_keyed_context_keep_changelog_and_partition_order ... ok
+test tests::bindings::datastream_invalid_plan_and_null_keys_fail_explicitly ... ok
+test tests::bindings::datastream_json_executes_map_flat_map_key_by_with_flink_routing ... ok
+test tests::bindings::table_group_by_retracts_updates_deletes_and_isolates_accumulators ... ok
+test tests::bindings::table_registry_json_udtf_and_scalar_projection_form_replayable_plan ... ok
+test tests::bindings::table_rejects_invalid_sources_registrations_and_deserialized_operations ... ok
+test tests::bindings::table_select_vectorized_projects_named_columns_and_splits_real_batches ... ok
+test tests::process::aggregate_retract_merge_isolation_and_checkpoint_across_processes ... ok
+test tests::process::aggregate_supports_global_immutable_state_and_rejects_wrong_snapshot ... ok
+test tests::process::dropping_open_or_unopened_runner_reaps_worker_and_removes_staging ... ok
+test tests::process::generator_emits_zero_one_or_many_joined_rows_with_original_kinds ... ok
+test tests::process::multi_frame_checkpoints_merge_and_replace_one_or_all_keys ... ok
+test tests::process::scalar_batches_preserve_nulls_changelog_order_and_shutdown ... ok
+test tests::process::scalar_binary_batches_split_at_frame_limit_and_stream_large_records ... ok
+test tests::process::scalar_row_input_supports_every_wire_type_and_exact_decimal ... ok
+test tests::process::serialized_scalar_runs_in_python_without_an_import ... ok
+test tests::process::table_returns_lists_tuples_iterators_and_unjoined_columns ... ok
+test tests::process::table_schema_uses_compatible_descriptor_bytes_and_validates_each_type ... ok
+test tests::process::worker_diagnostics_and_timeout_are_terminal_and_reap_the_child ... ok
+test tests::vectorized::named_batch_receives_all_types_once_and_preserves_changelog ... ok
+test tests::vectorized::optional_pandas_series_or_list_fallback_handles_nullable_integers ... ok
+test tests::vectorized::python_without_site_packages_receives_4097_rows_in_one_arrow_call ... ok
+test tests::vectorized::real_worker_splits_by_udf_options_bundle_and_frame_and_keeps_kinds ... ok
+test tests::vectorized::vectorized_metadata_round_trips_and_rejects_invalid_calls ... ok
+test tests::vectorized::vectorized_pool_reuses_interpreter_and_replays_after_mid_call_crash ... ok
+test tests::vectorized::vectorized_wrong_lengths_and_types_fail_and_reap_workers ... ok
+test tests::vectorized::worker_round_trips_raw_multi_batch_streams_including_empty_batches ... ok
+test tests::worker_pool::aggregate_reuses_interpreter_with_independent_accumulators ... ok
+test tests::worker_pool::cancellation_discards_partial_exchange_and_drop_reaps_the_replacement ... ok
+test tests::worker_pool::concurrent_bundles_use_two_distinct_processes_without_cross_talk ... ok
+test tests::worker_pool::full_pool_times_out_and_shutdown_revokes_leases_and_wakes_waiters ... ok
+test tests::worker_pool::mid_call_exit_replays_all_bundles_without_losing_or_duplicating_outputs ... ok
+test tests::worker_pool::monitor_restarts_dead_idle_worker_and_evicts_only_above_minimum ... ok
+test tests::worker_pool::pool_limits_are_validated_before_allocation ... ok
+test tests::worker_pool::repeated_exit_stops_at_budget_and_releases_capacity ... ok
+test tests::worker_pool::scalar_and_table_bundles_reuse_one_pid_and_close_each_registration ... ok
+test tests::worker_pool::shutdown_interrupts_backoff_without_starting_a_new_child ... ok
+test tests::worker_pool::shutdown_reaps_every_worker_even_when_a_close_hook_fails ... ok
+test tests::worker_pool::sigkill_between_calls_is_healed_before_or_during_next_exchange ... ok
+test tests::worker_pool::user_errors_and_non_deterministic_calls_are_not_replayed ... ok
+
+test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 56 filtered out; finished in 4.44s
+
+   Doc-tests flink_python
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+=== Post-Test Process & Cleanup Verification ===
+OK: 0 residual Python worker processes
+OK: cleaned /tmp/m14-data/cluster_pyflink/pyflink

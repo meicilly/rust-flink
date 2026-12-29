@@ -1,0 +1,44 @@
+=== M14 Track B — Phase 1: Real Apache Kafka KRaft (Produce / Consume / 2PC / Checkpoint Restore) ===
+Timestamp: 2026-12-28 06:49:30 PST
+
+$ /opt/m14-services/kafka/bin/kafka-topics.sh --version
+3.9.0
+
+$ ps -p 3320593 -o pid,rss,vsz,cmd | cut -c1-160
+    PID   RSS    VSZ CMD
+3320593 402856 6499864 /workspace/rust-flink/tools/jdk/bin/java -Xms128m -Xmx256m -server -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercen
+
+$ ss -tlnp | grep -E '19092|19093'
+LISTEN 0      50     [::ffff:127.0.0.1]:19093            *:*    users:(("java",pid=3320593,fd=146))                                          
+LISTEN 0      50     [::ffff:127.0.0.1]:19092            *:*    users:(("java",pid=3320593,fd=174))                                          
+
+$ /opt/m14-services/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server 127.0.0.1:19092 | head -n 10
+127.0.0.1:19092 (id: 1 rack: null) -> (
+	Produce(0): 0 to 11 [usable: 11],
+	Fetch(1): 0 to 17 [usable: 17],
+	ListOffsets(2): 0 to 9 [usable: 9],
+	Metadata(3): 0 to 12 [usable: 12],
+	LeaderAndIsr(4): UNSUPPORTED,
+	StopReplica(5): UNSUPPORTED,
+	UpdateMetadata(6): UNSUPPORTED,
+	ControlledShutdown(7): UNSUPPORTED,
+	OffsetCommit(8): 0 to 9 [usable: 9],
+
+$ M14_REAL_KAFKA_ADDR=127.0.0.1:19092 cargo +1.85.1 test -p flink-connectors --target-dir /tmp/flink-m14-conn-target kafka -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src/lib.rs (/tmp/flink-m14-conn-target/debug/deps/flink_connectors-f058679db0003cbe)
+
+running 10 tests
+test kafka::real_kafka_tests::test_crc32c_and_zigzag_varint_codec ... ok
+test connector_tests::kafka_transactions_and_recovery ... ok
+test kafka::real_kafka_tests::batch_fields_crc_and_partial_fetch ... ok
+test kafka::real_kafka_tests::test_record_batch_v2_roundtrip_transactional_and_control_skipping ... ok
+test kafka::real_kafka_tests::interleaved_aborts_do_not_hide_other_producers_or_later_commits ... ok
+test kafka::real_kafka_tests::classic_frames_and_response_headers ... ok
+test kafka::real_kafka_tests::zigzag_known_bytes_and_invalid_inputs ... ok
+test connector_tests::kafka_table_formats_and_group_offsets ... ok
+test kafka::real_kafka_tests::tcp_json_mock_keeps_its_frame_and_transactions ... ok
+test kafka::real_kafka_tests::test_real_kafka_produce_consume_2pc_and_checkpoint_restore ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 101 filtered out; finished in 0.42s
+

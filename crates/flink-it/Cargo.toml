@@ -1,0 +1,46 @@
+[package]
+name = "flink-it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+flink-core.workspace = true
+flink-network.workspace = true
+flink-rpc.workspace = true
+flink-runtime-control.workspace = true
+flink-streaming-runtime.workspace = true
+rh-common-error.workspace = true
+
+[dev-dependencies]
+bytes.workspace = true
+flink-clients.workspace = true
+flink-cluster.workspace = true
+flink-container.workspace = true
+flink-kubernetes.workspace = true
+flink-yarn.workspace = true
+flink-datastream.workspace = true
+flink-metrics.workspace = true
+flink-table-api.workspace = true
+flink-table-common.workspace = true
+flink-table-planner.workspace = true
+flink-table-runtime.workspace = true
+flink-connectors.workspace = true
+flink-filesystems.workspace = true
+flink-formats.workspace = true
+flink-libraries.workspace = true
+flink-state.workspace = true
+flink-state-forst.workspace = true
+flink-state-rocksdb.workspace = true
+flink-statebackend-heap-spillable.workspace = true
+flink-state-processing-api.workspace = true
+flink-queryable-state.workspace = true
+flink-external-resources.workspace = true
+flink-dist.workspace = true
+flink-quickstart.workspace = true
+rh-common-config.workspace = true
+rh-common-fs.workspace = true
+rh-common-telemetry.workspace = true
+serde_json.workspace = true
+tokio.workspace = true

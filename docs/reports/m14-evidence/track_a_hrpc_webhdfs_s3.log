@@ -1,0 +1,731 @@
+M14 Track A | 2026-12-28 | server logs local UTC-08:00, HTTP timestamps UTC
+a3-smoke.log captures the initial SIMPLE refusal. a3-smoke-token.log records the authenticated rerun.
+
+===== a1-final.log =====
+Mon Dec 28 14:37:53 UTC 2026
+BEGIN objects S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+exists/stat/GET s3://flink-m14-test/objects/data/hello.txt bytes=10 mtime_ms=1798468673000 identical=true
+exists/stat/GET s3://flink-m14-test/objects/data/bytes.bin bytes=512 mtime_ms=1798468673000 identical=true
+exists/stat/GET s3://flink-m14-test/objects/data/多级/标点 +%&#?/深层/file '中文' +%#?&<x>= ~.txt bytes=11 mtime_ms=1798468673000 identical=true
+exists/stat/GET s3://flink-m14-test/objects/data/large.bin bytes=1100123 mtime_ms=1798468673000 identical=true
+exists/stat/GET s3://flink-m14-test/objects/data-old/other bytes=7 mtime_ms=1798468673000 identical=true
+LIST s3://flink-m14-test/objects [("/objects/data", true, 0), ("/objects/data-old", true, 0)]
+LIST s3://flink-m14-test/objects/data [("/objects/data/bytes.bin", false, 512), ("/objects/data/hello.txt", false, 10), ("/objects/data/large.bin", false, 1100123), ("/objects/data/多级", true, 0)]
+LIST s3://flink-m14-test/objects/data/多级/标点 +%&#?/深层 [("/objects/data/多级/标点 +%&#?/深层/file '中文' +%#?&<x>= ~.txt", false, 11)]
+duplicate PUT: Io: PutObject failed with HTTP 412
+missing: Io: GetObject failed with HTTP 404
+exists/stat/GET s3://flink-m14-test/objects/data/移动 +%&#?.txt bytes=11 mtime_ms=1798468673000 identical=true
+exists/stat/GET s3://flink-m14-test/objects/data/hello.txt bytes=3 mtime_ms=1798468673000 identical=true
+exists/stat/GET s3://flink-m14-test/objects/data-old/other bytes=7 mtime_ms=1798468673000 identical=true
+single file DELETE / recursive DELETE / prefix isolation OK
+PASS objects
+BEGIN multipart S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+exists/stat/GET s3://flink-m14-test/multipart/分片 +&.bin bytes=6291519 mtime_ms=1798468674000 identical=true
+exists/stat/GET s3://flink-m14-test/multipart/大文件新路径.bin bytes=6291519 mtime_ms=1798468674000 identical=true
+multipart threshold/part_size=5242880 parts=2
+PASS multipart
+BEGIN exclusive S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+rename NoOverwrite to existing file: Err(RhError { code: Io, message: "destination exists", source: None }) src_exists=true dst=[107, 101, 101, 112]
+PASS exclusive
+BEGIN implicit S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+rename_atomic rejected prefix as required: Io: GetObject failed with HTTP 404
+rename_directory(s3://flink-m14-test/implicit/from, s3://flink-m14-test/implicit/to, NoOverwrite) source_is_dir=true
+exists/stat/GET s3://flink-m14-test/implicit/from-other/keep bytes=8 mtime_ms=1798468674000 identical=true
+LIST s3://flink-m14-test/implicit/to [("/implicit/to/a", false, 1), ("/implicit/to/empty-child", true, 0), ("/implicit/to/中文 +%&", true, 0)]
+exists/stat/GET s3://flink-m14-test/implicit/to/a bytes=1 mtime_ms=1798468674000 identical=true
+exists/stat/GET s3://flink-m14-test/implicit/to/中文 +%&/deep/x?#<> bytes=2 mtime_ms=1798468674000 identical=true
+PASS implicit
+BEGIN marked S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+rename_atomic rejected prefix as required: Io: GetObject failed with HTTP 404
+rename_directory(s3://flink-m14-test/marked/from, s3://flink-m14-test/marked/to, NoOverwrite) source_is_dir=true
+exists/stat/GET s3://flink-m14-test/marked/from-other/keep bytes=8 mtime_ms=1798468674000 identical=true
+LIST s3://flink-m14-test/marked/to [("/marked/to/a", false, 1), ("/marked/to/empty-child", true, 0), ("/marked/to/中文 +%&", true, 0)]
+exists/stat/GET s3://flink-m14-test/marked/to/a bytes=1 mtime_ms=1798468674000 identical=true
+exists/stat/GET s3://flink-m14-test/marked/to/中文 +%&/deep/x?#<> bytes=2 mtime_ms=1798468674000 identical=true
+PASS marked
+BEGIN trailing S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+rename_atomic rejected prefix as required: Io: expected an object key, got a directory
+rename_directory(s3://flink-m14-test/trailing/from/, s3://flink-m14-test/trailing/to/, NoOverwrite) source_is_dir=true
+exists/stat/GET s3://flink-m14-test/trailing/from-other/keep bytes=8 mtime_ms=1798468674000 identical=true
+LIST s3://flink-m14-test/trailing/to/ [("/trailing/to/a", false, 1), ("/trailing/to/empty-child", true, 0), ("/trailing/to/中文 +%&", true, 0)]
+exists/stat/GET s3://flink-m14-test/trailing/to/a bytes=1 mtime_ms=1798468674000 identical=true
+exists/stat/GET s3://flink-m14-test/trailing/to/中文 +%&/deep/x?#<> bytes=2 mtime_ms=1798468674000 identical=true
+PASS trailing
+BEGIN empty S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+rename_atomic rejected prefix as required: Io: GetObject failed with HTTP 404
+rename_directory(s3://flink-m14-test/empty/from, s3://flink-m14-test/empty/to, NoOverwrite) source_is_dir=true
+exists/stat/GET s3://flink-m14-test/empty/from-other/keep bytes=8 mtime_ms=1798468674000 identical=true
+LIST s3://flink-m14-test/empty/to []
+PASS empty
+BEGIN nonrecursive S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+delete nonempty dir without trailing slash, recursive=false: Err(RhError { code: Io, message: "directory not empty", source: None }) exists=true
+PASS nonrecursive
+BEGIN conflicts S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+refused nonempty directory NoOverwrite: Io: directory not empty
+exists/stat/GET s3://flink-m14-test/conflicts/src/x bytes=4 mtime_ms=1798468674000 identical=true
+exists/stat/GET s3://flink-m14-test/conflicts/dst/keep bytes=4 mtime_ms=1798468674000 identical=true
+refused nonempty directory Overwrite: Io: directory not empty
+exists/stat/GET s3://flink-m14-test/conflicts/src/x bytes=4 mtime_ms=1798468674000 identical=true
+exists/stat/GET s3://flink-m14-test/conflicts/dst/keep bytes=4 mtime_ms=1798468674000 identical=true
+exists/stat/GET s3://flink-m14-test/conflicts/dst/x bytes=4 mtime_ms=1798468675000 identical=true
+PASS conflicts
+BEGIN pages S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+LIST multi-page all 1003 keys sorted, first=s3://flink-m14-test/pages/multi/key-0000 last=s3://flink-m14-test/pages/multi/key-1002
+exists/stat/GET s3://flink-m14-test/pages/multi-new/key-0000 bytes=1 mtime_ms=1798468676000 identical=true
+exists/stat/GET s3://flink-m14-test/pages/multi-new/key-0999 bytes=1 mtime_ms=1798468680000 identical=true
+exists/stat/GET s3://flink-m14-test/pages/multi-new/key-1000 bytes=1 mtime_ms=1798468680000 identical=true
+exists/stat/GET s3://flink-m14-test/pages/multi-new/key-1002 bytes=1 mtime_ms=1798468680000 identical=true
+rename_directory moved 1003 keys across pages, source absent
+PASS pages
+A1 total=10 failed=0
+
+===== a1-race-final.log =====
+multipart NoOverwrite to existing object: Err(RhError { code: Io, message: "CompleteMultipartUpload failed with HTTP 412", source: None }); final_len=8
+write_atomic NoOverwrite 8 writers: winners=[4] stored=4 entries=2 expected=2
+PASS conditional multipart + concurrent exclusive write_atomic
+
+===== a3-boot.log =====
+Mon Dec 28 14:47:50 UTC 2026
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+Hadoop 3.4.3
+Source code repository https://github.com/apache/hadoop.git -r 9d50c6884666e794e45102260a4017bb31802e1b
+Compiled by stevel on 2026-02-13T14:23Z
+Compiled on platform linux-x86_64
+Compiled with protoc 3.23.4
+From source with checksum 2331238c4c2929e66645316a32a8613
+This command was run using /opt/m14-services/hadoop/share/hadoop/common/hadoop-common-3.4.3.jar
+2026-12-28 06:47:52,933 INFO common.Storage: Storage directory /tmp/m14-data/hadoop/dfs/name has been successfully formatted.
+WARNING: YARN_LOG_DIR has been replaced by HADOOP_LOG_DIR. Using value of YARN_LOG_DIR.
+WARNING: YARN_PID_DIR has been replaced by HADOOP_PID_DIR. Using value of YARN_PID_DIR.
+WARNING: YARN_LOG_DIR has been replaced by HADOOP_LOG_DIR. Using value of YARN_LOG_DIR.
+WARNING: YARN_PID_DIR has been replaced by HADOOP_PID_DIR. Using value of YARN_PID_DIR.
+total 16
+-rw-r--r-- 1 box box 8 Dec 28 06:47 hadoop-box-datanode.pid
+-rw-r--r-- 1 box box 8 Dec 28 06:47 hadoop-box-namenode.pid
+-rw-r--r-- 1 box box 8 Dec 28 06:48 hadoop-box-nodemanager.pid
+-rw-r--r-- 1 box box 8 Dec 28 06:47 hadoop-box-resourcemanager.pid
+
+===== a3-ready.log =====
+2026-12-28T14:48:32.090640+00:00
+hadoop-box-datanode 3361922 -XX:ActiveProcessorCount=2 -Xmx256m -Xms128m
+hadoop-box-namenode 3361755 -XX:ActiveProcessorCount=2 -Xmx256m -Xms128m
+hadoop-box-nodemanager 3362457 -XX:ActiveProcessorCount=2 -Xmx256m -Xms128m
+hadoop-box-resourcemanager 3362354 -XX:ActiveProcessorCount=2 -Xmx256m -Xms128m
+GET http://127.0.0.1:19870/webhdfs/v1/?op=GETFILESTATUS HTTP 200
+{'FileStatus': {'accessTime': 0, 'blockSize': 0, 'childrenNum': 0, 'fileId': 16385, 'group': 'supergroup', 'length': 0, 'modificationTime': 0, 'owner': 'box', 'pathSuffix': '', 'permission': '755', 'replication': 0, 'snapshotEnabled': True, 'storagePolicy': 0, 'type': 'DIRECTORY'}}
+GET http://127.0.0.1:19870/jmx?qry=Hadoop:service=NameNode,name=NameNodeInfo HTTP 200
+NameNode 3.4.3, r9d50c6884666e794e45102260a4017bb31802e1b Safemode=OFF liveDataNodes=1 127.0.0.1:19866 http=127.0.0.1:19864
+GET http://127.0.0.1:18088/ws/v1/cluster/info HTTP 200
+{'id': 1798469280096, 'startedOn': 1798469280096, 'state': 'STARTED', 'haState': 'ACTIVE', 'rmStateStoreName': 'org.apache.hadoop.yarn.server.resourcemanager.recovery.NullRMStateStore', 'resourceManagerVersion': '3.4.3', 'resourceManagerBuildVersion': '3.4.3 from 9d50c6884666e794e45102260a4017bb31802e1b by stevel source checksum c9603bc1c4231988d03efcad81a27cf', 'resourceManagerVersionBuiltOn': '2026-02-13T14:31Z', 'hadoopVersion': '3.4.3', 'hadoopBuildVersion': '3.4.3 from 9d50c6884666e794e45102260a4017bb31802e1b by stevel source checksum 2331238c4c2929e66645316a32a8613', 'hadoopVersionBuiltOn': '2026-02-13T14:23Z', 'haZooKeeperConnectionState': 'Could not find leader elector. Verify both HA and automatic failover are enabled.'}
+GET http://127.0.0.1:18088/ws/v1/cluster/nodes HTTP 200
+NodeManager {'version': '3.4.3', 'state': 'RUNNING', 'id': 'localhost:18041', 'nodeHTTPAddress': 'localhost:18042', 'availMemoryMB': 1024, 'availableVirtualCores': 2}
+PASS HDFS + YARN readiness
+
+===== a3-hdfs.log =====
+HadoopFileSystem NN=http://127.0.0.1:19870 root=hdfs://127.0.0.1:19000/m14-hdfs-3393003
+PASS mkdirs nested + idempotent, directories=2
+PASS CREATE/OPEN 01.txt bytes=29 identical=true stat/exists/list(file)=OK mtime=1798469777096
+PASS CREATE/OPEN 02.bin bytes=512 identical=true stat/exists/list(file)=OK mtime=1798469777225
+PASS CREATE/OPEN 03-large.bin bytes=1310851 identical=true stat/exists/list(file)=OK mtime=1798469777385
+PASS list_status ["01.txt", "02.bin", "03-large.bin"]
+PASS rename_atomic cross-directory bytes=1310851 identical=true
+PASS rename_atomic NoOverwrite conflict src/dst unchanged | Io: RENAME failed with HTTP 403
+PASS rename_atomic OVERWRITE bytes=512 identical=true
+PASS delete(file), non-recursive delete(nonempty) refused | Io: DELETE failed with HTTP 403
+PASS recursive delete subtree absent
+PASS missing exists=false | Io: GETFILESTATUS failed with HTTP 404
+PASS missing exists=false | Io: OPEN failed with HTTP 404
+PASS missing exists=false | Io: LISTSTATUS failed with HTTP 404
+PASS WebHDFS all assertions
+
+===== a3-hdfs-server.log =====
+2026-12-28 06:56:17,293 INFO http.requests.namenode: 127.0.0.1 - - [28/Dec/2026:14:56:17 +0000] "PUT /webhdfs/v1/m14-hdfs-3393003/in/03-large.bin?op=CREATE&overwrite=false&user.name=box HTTP/1.1" 307 0 "-" "-"
+2026-12-28 06:56:17,415 INFO http.requests.namenode: 127.0.0.1 - - [28/Dec/2026:14:56:17 +0000] "GET /webhdfs/v1/m14-hdfs-3393003/in/03-large.bin?op=OPEN&user.name=box HTTP/1.1" 307 0 "-" "-"
+2026-12-28 06:56:17,477 INFO http.requests.namenode: 127.0.0.1 - - [28/Dec/2026:14:56:17 +0000] "PUT /webhdfs/v1/m14-hdfs-3393003/in/03-large.bin?op=RENAME&destination=%2Fm14-hdfs-3393003%2Fout%2Frenamed.bin&renameoptions=NONE&user.name=box HTTP/1.1" 200 0 "-" "-"
+2026-12-28 06:56:17,535 INFO http.requests.namenode: 127.0.0.1 - - [28/Dec/2026:14:56:17 +0000] "PUT /webhdfs/v1/m14-hdfs-3393003/in/02.bin?op=RENAME&destination=%2Fm14-hdfs-3393003%2Fout%2Frenamed.bin&renameoptions=NONE&user.name=box HTTP/1.1" 403 208 "-" "-"
+2026-12-28 06:56:17,660 INFO http.requests.namenode: 127.0.0.1 - - [28/Dec/2026:14:56:17 +0000] "PUT /webhdfs/v1/m14-hdfs-3393003/in/02.bin?op=RENAME&destination=%2Fm14-hdfs-3393003%2Fout%2Frenamed.bin&renameoptions=OVERWRITE&user.name=box HTTP/1.1" 200 0 "-" "-"
+2026-12-28 06:56:17,735 INFO http.requests.namenode: 127.0.0.1 - - [28/Dec/2026:14:56:17 +0000] "DELETE /webhdfs/v1/m14-hdfs-3393003?op=DELETE&recursive=false&user.name=box HTTP/1.1" 403 209 "-" "-"
+2026-12-28 06:56:17,749 INFO http.requests.namenode: 127.0.0.1 - - [28/Dec/2026:14:56:17 +0000] "DELETE /webhdfs/v1/m14-hdfs-3393003?op=DELETE&recursive=true&user.name=box HTTP/1.1" 200 16 "-" "-"
+2026-12-28 06:56:17,779 INFO http.requests.namenode: 127.0.0.1 - - [28/Dec/2026:14:56:17 +0000] "GET /webhdfs/v1/m14-hdfs-3393003/in/03-large.bin?op=OPEN&user.name=box HTTP/1.1" 404 167 "-" "-"
+2026-12-28 06:56:17,314 INFO datanode.webhdfs: 127.0.0.1 PUT /webhdfs/v1/m14-hdfs-3393003/in/03-large.bin?op=CREATE&user.name=box&namenoderpcaddress=127.0.0.1:19000&createflag=&createparent=true&overwrite=false 201
+2026-12-28 06:56:17,452 INFO datanode.webhdfs: 127.0.0.1 GET /webhdfs/v1/m14-hdfs-3393003/in/03-large.bin?op=OPEN&user.name=box&namenoderpcaddress=127.0.0.1:19000&offset=0 200
+
+===== a3-smoke.log =====
+GET http://127.0.0.1:18088/ws/v1/cluster/info
+GET http://127.0.0.1:19870/webhdfs/v1/?op=GETFILESTATUS
+    Blocking waiting for file lock on build directory
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.95s
+hrpc v9 SIMPLE getContainerStatuses([]) 127.0.0.1:18041
+Error: RhError { code: Rpc, message: "Hadoop IPC FATAL (FatalUnauthorized) org.apache.hadoop.security.AccessControlException: SIMPLE authentication is not enabled.  Available:[TOKEN]", source: None }
+
+===== a3-submit-first.log =====
+PASS HttpYarnClient GET /ws/v1/cluster/info YarnClusterInfo { id: 1798469280096, started_on: 1798469280096, state: "STARTED", ha_state: "ACTIVE", resource_manager_version: "3.4.3", hadoop_version: "3.4.3" }
+PASS GET /ws/v1/cluster/apps count=0
+GET scheduler QueueInfo { name: "default", capacity: ResourceSpec { memory_mb: 1024, vcores: 2 }, available: ResourceSpec { memory_mb: 1024, vcores: 2 } }
+PASS POST /ws/v1/cluster/apps/new-application -> application_1798469280096_0003
+PASS WebHDFS staging hdfs://127.0.0.1:19000/rust-flink-m14/.flink/application_1798469280096_0003/run.sh bytes=166 crc32=9a1100ca readback=true
+PASS POST /ws/v1/cluster/apps submitted application_1798469280096_0003 managed AM=256MiB/1vcore
+GET report application_1798469280096_0003 state=Accepted queue=root.default name="Rust-Flink M14 Track A" attempt=1 diagnostics=
+PASS GET applications count=1 contains=application_1798469280096_0003
+
+===== a3-am-first.log =====
+YARN launched Rust AM id=application_1798469280096_0003 CONTAINER_ID=container_1798469280096_0003_01_000001
+HDTS token kind=YARN_AM_RM_TOKEN (value omitted)
+PASS 127.0.0.1:18030 TOKEN registerApplicationMaster queue=Some("root.default") max=Some(ResourceProto { memory: Some(1024), virtual_cores: Some(2) })
+allocate response_id=1 nodes=Some(1) grants=0
+allocate response_id=2 nodes=Some(1) grants=1
+PASS allocate NMToken node=NodeIdProto { host: Some("localhost"), port: Some(18041) } kind=NMToken (value omitted)
+
+===== a3-running-first.log =====
+GET report application_1798469280096_0003 state=Running queue=root.default name="Rust-Flink M14 Track A" attempt=1 diagnostics=
+PASS GET applications count=1 contains=application_1798469280096_0003
+
+===== a3-nm-first.log =====
+PASS 127.0.0.1:18041 hrpc v9 TOKEN getContainerStatuses([]) status=0 failed_requests=0
+getContainerStatuses(container_1798469280096_0003_01_999999) GetContainerStatusesResponseProto { status: [], failed_requests: [ContainerExceptionMapProto { container_id: Some(ContainerIdProto { app_id: None, app_attempt_id: Some(ApplicationAttemptIdProto { application_id: Some(ApplicationIdProto { id: Some(3), cluster_timestamp: Some(1798469280096) }), attempt_id: Some(1) }), id: Some(999999) }), exception: Some(SerializedExceptionProto { message: Some("Container container_1798469280096_0003_01_999999 is not handled by this NodeManager"), trace: Some("org.apache.hadoop.yarn.exceptions.YarnException: Container container_1798469280096_0003_01_999999 is not handled by this NodeManager\n\tat org.apache.hadoop.yarn.ipc.RPCUtil.getRemoteException(RPCUtil.java:49)\n\tat org.apache.hadoop.yarn.server.nodemanager.containermanager.ContainerManagerImpl.getContainerStatusInternal(ContainerManagerImpl.java:1558)\n\tat org.apache.hadoop.yarn.server.nodemanager.containermanager.ContainerManagerImpl.getContainerStatuses(ContainerManagerImpl.java:1532)\n\tat org.apache.hadoop.yarn.api.impl.pb.service.ContainerManagementProtocolPBServiceImpl.getContainerStatuses(ContainerManagementProtocolPBServiceImpl.java:135)\n\tat org.apache.hadoop.yarn.proto.ContainerManagementProtocol$ContainerManagementProtocolService$2.callBlockingMethod(ContainerManagementProtocol.java:249)\n\tat org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:621)\n\tat org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:589)\n\tat org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:573)\n\tat org.apache.hadoop.ipc.RPC$Server.call(RPC.java:1228)\n\tat org.apache.hadoop.ipc.Server$RpcCall.run(Server.java:1246)\n\tat org.apache.hadoop.ipc.Server$RpcCall.run(Server.java:1169)\n\tat java.base/java.security.AccessController.doPrivileged(AccessController.java:712)\n\tat java.base/javax.security.auth.Subject.doAs(Subject.java:439)\n\tat org.apache.hadoop.security.authentication.util.SubjectUtil.doAs(SubjectUtil.java:247)\n\tat org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1951)\n\tat org.apache.hadoop.ipc.Server$Handler.run(Server.java:3198)\n"), class_name: Some("org.apache.hadoop.yarn.exceptions.YarnException"), cause: None }) }] }
+PASS getContainerStatuses(unknown) failed_requests=1 class=org.apache.hadoop.yarn.exceptions.YarnException
+message=Container container_1798469280096_0003_01_999999 is not handled by this NodeManager
+PASS stopContainers([]) succeeded_requests=0 failed_requests=0
+PASS getContainerStatuses(container_1798469280096_0003_01_000001) state=RUNNING
+
+===== a3-smoke-token-first.log =====
+GET http://127.0.0.1:18088/ws/v1/cluster/info
+GET http://127.0.0.1:19870/webhdfs/v1/?op=GETFILESTATUS
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+hrpc v9 TOKEN getContainerStatuses([]) 127.0.0.1:18041
+YARN smoke OK
+
+===== a3-kill-first.log =====
+PUT /ws/v1/cluster/apps/application_1798469280096_0003/state KILLED
+GET report application_1798469280096_0003 state=Killed diagnostics=Application application_1798469280096_0003 was killed by user dr.who
+PASS WebHDFS staging cleanup application_1798469280096_0003
+PASS REST application application_1798469280096_0003 KILLED (report + list)
+
+===== a3-simple.log =====
+PASS 127.0.0.1:18032 hrpc v9 SIMPLE getClusterMetrics call=0 num_node_managers=1 protobuf=[0a, 10, 08, 01, 10, 00, 18, 01, 20, 00, 28, 00, 30, 00, 38, 00, 40, 00]
+PASS 127.0.0.1:18032 hrpc v9 SIMPLE getClusterMetrics call=1 num_node_managers=1 protobuf=[0a, 10, 08, 01, 10, 00, 18, 01, 20, 00, 28, 00, 30, 00, 38, 00, 40, 00]
+getApplicationReport(missing) | Rpc: Hadoop IPC ERROR (ErrorApplication) org.apache.hadoop.yarn.exceptions.ApplicationNotFoundException: Application with id 'application_1_999999' doesn't exist in RM. Please check that the job submission was successful.
+	at org.apache.hadoop.yarn.server.resourcemanager.ClientRMService.verifyUserAccessForRMApp(ClientRMService.java:1850)
+	at org.apache.hadoop.yarn.server.resourcemanager.ClientRMService.getApplicationReport(ClientRMService.java:412)
+	at org.apache.hadoop.yarn.api.impl.pb.service.ApplicationClientProtocolPBServiceImpl.getApplicationReport(ApplicationClientProtocolPBServiceImpl.java:247)
+	at org.apache.hadoop.yarn.proto.ApplicationClientProtocol$ApplicationClientProtocolService$2.callBlockingMethod(ApplicationClientProtocol.java:615)
+	at org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:621)
+	at org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:589)
+	at org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:573)
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:1228)
+	at org.apache.hadoop.ipc.Server$RpcCall.run(Server.java:1246)
+	at org.apache.hadoop.ipc.Server$RpcCall.run(Server.java:1169)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:439)
+	at org.apache.hadoop.security.authentication.util.SubjectUtil.doAs(SubjectUtil.java:247)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1951)
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:3198)
+
+PASS 127.0.0.1:18032 getClusterMetrics on same connection after ERROR
+127.0.0.1:18030 SIMPLE registerApplicationMaster | Rpc: Hadoop IPC FATAL (FatalUnauthorized) org.apache.hadoop.security.AccessControlException: SIMPLE authentication is not enabled.  Available:[TOKEN]
+PASS AMRM SIMPLE rejection decoded
+
+===== a3-wire.log =====
+TX 127.0.0.1:18032 preamble=[68, 72, 70, 63, 09, 00, 00] context_id=-3 len=91 call_id=0 len=106 org.apache.hadoop.yarn.api.ApplicationClientProtocolPB.getClusterMetrics proto=[]
+RX 18032 frame=46 header=27 RpcResponseHeaderProto RpcResponseHeaderProto { call_id: 0, status: Success, server_ipc_version_num: Some(9), exception_class_name: None, error_msg: None, error_detail: None, client_id: Some([109, 49, 52, 45, 114, 117, 115, 116, 45, 102, 108, 105, 110, 107, 45, 65]), retry_count: Some(0) }
+PASS 18032 status=SUCCESS getClusterMetrics protobuf=[0a, 10, 08, 01, 10, 00, 18, 01, 20, 00, 28, 00, 30, 00, 38, 00, 40, 00]
+TX 127.0.0.1:18030 preamble=[68, 72, 70, 63, 09, 00, 00] context_id=-3 len=91 call_id=0 len=138 org.apache.hadoop.yarn.api.ApplicationMasterProtocolPB.registerApplicationMaster proto=[0a, 09, 31, 32, 37, 2e, 30, 2e, 30, 2e, 31, 10, ff, ff, ff, ff, ff, ff, ff, ff, ff, 01, 1a, 00]
+RX 18030 frame=126 header=126 RpcResponseHeaderProto RpcResponseHeaderProto { call_id: 4294967295, status: Fatal, server_ipc_version_num: Some(9), exception_class_name: Some("org.apache.hadoop.security.AccessControlException"), error_msg: Some("SIMPLE authentication is not enabled.  Available:[TOKEN]"), error_detail: Some(FatalUnauthorized), client_id: Some([]), retry_count: Some(-1) }
+PASS 18030 status=FATAL exception_class_name=org.apache.hadoop.security.AccessControlException error_msg=SIMPLE authentication is not enabled.  Available:[TOKEN]
+TX 127.0.0.1:18041 preamble=[68, 72, 70, 63, 09, 00, 00] context_id=-3 len=93 call_id=0 len=111 org.apache.hadoop.yarn.api.ContainerManagementProtocolPB.getContainerStatuses proto=[]
+RX 18041 frame=126 header=126 RpcResponseHeaderProto RpcResponseHeaderProto { call_id: 4294967295, status: Fatal, server_ipc_version_num: Some(9), exception_class_name: Some("org.apache.hadoop.security.AccessControlException"), error_msg: Some("SIMPLE authentication is not enabled.  Available:[TOKEN]"), error_detail: Some(FatalUnauthorized), client_id: Some([]), retry_count: Some(-1) }
+PASS 18041 status=FATAL exception_class_name=org.apache.hadoop.security.AccessControlException error_msg=SIMPLE authentication is not enabled.  Available:[TOKEN]
+
+===== a3-native-submit.log =====
+PASS HttpYarnClient GET /ws/v1/cluster/info YarnClusterInfo { id: 1798469280096, started_on: 1798469280096, state: "STARTED", ha_state: "ACTIVE", resource_manager_version: "3.4.3", hadoop_version: "3.4.3" }
+PASS GET /ws/v1/cluster/apps count=1
+GET scheduler QueueInfo { name: "default", capacity: ResourceSpec { memory_mb: 1024, vcores: 2 }, available: ResourceSpec { memory_mb: 1024, vcores: 2 } }
+PASS POST /ws/v1/cluster/apps/new-application -> application_1798469280096_0004
+PASS WebHDFS staging hdfs://127.0.0.1:19000/rust-flink-m14/.flink/application_1798469280096_0004/run.sh bytes=170 crc32=4cc435d1 readback=true
+PASS POST /ws/v1/cluster/apps submitted application_1798469280096_0004 managed AM=256MiB/1vcore
+GET report application_1798469280096_0004 state=Accepted queue=root.default name="Rust-Flink M14 Track A" attempt=1 diagnostics=
+PASS GET applications count=2 contains=application_1798469280096_0004
+
+===== a3-native-am.log =====
+YARN launched Rust AM id=application_1798469280096_0004 CONTAINER_ID=container_1798469280096_0004_01_000001
+HDTS token kind=YARN_AM_RM_TOKEN (value omitted)
+PASS NativeYarnAmrmClient 127.0.0.1:18030 TOKEN registerApplicationMaster application_1798469280096_0004
+PASS NativeYarnAmrmClient allocate id=container_1798469280096_0004_01_000002 node=localhost:18041 request_id=14
+PASS paired NM client localhost:18041 getContainerStatuses([]) via RM-issued NMToken
+PASS startContainers(container_1798469280096_0004_01_000002) via container launch token
+PASS getContainerStatuses(container_1798469280096_0004_01_000002) state=RUNNING
+PASS stopContainers(container_1798469280096_0004_01_000002) acknowledged
+PASS allocate completed container_1798469280096_0004_01_000002 exit=Released
+PASS native AMRM -> NM authenticated lifecycle
+
+===== a3-native-running.log =====
+GET report application_1798469280096_0004 state=Running queue=root.default name="Rust-Flink M14 Track A" attempt=1 diagnostics=
+PASS GET applications count=2 contains=application_1798469280096_0004
+
+===== a3-native-kill.log =====
+PUT /ws/v1/cluster/apps/application_1798469280096_0004/state KILLED
+GET report application_1798469280096_0004 state=Killed diagnostics=Application application_1798469280096_0004 was killed by user dr.who
+PASS WebHDFS staging cleanup application_1798469280096_0004
+PASS REST application application_1798469280096_0004 KILLED (report + list)
+
+===== a3-submit.log =====
+PASS HttpYarnClient GET /ws/v1/cluster/info YarnClusterInfo { id: 1798469280096, started_on: 1798469280096, state: "STARTED", ha_state: "ACTIVE", resource_manager_version: "3.4.3", hadoop_version: "3.4.3" }
+PASS GET /ws/v1/cluster/apps count=2
+GET scheduler QueueInfo { name: "default", capacity: ResourceSpec { memory_mb: 1024, vcores: 2 }, available: ResourceSpec { memory_mb: 1024, vcores: 2 } }
+PASS POST /ws/v1/cluster/apps/new-application -> application_1798469280096_0005
+PASS WebHDFS staging hdfs://127.0.0.1:19000/rust-flink-m14/.flink/application_1798469280096_0005/run.sh bytes=166 crc32=0686d0f1 readback=true
+PASS POST /ws/v1/cluster/apps submitted application_1798469280096_0005 managed AM=256MiB/1vcore
+GET report application_1798469280096_0005 state=Accepted queue=root.default name="Rust-Flink M14 Track A" attempt=1 diagnostics=
+PASS GET applications count=3 contains=application_1798469280096_0005
+
+===== a3-am.log =====
+YARN launched Rust AM id=application_1798469280096_0005 CONTAINER_ID=container_1798469280096_0005_01_000001
+HDTS token kind=YARN_AM_RM_TOKEN (value omitted)
+PASS 127.0.0.1:18030 TOKEN registerApplicationMaster queue=Some("root.default") max=Some(ResourceProto { memory: Some(1024), virtual_cores: Some(2) })
+allocate response_id=1 nodes=Some(1) grants=0
+allocate response_id=2 nodes=Some(1) grants=1
+PASS apache::AllocateResponseProto.nm_tokens[0] tag=9 node=NodeIdProto { host: Some("localhost"), port: Some(18041) } kind=NMToken (value omitted)
+
+===== a3-running.log =====
+GET report application_1798469280096_0005 state=Running queue=root.default name="Rust-Flink M14 Track A" attempt=1 diagnostics=
+PASS GET applications count=3 contains=application_1798469280096_0005
+
+===== a3-nm.log =====
+PASS 127.0.0.1:18041 hrpc v9 TOKEN getContainerStatuses([]) status=0 failed_requests=0
+getContainerStatuses(container_1798469280096_0005_01_999999) GetContainerStatusesResponseProto { status: [], failed_requests: [ContainerExceptionMapProto { container_id: Some(ContainerIdProto { app_id: None, app_attempt_id: Some(ApplicationAttemptIdProto { application_id: Some(ApplicationIdProto { id: Some(5), cluster_timestamp: Some(1798469280096) }), attempt_id: Some(1) }), id: Some(999999) }), exception: Some(SerializedExceptionProto { message: Some("Container container_1798469280096_0005_01_999999 is not handled by this NodeManager"), trace: Some("org.apache.hadoop.yarn.exceptions.YarnException: Container container_1798469280096_0005_01_999999 is not handled by this NodeManager\n\tat org.apache.hadoop.yarn.ipc.RPCUtil.getRemoteException(RPCUtil.java:49)\n\tat org.apache.hadoop.yarn.server.nodemanager.containermanager.ContainerManagerImpl.getContainerStatusInternal(ContainerManagerImpl.java:1558)\n\tat org.apache.hadoop.yarn.server.nodemanager.containermanager.ContainerManagerImpl.getContainerStatuses(ContainerManagerImpl.java:1532)\n\tat org.apache.hadoop.yarn.api.impl.pb.service.ContainerManagementProtocolPBServiceImpl.getContainerStatuses(ContainerManagementProtocolPBServiceImpl.java:135)\n\tat org.apache.hadoop.yarn.proto.ContainerManagementProtocol$ContainerManagementProtocolService$2.callBlockingMethod(ContainerManagementProtocol.java:249)\n\tat org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:621)\n\tat org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:589)\n\tat org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:573)\n\tat org.apache.hadoop.ipc.RPC$Server.call(RPC.java:1228)\n\tat org.apache.hadoop.ipc.Server$RpcCall.run(Server.java:1246)\n\tat org.apache.hadoop.ipc.Server$RpcCall.run(Server.java:1169)\n\tat java.base/java.security.AccessController.doPrivileged(AccessController.java:712)\n\tat java.base/javax.security.auth.Subject.doAs(Subject.java:439)\n\tat org.apache.hadoop.security.authentication.util.SubjectUtil.doAs(SubjectUtil.java:247)\n\tat org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1951)\n\tat org.apache.hadoop.ipc.Server$Handler.run(Server.java:3198)\n"), class_name: Some("org.apache.hadoop.yarn.exceptions.YarnException"), cause: None }) }] }
+PASS getContainerStatuses(unknown) failed_requests=1 class=org.apache.hadoop.yarn.exceptions.YarnException
+message=Container container_1798469280096_0005_01_999999 is not handled by this NodeManager
+PASS stopContainers([]) succeeded_requests=0 failed_requests=0
+PASS getContainerStatuses(container_1798469280096_0005_01_000001) state=RUNNING
+
+===== a3-smoke-token.log =====
+GET http://127.0.0.1:18088/ws/v1/cluster/info
+GET http://127.0.0.1:19870/webhdfs/v1/?op=GETFILESTATUS
+   Compiling flink-connectors v0.1.0 (/workspace/rust-flink/crates/flink-connectors)
+   Compiling flink-streaming-runtime v0.1.0 (/workspace/rust-flink/crates/flink-streaming-runtime)
+   Compiling flink-runtime-control v0.1.0 (/workspace/rust-flink/crates/flink-runtime-control)
+   Compiling flink-yarn v0.1.0 (/workspace/rust-flink/crates/flink-yarn)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.66s
+hrpc v9 TOKEN getContainerStatuses([]) 127.0.0.1:18041
+YARN smoke OK
+
+===== a3-kill.log =====
+PUT /ws/v1/cluster/apps/application_1798469280096_0005/state KILLED
+GET report application_1798469280096_0005 state=Killed diagnostics=Application application_1798469280096_0005 was killed by user dr.who
+PASS WebHDFS staging cleanup application_1798469280096_0005
+PASS REST application application_1798469280096_0005 KILLED (report + list)
+
+===== a3-rm-server.log =====
+2026-12-28 06:48:34,456 INFO http.requests.resourcemanager: 127.0.0.1 - - [28/Dec/2026:14:48:34 +0000] "POST /ws/v1/cluster/apps/new-application HTTP/1.1" 200 453 "-" "curl/8.14.1"
+2026-12-28 06:51:48,861 INFO http.requests.resourcemanager: 127.0.0.1 - - [28/Dec/2026:14:51:48 +0000] "POST /ws/v1/cluster/apps/new-application HTTP/1.1" 200 453 "-" "-"
+2026-12-28 06:51:49,918 INFO http.requests.resourcemanager: 127.0.0.1 - - [28/Dec/2026:14:51:49 +0000] "POST /ws/v1/cluster/apps HTTP/1.1" 202 0 "-" "-"
+2026-12-28 06:51:52,121 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: application_1798469280096_0003 State change from ACCEPTED to RUNNING on event = ATTEMPT_REGISTERED
+2026-12-28 06:53:09,116 INFO http.requests.resourcemanager: 127.0.0.1 - - [28/Dec/2026:14:53:09 +0000] "PUT /ws/v1/cluster/apps/application_1798469280096_0003/state HTTP/1.1" 202 19 "-" "-"
+2026-12-28 06:53:09,118 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: application_1798469280096_0003 State change from FINAL_SAVING to KILLED on event = APP_UPDATE_SAVED
+2026-12-28 06:56:03,412 INFO http.requests.resourcemanager: 127.0.0.1 - - [28/Dec/2026:14:56:03 +0000] "POST /ws/v1/cluster/apps/new-application HTTP/1.1" 200 453 "-" "-"
+2026-12-28 06:56:04,595 INFO http.requests.resourcemanager: 127.0.0.1 - - [28/Dec/2026:14:56:04 +0000] "POST /ws/v1/cluster/apps HTTP/1.1" 202 0 "-" "-"
+2026-12-28 06:56:05,157 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: application_1798469280096_0004 State change from ACCEPTED to RUNNING on event = ATTEMPT_REGISTERED
+2026-12-28 06:56:05,830 INFO org.apache.hadoop.yarn.server.resourcemanager.rmcontainer.RMContainerImpl: container_1798469280096_0004_01_000002 Container Transitioned from NEW to ALLOCATED
+2026-12-28 06:56:06,162 INFO org.apache.hadoop.yarn.server.resourcemanager.rmcontainer.RMContainerImpl: container_1798469280096_0004_01_000002 Container Transitioned from ALLOCATED to ACQUIRED
+2026-12-28 06:56:06,211 INFO org.apache.hadoop.yarn.server.resourcemanager.rmcontainer.RMContainerImpl: container_1798469280096_0004_01_000002 Container Transitioned from ACQUIRED to COMPLETED
+2026-12-28 06:56:16,455 INFO http.requests.resourcemanager: 127.0.0.1 - - [28/Dec/2026:14:56:16 +0000] "PUT /ws/v1/cluster/apps/application_1798469280096_0004/state HTTP/1.1" 202 19 "-" "-"
+2026-12-28 06:56:16,463 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: application_1798469280096_0004 State change from FINAL_SAVING to KILLED on event = APP_UPDATE_SAVED
+2026-12-28 06:56:17,826 INFO http.requests.resourcemanager: 127.0.0.1 - - [28/Dec/2026:14:56:17 +0000] "POST /ws/v1/cluster/apps/new-application HTTP/1.1" 200 453 "-" "-"
+2026-12-28 06:56:18,884 INFO http.requests.resourcemanager: 127.0.0.1 - - [28/Dec/2026:14:56:18 +0000] "POST /ws/v1/cluster/apps HTTP/1.1" 202 0 "-" "-"
+2026-12-28 06:56:19,799 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: application_1798469280096_0005 State change from ACCEPTED to RUNNING on event = ATTEMPT_REGISTERED
+2026-12-28 06:56:34,378 INFO http.requests.resourcemanager: 127.0.0.1 - - [28/Dec/2026:14:56:34 +0000] "PUT /ws/v1/cluster/apps/application_1798469280096_0005/state HTTP/1.1" 202 19 "-" "-"
+2026-12-28 06:56:34,388 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: application_1798469280096_0005 State change from FINAL_SAVING to KILLED on event = APP_UPDATE_SAVED
+2026-12-28 06:51:51,460 INFO org.apache.hadoop.yarn.server.nodemanager.containermanager.container.ContainerImpl: Container container_1798469280096_0003_01_000001 is localizing: [hdfs://127.0.0.1:19000/rust-flink-m14/.flink/application_1798469280096_0003/run.sh]
+2026-12-28 06:56:04,872 INFO org.apache.hadoop.yarn.server.nodemanager.containermanager.container.ContainerImpl: Container container_1798469280096_0004_01_000001 is localizing: [hdfs://127.0.0.1:19000/rust-flink-m14/.flink/application_1798469280096_0004/run.sh]
+2026-12-28 06:56:06,202 INFO org.apache.hadoop.yarn.server.nodemanager.containermanager.container.ContainerImpl: Container container_1798469280096_0004_01_000002 transitioned from SCHEDULED to KILLING
+2026-12-28 06:56:19,590 INFO org.apache.hadoop.yarn.server.nodemanager.containermanager.container.ContainerImpl: Container container_1798469280096_0005_01_000001 is localizing: [hdfs://127.0.0.1:19000/rust-flink-m14/.flink/application_1798469280096_0005/run.sh]
+
+===== a3-ready-final.log =====
+2026-12-28T14:56:34.748174+00:00
+hadoop-box-datanode 3361922 -XX:ActiveProcessorCount=2 -Xmx256m -Xms128m
+hadoop-box-namenode 3361755 -XX:ActiveProcessorCount=2 -Xmx256m -Xms128m
+hadoop-box-nodemanager 3362457 -XX:ActiveProcessorCount=2 -Xmx256m -Xms128m
+hadoop-box-resourcemanager 3362354 -XX:ActiveProcessorCount=2 -Xmx256m -Xms128m
+GET http://127.0.0.1:19870/webhdfs/v1/?op=GETFILESTATUS HTTP 200
+{'FileStatus': {'accessTime': 0, 'blockSize': 0, 'childrenNum': 1, 'fileId': 16385, 'group': 'supergroup', 'length': 0, 'modificationTime': 1798469777746, 'owner': 'box', 'pathSuffix': '', 'permission': '755', 'replication': 0, 'snapshotEnabled': True, 'storagePolicy': 0, 'type': 'DIRECTORY'}}
+GET http://127.0.0.1:19870/jmx?qry=Hadoop:service=NameNode,name=NameNodeInfo HTTP 200
+NameNode 3.4.3, r9d50c6884666e794e45102260a4017bb31802e1b Safemode=OFF liveDataNodes=1 127.0.0.1:19866 http=127.0.0.1:19864
+GET http://127.0.0.1:18088/ws/v1/cluster/info HTTP 200
+{'id': 1798469280096, 'startedOn': 1798469280096, 'state': 'STARTED', 'haState': 'ACTIVE', 'rmStateStoreName': 'org.apache.hadoop.yarn.server.resourcemanager.recovery.NullRMStateStore', 'resourceManagerVersion': '3.4.3', 'resourceManagerBuildVersion': '3.4.3 from 9d50c6884666e794e45102260a4017bb31802e1b by stevel source checksum c9603bc1c4231988d03efcad81a27cf', 'resourceManagerVersionBuiltOn': '2026-02-13T14:31Z', 'hadoopVersion': '3.4.3', 'hadoopBuildVersion': '3.4.3 from 9d50c6884666e794e45102260a4017bb31802e1b by stevel source checksum 2331238c4c2929e66645316a32a8613', 'hadoopVersionBuiltOn': '2026-02-13T14:23Z', 'haZooKeeperConnectionState': 'Could not find leader elector. Verify both HA and automatic failover are enabled.'}
+GET http://127.0.0.1:18088/ws/v1/cluster/nodes HTTP 200
+NodeManager {'version': '3.4.3', 'state': 'RUNNING', 'id': 'localhost:18041', 'nodeHTTPAddress': 'localhost:18042', 'availMemoryMB': 1024, 'availableVirtualCores': 2}
+PASS HDFS + YARN readiness
+
+===== a3-pre-ui.log =====
+2026-12-28T14:57:04.664087+00:00
+GET http://127.0.0.1:19870/dfshealth.html 200 bytes= 18995
+GET http://127.0.0.1:18088/cluster 200 bytes= 15826
+RM application_1798469280096_0005 Rust-Flink M14 Track A dr.who KILLED KILLED 1798469778877 1798469794378
+RM application_1798469280096_0003 Rust-Flink M14 Track A dr.who KILLED KILLED 1798469509915 1798469589115
+RM application_1798469280096_0004 Rust-Flink M14 Track A dr.who KILLED KILLED 1798469764594 1798469776455
+
+===== a3-post-ui.log =====
+2026-12-28T14:58:11.064201+00:00
+GET http://127.0.0.1:19870/dfshealth.html 200 bytes= 18995
+GET http://127.0.0.1:18088/cluster 200 bytes= 15827
+RM application_1798469280096_0005 Rust-Flink M14 Track A dr.who KILLED KILLED 1798469778877 1798469794378
+RM application_1798469280096_0003 Rust-Flink M14 Track A dr.who KILLED KILLED 1798469509915 1798469589115
+RM application_1798469280096_0004 Rust-Flink M14 Track A dr.who KILLED KILLED 1798469764594 1798469776455
+
+===== a3-clean.log =====
+2026-12-28T14:58:43.166003+00:00
+SIGTERM 3362457 nodemanager
+2026-12-28T14:59:10.262021+00:00
+nodemanager 3362457 exited
+SIGTERM 3362354 resourcemanager
+SIGTERM 3361922 datanode
+SIGTERM 3361755 namenode
+PASS Hadoop/YARN JVMs=0 Rust AMs=0
+PASS TCP listeners=0 on 18030..18088, 19000..19002, 19090, 19249, 19864..19870
+PASS removed /tmp/m14-data/hadoop
+2026-12-28T14:59:11.911189+00:00
+
+===== a3-gates.log =====
+Mon Dec 28 14:58:02 UTC 2026
+PASS fmt --check
+   Compiling libc v0.2.192
+    Checking flink-core v0.1.0 (/workspace/rust-flink/crates/flink-core)
+    Checking twox-hash v2.1.5
+    Checking lz4_flex v0.11.7
+    Checking flink-table-common v0.1.0 (/workspace/rust-flink/crates/flink-table-common)
+    Checking flink-rpc v0.1.0 (/workspace/rust-flink/crates/flink-rpc)
+   Compiling jobserver v0.1.36
+   Compiling cc v1.16.0
+    Checking flink-formats v0.1.0 (/workspace/rust-flink/crates/flink-formats)
+   Compiling ring v0.17.14
+   Compiling zstd-sys v2.2.1+zstd.1.6.0
+   Compiling rustls v0.23.49
+    Checking rustls-webpki v0.103.17
+   Compiling zstd-safe v7.4.2
+    Checking zstd v0.13.6
+    Checking flink-network v0.1.0 (/workspace/rust-flink/crates/flink-network)
+    Checking tokio-rustls v0.26.6
+    Checking flink-filesystems v0.1.0 (/workspace/rust-flink/crates/flink-filesystems)
+    Checking flink-state v0.1.0 (/workspace/rust-flink/crates/flink-state)
+    Checking flink-connectors v0.1.0 (/workspace/rust-flink/crates/flink-connectors)
+    Checking flink-streaming-runtime v0.1.0 (/workspace/rust-flink/crates/flink-streaming-runtime)
+    Checking flink-runtime-control v0.1.0 (/workspace/rust-flink/crates/flink-runtime-control)
+    Checking flink-yarn v0.1.0 (/workspace/rust-flink/crates/flink-yarn)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 25.76s
+PASS clippy -D warnings
+   Compiling rustls v0.23.49
+   Compiling tokio-rustls v0.26.6
+   Compiling flink-filesystems v0.1.0 (/workspace/rust-flink/crates/flink-filesystems)
+   Compiling flink-connectors v0.1.0 (/workspace/rust-flink/crates/flink-connectors)
+   Compiling flink-state v0.1.0 (/workspace/rust-flink/crates/flink-state)
+   Compiling flink-streaming-runtime v0.1.0 (/workspace/rust-flink/crates/flink-streaming-runtime)
+   Compiling flink-runtime-control v0.1.0 (/workspace/rust-flink/crates/flink-runtime-control)
+   Compiling flink-yarn v0.1.0 (/workspace/rust-flink/crates/flink-yarn)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 47.49s
+     Running unittests src/lib.rs (/tmp/flink-m14-net-target/debug/deps/flink_filesystems-9742d81bc5a6e9fe)
+
+running 37 tests
+test crypto::tests::delete_checksum_rfc_1321 ... ok
+test crypto::tests::rfc_4648_and_uri_encoding ... ok
+test crypto::tests::sha_vectors_and_padding_boundaries ... ok
+test crypto::tests::hmac_rfc_2202_and_4231 ... ok
+test object_store::xml::tests::namespaces_entities_and_untrusted_xml ... ok
+test hdfs::hadoop_file_system::tests::webhdfs_endpoint_defaults_respect_scheme_port_and_gateway ... ok
+test http::date::tests::utc_formats_and_leap_days ... ok
+test oss::oss_file_system::tests::oss_v1_and_v4_reference_signatures ... ok
+test remote_tests::http_rejects_truncated_and_ambiguous_framing ... ok
+test remote_tests::http_relative_302_preserves_method_body_and_limits_redirects ... ok
+test remote_tests::remote_schemes_are_opt_in_and_check_paths ... ok
+test remote_tests::oss_signs_object_operations_with_hmac_sha1_and_sha256 ... ok
+test remote_tests::s3_and_s3a_sign_and_complete_multipart_uploads ... ok
+test remote_tests::s3_and_s3a_sign_object_operations_with_sigv4 ... ok
+test remote_tests::s3_directory_move_refuses_overlapping_and_occupied_prefixes ... ok
+test remote_tests::s3_unsuffixed_directory_delete_checks_children_and_removes_marker ... ok
+test remote_tests::s3_exclusive_rename_preserves_both_objects_on_conflict ... ok
+test remote_tests::webhdfs_direct_gateway_derived_endpoint_and_failure_mapping ... ok
+test remote_tests::webhdfs_redirects_create_and_open_and_forwards_namenode_auth ... ok
+test s3::s3_file_system::tests::aws_sigv4_get_object_reference ... ok
+test remote_tests::webhdfs_stages_and_cleans_up_a_failed_atomic_write ... ok
+test remote_tests::s3_directory_move_copies_all_pages_before_deleting_exact_keys ... ok
+test tests::atomic_rename_collision_overwrite_and_missing_source ... ok
+test tests::bare_and_qualified_local_paths_share_the_stream_backend ... ok
+test remote_tests::http_timeouts_and_header_validation ... ok
+test tests::crud_and_file_status ... ok
+test tests::directory_file_conflicts_preserve_data ... ok
+test tests::atomic_replace_keeps_an_open_checkpoint_reader_on_the_previous_file ... ok
+test tests::concurrent_atomic_creates_have_one_winner ... ok
+test tests::directory_moves_keep_descendants_and_reject_cycles ... ok
+test tests::memory_is_shared_per_registry_and_separates_authorities ... ok
+test tests::override_restore_and_reject_invalid_or_misrouted_factories ... ok
+test tests::reject_invalid_paths_and_scheme_mismatches ... ok
+test tests::parse_paths_and_authorities ... ok
+test tests::routes_registered_storage_plugins_and_reports_missing_factories ... ok
+test tests::lists_immediate_children_and_deletes_only_the_requested_tree ... ok
+test tests::atomic_publication_and_conflict_leave_no_temporary_files ... ok
+
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/webhdfs_https_tls.rs (/tmp/flink-m14-net-target/debug/deps/webhdfs_https_tls-f09b5414ca9bc971)
+
+running 8 tests
+test plaintext_redirect_requires_opt_in_and_does_not_forward_credentials ... ok
+test registry_preserves_aliases_and_rejects_plaintext_swebhdfs_endpoints ... ok
+test tls_rejects_malformed_roots_incomplete_identities_and_key_mismatches ... ok
+test trusted_ca_does_not_bypass_server_name_verification ... ok
+test swebhdfs_append_uses_mutual_tls_and_preserves_the_datanode_token ... ok
+test stalled_tls_handshake_respects_the_connect_timeout ... ok
+test https_create_open_and_metadata_forward_delegation_on_both_hops ... ok
+test untrusted_namenode_and_datanode_certificates_fail_before_http ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (/tmp/flink-m14-net-target/debug/deps/flink_metrics-a4a904beb936d8cc)
+
+running 20 tests
+test otel_reporter::tests::parse_http_dns_and_bracketed_ipv6_endpoints ... ok
+test reporter_tests::bounded_quantiles_keep_exact_streaming_totals_and_frozen_readings ... ok
+test reporter_tests::object_names_quote_literals_and_query_with_unordered_property_patterns ... ok
+test reporter_tests::otlp_rejects_invalid_urls_and_unsafe_request_headers ... ok
+test reporter_tests::prometheus_escapes_labels_filters_and_reserves_summary_and_meter_series ... ok
+test reporter_tests::jmx_typed_attributes_and_atomic_refresh_replace_the_entire_tree ... ok
+test tests::duplicate_names_and_failed_open_leave_registry_unchanged ... ok
+test reporter_tests::statsd_formats_meters_histogram_statistics_and_sanitized_tags ... ok
+test reporter_tests::otlp_groups_points_by_name_and_maps_flink_types_to_protobuf_json ... ok
+test reporter_tests::statsd_counts_utf8_bytes_and_separators_and_rejects_oversize_lines ... ok
+test tests::empty_histograms_do_not_invent_samples_or_overwrite_reserved_names ... ok
+test tests::fan_out_samples_once_and_attempts_all_reporters_on_error ... ok
+test tests::gauge_can_unregister_itself_while_being_sampled ... ok
+test tests::metric_help_and_special_float_values_follow_text_format ... ok
+test tests::prometheus_empty_snapshot_and_replacing_payload ... ok
+test tests::histograms_use_flink_summary_quantiles_and_count ... ok
+test tests::prometheus_counters_gauges_and_labels_are_sorted_escaped_and_grouped ... ok
+test tests::telemetry_snapshot_freezes_readings_and_unregisters_only_matching_labels ... ok
+test tests::sanitized_name_collisions_are_deterministic_in_either_registration_order ... ok
+test tests::tracing_emits_configured_structured_fields ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/histograms.rs (/tmp/flink-m14-net-target/debug/deps/histograms-f1f8a1ae7e29eba3)
+
+running 14 tests
+test hdr_clamps_before_counting_and_digest_retains_signed_values ... ok
+test empty_singleton_and_invalid_quantiles ... ok
+test invalid_parameters_are_config_errors ... ok
+test large_integer_moments_survive_updates_and_merges ... ok
+test hdr_precision_across_sub_bucket_boundaries_and_i64_range ... ok
+test merging_compressed_distributions_preserves_moments_and_source ... ok
+test registry_reads_each_window_once_and_freezes_expiration ... ok
+test reporter_snapshots_include_all_histogram_types ... ok
+test self_merge_checks_count_overflow_before_mutating ... ok
+test sliding_windows_expire_spikes_on_reads_and_after_idle_gaps ... ok
+test window_merge_preserves_age_and_fractional_bucket_boundaries ... ok
+test digest_centroids_stay_bounded_and_monotone_with_repeated_values ... ok
+test concurrent_updates_and_snapshots_are_consistent ... ok
+test million_log_normal_latencies ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
+
+     Running tests/network.rs (/tmp/flink-m14-net-target/debug/deps/network-d17dfcd27f2a8ea4)
+
+running 8 tests
+test dropping_exporter_releases_its_listener ... ok
+test blocking_gauge_does_not_block_health_checks ... ok
+test otlp_posts_json_and_only_commits_deltas_after_2xx ... ok
+test registry_fans_out_one_sample_to_all_transports ... ok
+test statsd_udp_packets_contain_every_line_and_respect_the_byte_limit ... ok
+test jmx_bridge_serves_current_tree_and_decodes_property_filters ... ok
+test prometheus_concurrent_live_scrapes_routes_and_shutdown ... ok
+test otlp_times_out_if_the_collector_never_responds ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src/lib.rs (/tmp/flink-m14-net-target/debug/deps/flink_yarn-2dd9f97e7914875a)
+
+running 68 tests
+test client::only_global_job_termination_ends_a_dedicated_application ... ok
+test client::native::node_manager::tests::nm_token_rotation_is_per_node_and_invalid_batches_are_atomic ... ok
+test client::tests::capacity_percentages_use_total_resources_and_unknown_queue_fails ... ok
+test client::tests::cluster_info_decodes_rm_versions_and_rejects_a_missing_envelope ... ok
+test client::tests::mock_stop_is_fenced_restores_capacity_and_reports_once ... ok
+test client::tests::failover_on_disconnect_and_503_then_stick_to_healthy_rm ... ok
+test client::tests::launch_credentials_are_protected_even_on_an_anonymous_connection ... ok
+test client::tests::redirect_budget_permanent_errors_and_malformed_replies_are_bounded ... ok
+test client::tests::rm_lifecycle_redirects_replay_the_submission_and_follow_active_rm ... ok
+test ipc::sasl::loopback::authentication_errors_prevent_connection_context ... ok
+test client::tests::amrm_and_node_manager_round_trip_allocations_retry_and_authenticate ... ok
+test client::tests::transient_retry_limit_and_foreign_grant_rejection ... ok
+test ipc::sasl::loopback::protected_concurrent_calls_accept_coalesced_out_of_order_replies ... ok
+test ipc::sasl::loopback::scheduler_supplies_nm_login_separately_from_container_launch_token ... ok
+test ipc::sasl::loopback::hdts_token_amrm_and_nm_all_qops ... ok
+test ipc::sasl::tests::digest_rejects_premature_success_and_incompatible_offers ... ok
+test ipc::sasl::tests::hadoop_sasl_proto_matches_tags_and_preserves_presence ... ok
+test ipc::sasl::tests::quoted_lists_escaping_and_qop_priority_are_unambiguous ... ok
+test ipc::sasl::loopback::tampered_or_plaintext_replies_close_the_protected_connection ... ok
+test ipc::sasl::tests::rfc_1321_and_2831_known_answers_and_server_authentication ... ok
+test ipc::sasl::loopback::kerberos_multi_round_amrm_and_nm_security_layers ... ok
+test ipc::sasl::tests::rfc_2831_records_match_independent_hmac_and_rc4_vectors ... ok
+test ipc::tests::amrm_field_numbers_and_float_wire_type_are_explicit ... ok
+test ipc::sasl::tests::system_provider_returns_an_error_for_a_missing_ticket_cache ... ok
+test ipc::tests::apache_nm_tokens_use_allocation_tag_nine_and_registration_tag_six ... ok
+test ipc::tests::localization_and_launch_fields_preserve_explicit_defaults_and_order ... ok
+test ipc::tests::malformed_lengths_tags_types_and_required_fields_are_rejected ... ok
+test ipc::tests::method_header_and_connection_context_follow_hadoop_tags ... ok
+test ipc::tests::fixed_values_strings_and_successive_frames_are_bounded ... ok
+test ipc::tests::node_manager_batches_preserve_successes_failures_and_nested_causes ... ok
+test ipc::tests::recursive_exception_depth_is_limited_before_stack_exhaustion ... ok
+test ipc::tests::register_allocate_and_finish_master_messages_round_trip ... ok
+test ipc::tests::rpc_headers_distinguish_zigzag_calls_from_unsigned_responses ... ok
+test ipc::tests::unknown_fields_of_every_wire_type_are_skipped_between_known_fields ... ok
+test ipc::tests::unknown_optional_enums_preserve_prior_values_and_required_status_is_checked ... ok
+test ipc::tests::varints_and_twos_complement_integers_match_protobuf_bytes ... ok
+test ipc::tests::zigzag_including_signed_extremes ... ok
+test security::tests::both_hdts_versions_are_opaque_launch_context_tokens ... ok
+test security::tests::credentials_reject_truncation_invalid_headers_entries_and_lengths ... ok
+test security::tests::failed_replacement_never_sends_expired_credentials_or_untrusted_redirects ... ok
+test security::tests::hdts_v0_matches_writable_stream_and_opaque_launch_buffer ... ok
+test security::tests::hdts_v1_matches_delimited_credentials_and_required_empty_token_fields ... ok
+test security::tests::merges_keep_existing_aliases_and_support_long_binary_values ... ok
+test security::tests::expired_token_is_replaced_once_for_concurrent_requests ... ok
+test security::tests::static_credentials_have_exact_expiry_and_redacted_errors ... ok
+test ipc::sasl::tests::records_reject_corruption_reflection_replay_and_truncation ... ok
+test security::tests::renews_before_expiry_and_retains_token_when_only_deadline_changes ... ok
+test security::tests::writable_text_lengths_count_utf8_bytes ... ok
+test security::tests::writable_vint_sign_markers_and_big_endian_magnitudes ... ok
+test tests::canonical_yarn_ids ... ok
+test tests::cleanup_refuses_foreign_directories ... ok
+test tests::defaults_match_flink_yarn_options ... ok
+test tests::current_keys_and_explicit_values_override_legacy_defaults ... ok
+test tests::invalid_launch_contexts_fail_before_submission ... ok
+test tests::invalid_configuration_never_falls_back_to_defaults ... ok
+test tests::java_command_preserves_argument_boundaries_and_redacts_tokens ... ok
+test tests::java_template_and_native_commands_are_deterministic ... ok
+test tests::local_source_to_memory_and_explicit_cleanup ... ok
+test tests::partial_upload_rolls_back_without_removing_shared_or_sibling_resources ... ok
+test tests::rollback_checks_the_marker_even_when_the_uploader_is_still_open ... ok
+test tests::security_and_runtime_hints_validate_localization_boundaries ... ok
+test tests::parses_nested_toml_and_resolves_fallbacks ... ok
+test tests::staging_uses_destination_metadata_and_ieee_crc32 ... ok
+test tests::submission_builder_carries_am_and_scheduler_options ... ok
+test tests::submission_builder_rechecks_nested_records ... ok
+test tests::unsafe_names_collisions_and_existing_directories_are_rejected ... ok
+test security::tests::timer_renews_during_idle_period_without_a_second_consumer ... ok
+test client::tests::read_deadline_fails_over_without_waiting_for_stalled_rm ... ok
+
+test result: ok. 68 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/deployment.rs (/tmp/flink-m14-net-target/debug/deps/deployment-b20d774ed712e797)
+
+running 10 tests
+test am_failure_window_is_independent_of_worker_failure_budget ... ok
+test missing_resource_and_late_builder_error_roll_back_partial_uploads ... ok
+test global_am_budget_counts_failures_across_long_intervals ... ok
+test queue_accounts_for_managed_and_external_application_masters ... ok
+test native_application_and_worker_binaries_are_localized_separately ... ok
+test application_localizes_dist_job_archives_config_and_shared_libs ... ok
+test validation_and_capacity_checks_precede_staging ... ok
+test rejected_submission_rolls_back_only_the_failed_application ... ok
+test session_submit_retrieve_register_and_kill ... ok
+test staged_settings_preserve_ha_and_resource_descriptors_round_trip ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/driver.rs (/tmp/flink-m14-net-target/debug/deps/driver-71e65afd64ff8568)
+
+running 12 tests
+test abnormal_exit_retries_then_oom_at_threshold_stops_all_demand ... ok
+test client_kill_fences_the_driver_and_reclaims_its_whole_queue ... ok
+test excess_allocations_are_returned_and_never_started ... ok
+test driver_lifecycle_guards_and_normal_deregistration ... ok
+test failed_node_manager_launch_is_released_and_retried_once ... ok
+test heartbeat_starts_matching_workers_and_releases_once ... ok
+test capacity_backpressure_pending_cancellation_and_reallocation ... ok
+test oom_replacement_preserves_nondefault_worker_shape ... ok
+test release_racing_a_failure_does_not_resurrect_cancelled_demand ... ok
+test stale_am_cannot_consume_allocations_or_finish_a_new_attempt ... ok
+test repeated_preemption_replaces_workers_without_charging_the_budget ... ok
+test successful_exit_retires_demand_and_duplicate_exit_is_rejected ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/hrpc.rs (/tmp/flink-m14-net-target/debug/deps/hrpc-9a2fa34996aa1579)
+
+running 7 tests
+test malformed_frames_and_wrong_call_ids_close_the_connection ... ok
+test multiplexes_out_of_order_replies_and_reuses_the_same_connection ... ok
+test error_is_per_call_and_fatal_preserves_remote_exception_for_all_waiters ... ok
+test native::node_failure_in_a_successful_rpc_is_not_a_successful_container_operation ... ok
+test native::factory_switches_both_driver_protocols_and_keeps_json_as_the_default ... ok
+test io_deadline_and_explicit_shutdown_interrupt_stalled_responses ... ok
+test native::amrm_and_nm_exchange_grants_launch_credentials_statuses_and_completions ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/https.rs (/tmp/flink-m14-net-target/debug/deps/https-8e9896f5a85aa066)
+
+running 5 tests
+test incomplete_or_mismatched_client_keys_fail_before_connecting ... ok
+test https_rejects_downgrade_even_to_an_explicit_http_origin ... ok
+test mutual_tls_authenticates_the_renewal_client_with_a_pem_identity ... ok
+test https_rejects_unknown_issuer_wrong_name_and_missing_client_certificate ... ok
+test https_ha_replays_put_and_refreshes_authentication_on_the_tls_hop ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/m8_native_staging_and_heartbeat.rs (/tmp/flink-m14-net-target/debug/deps/m8_native_staging_and_heartbeat-3db0eab73c800679)
+
+running 12 tests
+test cancellation_and_shutdown_interrupt_a_long_transport_backoff ... ok
+test dropping_the_last_handle_releases_an_abandoned_application ... ok
+test fencing_stops_the_old_loop_without_unregistering_a_new_attempt ... ok
+test hdfs_publishes_exclusively_and_only_the_owner_can_clean_up ... ok
+test remote_registration_verifies_metadata_and_never_stages_a_copy ... ok
+test native_session_reuses_remote_binaries_and_rolls_back_collisions ... ok
+test native_application_localizes_both_roles_graph_settings_and_user_files ... ok
+test file_uri_staging_and_local_binary_sources_use_destination_metadata ... ok
+test shutdown_drains_commands_accepted_by_other_handles_before_closing ... ok
+test transport_backoff_resets_on_success_then_fails_once_at_the_limit ... ok
+test requests_and_releases_wake_idle_loop_and_pending_work_polls_faster ... ok
+test termination_precedes_replacement_and_the_final_fatal_event ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+   Doc-tests flink_filesystems
+
+running 1 test
+test crates/flink-filesystems/src/lib.rs - (line 4) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+
+   Doc-tests flink_metrics
+
+running 1 test
+test crates/flink-metrics/src/lib.rs - (line 12) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.96s
+
+   Doc-tests flink_yarn
+
+running 2 tests
+test crates/flink-yarn/src/ipc/sasl.rs - ipc::sasl (line 5) ... ok
+test crates/flink-yarn/src/lib.rs - (line 14) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.23s
+
+PASS cargo test
+Mon Dec 28 14:59:26 UTC 2026
+
+===== a3-final-check.log =====
+2026-12-28T15:01:16.444672+00:00
+PASS SHA-256 unchanged for all 55 Cargo.toml / Cargo.lock files (A1, A3, final)
+4444dd3468bacbd44229334ef5ae9b88aa7c33b65a96cbe0552e449195853d7b  Cargo.toml
+00e4ce2aa7f79aedaccc2b2a4b6c795078a551ff7dbc1e5456c0561db92c877e  Cargo.lock
+PASS Track A services stopped, Hadoop/YARN JVMs=0, minio/prometheus/hadoop data dirs absent
+Other directories under /tmp/m14-data/ = java_flink_bench, postgres
+track_a_hdfs_nn_ui.png 1440x900 95519 bytes SHA256 41c2fbe738e6a23f9283ee204aa96723e97b8dd4e7546742a32ee6fcbfa7d48c
+track_a_hrpc_webhdfs_terminal.png 1440x1080 266835 bytes SHA256 ce8269c03c09c7eed6dde71f1fd479237d828f2cc6b2b481a7c1a6463f5b8f20
+track_a_minio_ui.png 1440x900 356435 bytes SHA256 4f790365ad0fee77d5af3982f4817b2529337a1c5d77a2de68ac189bf8339700
+track_a_prometheus_targets.png 1440x900 47783 bytes SHA256 3cd310ef217628f90a9d00a2ac1581c6be0467757040e3f4ef76d1592c7fa97f
+track_a_yarn_rm_ui.png 1440x900 121567 bytes SHA256 54d32eb9ffc699247f883a37183ed0ca7eca4f7ab62380fc79fad8101b919912
+PASS fmt diff=0 clippy warnings=0 tests=205 passed, 0 failed, 0 ignored

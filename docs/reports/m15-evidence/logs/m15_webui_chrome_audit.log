@@ -1,0 +1,1868 @@
+================================================================================================
+APACHE FLINK 2.0.0 WEB UI - CHROME DEVTOOLS PROTOCOL (CDP) RAW AUDIT LOG
+================================================================================================
+Timestamp      : 2026-12-28T18:21:19-0800
+CDP Port       : 19222
+WebSocket URL  : ws://127.0.0.1:19222/devtools/page/5F08A5A161E83D4643299DCFBE2F8E8C
+Base URL       : http://127.0.0.1:18085
+Job ID (jid)   : 2ff4871c531749a0bd1850754f5161f8
+Job State      : running
+TaskManager ID : tm-0
+Screenshots Dir: /workspace/rust-flink/docs/reports/m15-evidence/screenshots
+Overall Verdict: PASS
+
+================================================================================================
+PAGE 01: 01_overview.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/overview
+Final URL       : http://127.0.0.1:18085/#/overview
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/01_overview.png (64868 bytes)
+Rendered Content: YES
+Body Text (300c): Apache Flink Dashboard Overview Jobs Running Jobs Completed Jobs Task Managers Job Manager Submit New Job Version: 2.0.0 Commit: unknown Message: 0 1 2 3 4 5 6 7 8 9 Available Task Slots 6 Total Task Slots8Task Managers2 Running Jobs 1 Finished1Canceled0Failed0 Running Job List Job Name
+
+HTTP Requests (20 total | 2xx=20 3xx=0 4xx=0 5xx=0 404=0 500=0):
+  [200] GET http://127.0.0.1:18085/ [text/html]
+  [200] GET http://127.0.0.1:18085/runtime.a9f252ddc1b38472.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/polyfills.b61feeb5bc87c5c0.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/main.0ad72bff013cef50.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/styles.776962672da4f6d2.css [text/css]
+  [200] GET http://127.0.0.1:18085/assets/favicon/manifest.json [application/json]
+  [200] GET http://127.0.0.1:18085/config [application/json]
+  [200] GET http://127.0.0.1:18085/8008.b74a325807bd4585.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/7359.e55d99738ccd7051.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/513.4d72fbb53e229e7a.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/9247.a453931a771baf55.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/5703.36246ece15db8e59.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/5154.5e17c5a8001ab10f.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/3130.f8334b2c26716eb2.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/9227.a466e08e722a1832.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/8428.44ec7172ac02eba2.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/assets/images/flink.svg [image/svg+xml]
+  [200] GET http://127.0.0.1:18085/assets/favicon/favicon.ico [image/x-icon]
+  [200] GET http://127.0.0.1:18085/overview [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/overview [application/json]
+
+4xx/5xx Response Bodies (0):
+  (none)
+
+JS Console / Log / Exception Errors (0 unique, 0 raw events):
+  (none)
+------------------------------------------------------------------------------------------------
+
+================================================================================================
+PAGE 02: 02_jobs_list.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/job/running
+Final URL       : http://127.0.0.1:18085/#/job/running
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/02_jobs_list.png (41043 bytes)
+Rendered Content: YES
+Body Text (300c): Apache Flink Dashboard Overview Jobs Running Jobs Completed Jobs Task Managers Job Manager Submit New Job Version: 2.0.0 Commit: unknown Message: 0 1 2 3 4 5 6 7 8 9 Running Jobs Job Name Start Time Duration End Time Tasks Status M15-Live-Streaming-Pipeline 2026-12-28 18:20:21.61
+
+HTTP Requests (3 total | 2xx=3 3xx=0 4xx=0 5xx=0 404=0 500=0):
+  [200] GET http://127.0.0.1:18085/2368.aa20d3413b3e15b8.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobs/overview [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/overview [application/json]
+
+4xx/5xx Response Bodies (0):
+  (none)
+
+JS Console / Log / Exception Errors (0 unique, 0 raw events):
+  (none)
+------------------------------------------------------------------------------------------------
+
+================================================================================================
+PAGE 03: 03_job_detail_overview_dag.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/overview
+Final URL       : http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/overview
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/03_job_detail_overview_dag.png (95743 bytes)
+Rendered Content: YES
+Body Text (300c): Apache Flink Dashboard Overview Jobs Running Jobs Completed Jobs Task Managers Job Manager Submit New Job Version: 2.0.0 Commit: unknown Message: 0 1 2 3 4 5 6 7 8 9 M15-Live-Streaming-Pipeline Cancel Job Job ID 2ff4871c531749a0bd1850754f5161f8 Job State RUNNING 4 Actions Job Manager Lo
+
+HTTP Requests (27 total | 2xx=27 3xx=0 4xx=0 5xx=0 404=0 500=0):
+  [200] GET http://127.0.0.1:18085/3083.90c70648026cbeab.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/2000.c04c3981888160dd.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/4809.afa4925ffe5bcc44.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/8531.7476343f86cd03ef.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/7826.3033bab2552426c9.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/6576.86b98ae9c2d5b490.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/7748.f340421b378176a0.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/8235.4d27aca6a86b1cd7.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobs/overview [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8 [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/34e03ac5d77b4c6fb3cf1b19f39ccd01/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/77ca8f34a3334d4d9a874df9e6459bff/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/9feea4dd2cf545be8c1494557e8ab1c6/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/21a59cfb531647abbeeab5a7a9efc818/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/34e03ac5d77b4c6fb3cf1b19f39ccd01/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/77ca8f34a3334d4d9a874df9e6459bff/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/9feea4dd2cf545be8c1494557e8ab1c6/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/21a59cfb531647abbeeab5a7a9efc818/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8 [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/34e03ac5d77b4c6fb3cf1b19f39ccd01/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/77ca8f34a3334d4d9a874df9e6459bff/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/9feea4dd2cf545be8c1494557e8ab1c6/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/21a59cfb531647abbeeab5a7a9efc818/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/34e03ac5d77b4c6fb3cf1b19f39ccd01/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/77ca8f34a3334d4d9a874df9e6459bff/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/9feea4dd2cf545be8c1494557e8ab1c6/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/vertices/21a59cfb531647abbeeab5a7a9efc818/watermarks [application/json]
+
+4xx/5xx Response Bodies (0):
+  (none)
+
+JS Console / Log / Exception Errors (0 unique, 0 raw events):
+  (none)
+------------------------------------------------------------------------------------------------
+
+================================================================================================
+PAGE 04: 04_job_detail_checkpoints.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/checkpoints
+Final URL       : http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/checkpoints
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/04_job_detail_checkpoints.png (116060 bytes)
+Rendered Content: YES
+Body Text (300c): Apache Flink Dashboard Overview Jobs Running Jobs Completed Jobs Task Managers Job Manager Submit New Job Version: 2.0.0 Commit: unknown Message: 0 1 2 3 4 5 6 7 8 9 M15-Live-Streaming-Pipeline Cancel Job Job ID 2ff4871c531749a0bd1850754f5161f8 Job State RUNNING 4 Actions Job Manager Lo
+
+HTTP Requests (7 total | 2xx=7 3xx=0 4xx=0 5xx=0 404=0 500=0):
+  [200] GET http://127.0.0.1:18085/7435.f1fe07a09c59cf92.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/checkpoints [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/checkpoints/config [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/checkpoints/config [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/checkpoints/details/15 [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8 [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8 [application/json]
+
+4xx/5xx Response Bodies (0):
+  (none)
+
+JS Console / Log / Exception Errors (0 unique, 0 raw events):
+  (none)
+------------------------------------------------------------------------------------------------
+
+================================================================================================
+PAGE 05: 05_job_detail_config.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/configuration
+Final URL       : http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/configuration
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/05_job_detail_config.png (67223 bytes)
+Rendered Content: YES
+Body Text (300c): Apache Flink Dashboard Overview Jobs Running Jobs Completed Jobs Task Managers Job Manager Submit New Job Version: 2.0.0 Commit: unknown Message: 0 1 2 3 4 5 6 7 8 9 M15-Live-Streaming-Pipeline Cancel Job Job ID 2ff4871c531749a0bd1850754f5161f8 Job State RUNNING 4 Actions Job Manager Lo
+
+HTTP Requests (6 total | 2xx=6 3xx=0 4xx=0 5xx=0 404=0 500=0):
+  [200] GET http://127.0.0.1:18085/6497.2d68c2632b6c8e6b.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/config [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8 [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/config [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8 [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/config [application/json]
+
+4xx/5xx Response Bodies (0):
+  (none)
+
+JS Console / Log / Exception Errors (0 unique, 0 raw events):
+  (none)
+------------------------------------------------------------------------------------------------
+
+================================================================================================
+PAGE 06: 06_job_detail_exceptions.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/exceptions
+Final URL       : http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/exceptions
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/06_job_detail_exceptions.png (58810 bytes)
+Rendered Content: YES
+Body Text (300c): Apache Flink Dashboard Overview Jobs Running Jobs Completed Jobs Task Managers Job Manager Submit New Job Version: 2.0.0 Commit: unknown Message: 0 1 2 3 4 5 6 7 8 9 M15-Live-Streaming-Pipeline Cancel Job Job ID 2ff4871c531749a0bd1850754f5161f8 Job State RUNNING 4 Actions Job Manager Lo
+
+HTTP Requests (13 total | 2xx=12 3xx=0 4xx=0 5xx=0 404=0 500=0):
+  [200] GET http://127.0.0.1:18085/6724.28a0a3a214cd7674.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/2444.a1d49959043e8349.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8/exceptions?maxExceptions=10 [application/json]
+  [200] GET http://127.0.0.1:18085/assets/vs/loader.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/assets/vs/editor/editor.main.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/assets/vs/editor/editor.main.css [text/css]
+  [200] GET http://127.0.0.1:18085/assets/vs/editor/editor.main.nls.js [application/javascript]
+  [NO-RESPONSE] GET http://127.0.0.1:18085/assets/vs/base/worker/workerMain.js
+  [200] GET http://127.0.0.1:18085/assets/vs/basic-languages/apex/apex.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8 [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8 [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8 [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/2ff4871c531749a0bd1850754f5161f8 [application/json]
+
+4xx/5xx Response Bodies (0):
+  (none)
+
+JS Console / Log / Exception Errors (0 unique, 0 raw events):
+  (none)
+------------------------------------------------------------------------------------------------
+
+================================================================================================
+PAGE 07: 07_taskmanagers_list.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/task-manager
+Final URL       : http://127.0.0.1:18085/#/task-manager
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/07_taskmanagers_list.png (47621 bytes)
+Rendered Content: YES
+Body Text (300c): Apache Flink Dashboard Overview Jobs Running Jobs Completed Jobs Task Managers Job Manager Submit New Job Version: 2.0.0 Commit: unknown Message: 0 1 2 3 4 5 6 7 8 9 Task Managers Path, ID Data Port Last Heartbeat All Slots Free Slots CPU Cores Physical MEM JVM Heap Size Fl
+
+HTTP Requests (4 total | 2xx=4 3xx=0 4xx=0 5xx=0 404=0 500=0):
+  [200] GET http://127.0.0.1:18085/common.f24b4f58cfbf3400.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/7444.3ab5e257c8b87f67.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/taskmanagers [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers [application/json]
+
+4xx/5xx Response Bodies (0):
+  (none)
+
+JS Console / Log / Exception Errors (0 unique, 0 raw events):
+  (none)
+------------------------------------------------------------------------------------------------
+
+================================================================================================
+PAGE 08: 08_taskmanager_detail.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/task-manager/tm-0/metrics
+Final URL       : http://127.0.0.1:18085/#/task-manager/tm-0/metrics
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/08_taskmanager_detail.png (96464 bytes)
+Rendered Content: YES
+Body Text (300c): Apache Flink Dashboard Overview Jobs Running Jobs Completed Jobs Task Managers Job Manager Submit New Job Version: 2.0.0 Commit: unknown Message: 0 1 2 3 4 5 6 7 8 9 tm-0 Path tcp://127.0.0.1:16224/taskexecutor Free/All Slots 3 / 4 Last Heartbeat 2026-12-28 18:21:06 Data Port -1 CPU Cores
+
+HTTP Requests (11 total | 2xx=11 3xx=0 4xx=0 5xx=0 404=0 500=0):
+  [200] GET http://127.0.0.1:18085/7064.24e76bb44f9c646b.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/1801.f974c6db3134b5c6.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/assets/images/memory-model.svg [image/svg+xml]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0/metrics?get=Status.JVM.Memory.Heap.Used,Status.JVM.Memory.Heap.Max,Status.Shuffle.Netty.UsedMemory,Status.Shuffle.Netty.TotalMemory,Status.Flink.Memory.Managed.Used,Status.Flink.Memory.Managed.Total,Status.JVM.Memory.Metaspace.Used,Status.JVM.Memory.Metaspace.Max [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0/metrics?get=Status.JVM.Memory.Heap.Used,Status.JVM.Memory.Heap.Max,Status.Shuffle.Netty.UsedMemory,Status.Shuffle.Netty.TotalMemory,Status.Flink.Memory.Managed.Used,Status.Flink.Memory.Managed.Total,Status.JVM.Memory.Metaspace.Used,Status.JVM.Memory.Metaspace.Max [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0/metrics?get=Status.JVM.Memory.Heap.Used,Status.JVM.Memory.Heap.Max,Status.Shuffle.Netty.UsedMemory,Status.Shuffle.Netty.TotalMemory,Status.Flink.Memory.Managed.Used,Status.Flink.Memory.Managed.Total,Status.JVM.Memory.Metaspace.Used,Status.JVM.Memory.Metaspace.Max [application/json]
+
+4xx/5xx Response Bodies (0):
+  (none)
+
+JS Console / Log / Exception Errors (0 unique, 0 raw events):
+  (none)
+------------------------------------------------------------------------------------------------
+
+================================================================================================
+PAGE 09: 09_jobmanager_config.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/job-manager/config
+Final URL       : http://127.0.0.1:18085/#/job-manager/config
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/09_jobmanager_config.png (47048 bytes)
+Rendered Content: YES
+Body Text (300c): Apache Flink Dashboard Overview Jobs Running Jobs Completed Jobs Task Managers Job Manager Submit New Job Version: 2.0.0 Commit: unknown Message: 0 1 2 3 4 5 6 7 8 9 Metrics Configuration Logs Stdout Log List Thread Dump Profiler Configurations rest.address 127.0.0.1 rest.port 35147 rest.
+
+HTTP Requests (4 total | 2xx=4 3xx=0 4xx=0 5xx=0 404=0 500=0):
+  [200] GET http://127.0.0.1:18085/1076.c285d52287dd5344.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/1241.a6facf1c885ba60b.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobmanager/config [application/json]
+  [200] GET http://127.0.0.1:18085/jobmanager/environment [application/json]
+
+4xx/5xx Response Bodies (0):
+  (none)
+
+JS Console / Log / Exception Errors (0 unique, 0 raw events):
+  (none)
+------------------------------------------------------------------------------------------------
+
+================================================================================================
+PAGE 10: 10_jobmanager_logs.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/job-manager/log
+Final URL       : http://127.0.0.1:18085/#/job-manager/log
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/10_jobmanager_logs.png (40597 bytes)
+Rendered Content: YES
+Body Text (300c): Apache Flink Dashboard Overview Jobs Running Jobs Completed Jobs Task Managers Job Manager Submit New Job Version: 2.0.0 Commit: unknown Message: 0 1 2 3 4 5 6 7 8 9 Metrics Configuration Logs Stdout Log List Thread Dump Profiler Log Name Last Modified Time Size (KB) jobmanager.log
+
+HTTP Requests (2 total | 2xx=2 3xx=0 4xx=0 5xx=0 404=0 500=0):
+  [200] GET http://127.0.0.1:18085/8859.5ef2971a0938f5d2.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobmanager/logs [application/json]
+
+4xx/5xx Response Bodies (0):
+  (none)
+
+JS Console / Log / Exception Errors (0 unique, 0 raw events):
+  (none)
+------------------------------------------------------------------------------------------------
+
+================================================================================================
+PAGE 11: 11_submit_new_job.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/submit
+Final URL       : http://127.0.0.1:18085/#/submit
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/11_submit_new_job.png (36870 bytes)
+Rendered Content: YES
+Body Text (300c): Apache Flink Dashboard Overview Jobs Running Jobs Completed Jobs Task Managers Job Manager Submit New Job Version: 2.0.0 Commit: unknown Message: 0 1 2 3 4 5 6 7 8 9 Uploaded Jars Add New Name Upload Time Entry Class No Data Plan Visualization
+
+HTTP Requests (4 total | 2xx=4 3xx=0 4xx=0 5xx=0 404=0 500=0):
+  [200] GET http://127.0.0.1:18085/8927.4c520c905acb3890.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/3596.d4d1e744e86d31da.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jars [application/json]
+  [200] GET http://127.0.0.1:18085/jars [application/json]
+
+4xx/5xx Response Bodies (0):
+  (none)
+
+JS Console / Log / Exception Errors (0 unique, 0 raw events):
+  (none)
+------------------------------------------------------------------------------------------------
+
+================================================================================================
+FINAL JSON SUMMARY
+================================================================================================
+{
+  "verdict": "PASS",
+  "fatal_error": null,
+  "base_url": "http://127.0.0.1:18085",
+  "jid": "2ff4871c531749a0bd1850754f5161f8",
+  "job_state": "running",
+  "tmid": "tm-0",
+  "pages_expected": 11,
+  "pages_audited": 11,
+  "pages_rendered_ok": 11,
+  "total_requests": 101,
+  "status_counts": {
+    "2xx": 100,
+    "3xx": 0,
+    "4xx": 0,
+    "5xx": 0
+  },
+  "count_2xx": 100,
+  "count_3xx": 0,
+  "count_4xx": 0,
+  "count_5xx": 0,
+  "count_404": 0,
+  "count_500": 0,
+  "total_404_500_count": 0,
+  "network_loading_failures": 0,
+  "unhandled_network_failures": 0,
+  "total_js_error_count": 0,
+  "per_page": [
+    {
+      "index": 1,
+      "screenshot": "01_overview.png",
+      "screenshot_path": "/workspace/rust-flink/docs/reports/m15-evidence/screenshots/01_overview.png",
+      "screenshot_bytes": 64868,
+      "requested_url": "http://127.0.0.1:18085/#/overview",
+      "final_url": "http://127.0.0.1:18085/#/overview",
+      "rendered_ok": true,
+      "body_text_preview": "Apache Flink Dashboard\nOverview\nJobs\nRunning Jobs\nCompleted Jobs\nTask Managers\nJob Manager\nSubmit New Job\nVersion: 2.0.0 Commit: unknown Message:\n\n0\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\nAvailable Task Slots\n6\nTotal Task Slots8Task Managers2\nRunning Jobs\n1\nFinished1Canceled0Failed0\nRunning Job List\nJob Name\n\t",
+      "total_requests": 20,
+      "count_2xx": 20,
+      "count_3xx": 0,
+      "count_4xx": 0,
+      "count_5xx": 0,
+      "count_404": 0,
+      "count_500": 0,
+      "network_loading_failures": 0,
+      "unhandled_network_failures": 0,
+      "js_error_count": 0,
+      "http_errors": [],
+      "js_errors": [],
+      "page_pass": true
+    },
+    {
+      "index": 2,
+      "screenshot": "02_jobs_list.png",
+      "screenshot_path": "/workspace/rust-flink/docs/reports/m15-evidence/screenshots/02_jobs_list.png",
+      "screenshot_bytes": 41043,
+      "requested_url": "http://127.0.0.1:18085/#/job/running",
+      "final_url": "http://127.0.0.1:18085/#/job/running",
+      "rendered_ok": true,
+      "body_text_preview": "Apache Flink Dashboard\nOverview\nJobs\nRunning Jobs\nCompleted Jobs\nTask Managers\nJob Manager\nSubmit New Job\nVersion: 2.0.0 Commit: unknown Message:\n\n0\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\nRunning Jobs\nJob Name\n\t\nStart Time\n\t\nDuration\n\t\nEnd Time\n\tTasks\t\nStatus\n\nM15-Live-Streaming-Pipeline\t2026-12-28 18:20:21.61",
+      "total_requests": 3,
+      "count_2xx": 3,
+      "count_3xx": 0,
+      "count_4xx": 0,
+      "count_5xx": 0,
+      "count_404": 0,
+      "count_500": 0,
+      "network_loading_failures": 0,
+      "unhandled_network_failures": 0,
+      "js_error_count": 0,
+      "http_errors": [],
+      "js_errors": [],
+      "page_pass": true
+    },
+    {
+      "index": 3,
+      "screenshot": "03_job_detail_overview_dag.png",
+      "screenshot_path": "/workspace/rust-flink/docs/reports/m15-evidence/screenshots/03_job_detail_overview_dag.png",
+      "screenshot_bytes": 95743,
+      "requested_url": "http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/overview",
+      "final_url": "http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/overview",
+      "rendered_ok": true,
+      "body_text_preview": "Apache Flink Dashboard\nOverview\nJobs\nRunning Jobs\nCompleted Jobs\nTask Managers\nJob Manager\nSubmit New Job\nVersion: 2.0.0 Commit: unknown Message:\n\n0\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\nM15-Live-Streaming-Pipeline\nCancel Job\nJob ID\t2ff4871c531749a0bd1850754f5161f8\tJob State\t\nRUNNING\n4\n\tActions\tJob Manager Lo",
+      "total_requests": 27,
+      "count_2xx": 27,
+      "count_3xx": 0,
+      "count_4xx": 0,
+      "count_5xx": 0,
+      "count_404": 0,
+      "count_500": 0,
+      "network_loading_failures": 0,
+      "unhandled_network_failures": 0,
+      "js_error_count": 0,
+      "http_errors": [],
+      "js_errors": [],
+      "page_pass": true
+    },
+    {
+      "index": 4,
+      "screenshot": "04_job_detail_checkpoints.png",
+      "screenshot_path": "/workspace/rust-flink/docs/reports/m15-evidence/screenshots/04_job_detail_checkpoints.png",
+      "screenshot_bytes": 116060,
+      "requested_url": "http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/checkpoints",
+      "final_url": "http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/checkpoints",
+      "rendered_ok": true,
+      "body_text_preview": "Apache Flink Dashboard\nOverview\nJobs\nRunning Jobs\nCompleted Jobs\nTask Managers\nJob Manager\nSubmit New Job\nVersion: 2.0.0 Commit: unknown Message:\n\n0\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\nM15-Live-Streaming-Pipeline\nCancel Job\nJob ID\t2ff4871c531749a0bd1850754f5161f8\tJob State\t\nRUNNING\n4\n\tActions\tJob Manager Lo",
+      "total_requests": 7,
+      "count_2xx": 7,
+      "count_3xx": 0,
+      "count_4xx": 0,
+      "count_5xx": 0,
+      "count_404": 0,
+      "count_500": 0,
+      "network_loading_failures": 0,
+      "unhandled_network_failures": 0,
+      "js_error_count": 0,
+      "http_errors": [],
+      "js_errors": [],
+      "page_pass": true
+    },
+    {
+      "index": 5,
+      "screenshot": "05_job_detail_config.png",
+      "screenshot_path": "/workspace/rust-flink/docs/reports/m15-evidence/screenshots/05_job_detail_config.png",
+      "screenshot_bytes": 67223,
+      "requested_url": "http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/configuration",
+      "final_url": "http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/configuration",
+      "rendered_ok": true,
+      "body_text_preview": "Apache Flink Dashboard\nOverview\nJobs\nRunning Jobs\nCompleted Jobs\nTask Managers\nJob Manager\nSubmit New Job\nVersion: 2.0.0 Commit: unknown Message:\n\n0\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\nM15-Live-Streaming-Pipeline\nCancel Job\nJob ID\t2ff4871c531749a0bd1850754f5161f8\tJob State\t\nRUNNING\n4\n\tActions\tJob Manager Lo",
+      "total_requests": 6,
+      "count_2xx": 6,
+      "count_3xx": 0,
+      "count_4xx": 0,
+      "count_5xx": 0,
+      "count_404": 0,
+      "count_500": 0,
+      "network_loading_failures": 0,
+      "unhandled_network_failures": 0,
+      "js_error_count": 0,
+      "http_errors": [],
+      "js_errors": [],
+      "page_pass": true
+    },
+    {
+      "index": 6,
+      "screenshot": "06_job_detail_exceptions.png",
+      "screenshot_path": "/workspace/rust-flink/docs/reports/m15-evidence/screenshots/06_job_detail_exceptions.png",
+      "screenshot_bytes": 58810,
+      "requested_url": "http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/exceptions",
+      "final_url": "http://127.0.0.1:18085/#/job/running/2ff4871c531749a0bd1850754f5161f8/exceptions",
+      "rendered_ok": true,
+      "body_text_preview": "Apache Flink Dashboard\nOverview\nJobs\nRunning Jobs\nCompleted Jobs\nTask Managers\nJob Manager\nSubmit New Job\nVersion: 2.0.0 Commit: unknown Message:\n\n0\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\nM15-Live-Streaming-Pipeline\nCancel Job\nJob ID\t2ff4871c531749a0bd1850754f5161f8\tJob State\t\nRUNNING\n4\n\tActions\tJob Manager Lo",
+      "total_requests": 13,
+      "count_2xx": 12,
+      "count_3xx": 0,
+      "count_4xx": 0,
+      "count_5xx": 0,
+      "count_404": 0,
+      "count_500": 0,
+      "network_loading_failures": 0,
+      "unhandled_network_failures": 0,
+      "js_error_count": 0,
+      "http_errors": [],
+      "js_errors": [],
+      "page_pass": true
+    },
+    {
+      "index": 7,
+      "screenshot": "07_taskmanagers_list.png",
+      "screenshot_path": "/workspace/rust-flink/docs/reports/m15-evidence/screenshots/07_taskmanagers_list.png",
+      "screenshot_bytes": 47621,
+      "requested_url": "http://127.0.0.1:18085/#/task-manager",
+      "final_url": "http://127.0.0.1:18085/#/task-manager",
+      "rendered_ok": true,
+      "body_text_preview": "Apache Flink Dashboard\nOverview\nJobs\nRunning Jobs\nCompleted Jobs\nTask Managers\nJob Manager\nSubmit New Job\nVersion: 2.0.0 Commit: unknown Message:\n\n0\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\nTask Managers\nPath, ID\t\nData Port\n\t\nLast Heartbeat\n\t\nAll Slots\n\t\nFree Slots\n\t\nCPU Cores\n\t\nPhysical MEM\n\t\nJVM Heap Size\n\t\nFl",
+      "total_requests": 4,
+      "count_2xx": 4,
+      "count_3xx": 0,
+      "count_4xx": 0,
+      "count_5xx": 0,
+      "count_404": 0,
+      "count_500": 0,
+      "network_loading_failures": 0,
+      "unhandled_network_failures": 0,
+      "js_error_count": 0,
+      "http_errors": [],
+      "js_errors": [],
+      "page_pass": true
+    },
+    {
+      "index": 8,
+      "screenshot": "08_taskmanager_detail.png",
+      "screenshot_path": "/workspace/rust-flink/docs/reports/m15-evidence/screenshots/08_taskmanager_detail.png",
+      "screenshot_bytes": 96464,
+      "requested_url": "http://127.0.0.1:18085/#/task-manager/tm-0/metrics",
+      "final_url": "http://127.0.0.1:18085/#/task-manager/tm-0/metrics",
+      "rendered_ok": true,
+      "body_text_preview": "Apache Flink Dashboard\nOverview\nJobs\nRunning Jobs\nCompleted Jobs\nTask Managers\nJob Manager\nSubmit New Job\nVersion: 2.0.0 Commit: unknown Message:\n\n0\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\ntm-0\nPath\ttcp://127.0.0.1:16224/taskexecutor\tFree/All Slots\t3 / 4\nLast Heartbeat\t2026-12-28 18:21:06\tData Port\t-1\tCPU Cores",
+      "total_requests": 11,
+      "count_2xx": 11,
+      "count_3xx": 0,
+      "count_4xx": 0,
+      "count_5xx": 0,
+      "count_404": 0,
+      "count_500": 0,
+      "network_loading_failures": 0,
+      "unhandled_network_failures": 0,
+      "js_error_count": 0,
+      "http_errors": [],
+      "js_errors": [],
+      "page_pass": true
+    },
+    {
+      "index": 9,
+      "screenshot": "09_jobmanager_config.png",
+      "screenshot_path": "/workspace/rust-flink/docs/reports/m15-evidence/screenshots/09_jobmanager_config.png",
+      "screenshot_bytes": 47048,
+      "requested_url": "http://127.0.0.1:18085/#/job-manager/config",
+      "final_url": "http://127.0.0.1:18085/#/job-manager/config",
+      "rendered_ok": true,
+      "body_text_preview": "Apache Flink Dashboard\nOverview\nJobs\nRunning Jobs\nCompleted Jobs\nTask Managers\nJob Manager\nSubmit New Job\nVersion: 2.0.0 Commit: unknown Message:\n\n0\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\nMetrics\nConfiguration\nLogs\nStdout\nLog List\nThread Dump\nProfiler\nConfigurations\nrest.address\t127.0.0.1\nrest.port\t35147\nrest.",
+      "total_requests": 4,
+      "count_2xx": 4,
+      "count_3xx": 0,
+      "count_4xx": 0,
+      "count_5xx": 0,
+      "count_404": 0,
+      "count_500": 0,
+      "network_loading_failures": 0,
+      "unhandled_network_failures": 0,
+      "js_error_count": 0,
+      "http_errors": [],
+      "js_errors": [],
+      "page_pass": true
+    },
+    {
+      "index": 10,
+      "screenshot": "10_jobmanager_logs.png",
+      "screenshot_path": "/workspace/rust-flink/docs/reports/m15-evidence/screenshots/10_jobmanager_logs.png",
+      "screenshot_bytes": 40597,
+      "requested_url": "http://127.0.0.1:18085/#/job-manager/log",
+      "final_url": "http://127.0.0.1:18085/#/job-manager/log",
+      "rendered_ok": true,
+      "body_text_preview": "Apache Flink Dashboard\nOverview\nJobs\nRunning Jobs\nCompleted Jobs\nTask Managers\nJob Manager\nSubmit New Job\nVersion: 2.0.0 Commit: unknown Message:\n\n0\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\nMetrics\nConfiguration\nLogs\nStdout\nLog List\nThread Dump\nProfiler\nLog Name\t\nLast Modified Time\n\t\nSize (KB)\n\t\t\njobmanager.log\t",
+      "total_requests": 2,
+      "count_2xx": 2,
+      "count_3xx": 0,
+      "count_4xx": 0,
+      "count_5xx": 0,
+      "count_404": 0,
+      "count_500": 0,
+      "network_loading_failures": 0,
+      "unhandled_network_failures": 0,
+      "js_error_count": 0,
+      "http_errors": [],
+      "js_errors": [],
+      "page_pass": true
+    },
+    {
+      "index": 11,
+      "screenshot": "11_submit_new_job.png",
+      "screenshot_path": "/workspace/rust-flink/docs/reports/m15-evidence/screenshots/11_submit_new_job.png",
+      "screenshot_bytes": 36870,
+      "requested_url": "http://127.0.0.1:18085/#/submit",
+      "final_url": "http://127.0.0.1:18085/#/submit",
+      "rendered_ok": true,
+      "body_text_preview": "Apache Flink Dashboard\nOverview\nJobs\nRunning Jobs\nCompleted Jobs\nTask Managers\nJob Manager\nSubmit New Job\nVersion: 2.0.0 Commit: unknown Message:\n\n0\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\nUploaded Jars\n Add New\nName\tUpload Time\tEntry Class\t\n\n\nNo Data\n\nPlan Visualization",
+      "total_requests": 4,
+      "count_2xx": 4,
+      "count_3xx": 0,
+      "count_4xx": 0,
+      "count_5xx": 0,
+      "count_404": 0,
+      "count_500": 0,
+      "network_loading_failures": 0,
+      "unhandled_network_failures": 0,
+      "js_error_count": 0,
+      "http_errors": [],
+      "js_errors": [],
+      "page_pass": true
+    }
+  ]
+}
+
+
+################################################################################
+# RETEST 2026-12-28 18:47-18:49 PST
+# 两处数据错误已修复并复测通过
+# Bug 1: Checkpoints Completion Time = 2026-12-28 18:47:50.269;
+#        Operators Latest Acknowledgment = 2026-12-28 18:47:50.269 (4/4 operators)
+#        JSON latest.completed id=4 trigger_timestamp=1798512438323 latest_ack_timestamp=1798512438324
+# Bug 2: /jobmanager/config and /jobs/:id/jobmanager/config rest.port = 18085
+#        UI rest.port = 18085
+# HTTP 404=0 500=0 4xx=0 5xx=0; JS errors=0; pages 11/11 PASS
+################################################################################
+
+=== JSON /jobs/5ca730a765be4d6cb88936626e9df7db/checkpoints (excerpt kept in report) ===
+{"counts":{"completed":4,"failed":0,"in_progress":0,"restored":0,"total":4},"history":[{"alignment_buffered":0,"checkpoint_type":"CHECKPOINT","checkpointed_size":14,"discarded":false,"end_to_end_duration":1,"external_path":"/tmp/m15-data/checkpoints/5ca730a765be4d6cb88936626e9df7db/chk-4","id":4,"is_savepoint":false,"latest_ack_timestamp":1798512438324,"num_acknowledged_subtasks":7,"num_subtasks":7,"persisted_data":0,"processed_data":0,"savepointFormat":null,"state_size":14,"status":"COMPLETED","tasks":{"01b754e7c92741c1962a13fda9a7b200":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":1,"id":4,"latest_ack_timestamp":1798512438324,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512438323},"494a84a610c745c7b749cde8b52e034d":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":1,"id":4,"latest_ack_timestamp":1798512438324,"num_acknowledged_subtasks":1,"num_subtasks":1,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512438323},"7c8be011a0fe46b3af4d3b69a250d3f8":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":1,"id":4,"latest_ack_timestamp":1798512438324,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512438323},"9bbea837ec364046aa3179eb2301a697":{"alignment_buffered":0,"checkpointed_size":14,"end_to_end_duration":1,"id":4,"latest_ack_timestamp":1798512438324,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":14,"status":"COMPLETED","trigger_timestamp":1798512438323}},"trigger_timestamp":1798512438323},{"alignment_buffered":0,"checkpoint_type":"CHECKPOINT","checkpointed_size":14,"discarded":false,"end_to_end_duration":1,"external_path":"/tmp/m15-data/checkpoints/5ca730a765be4d6cb88936626e9df7db/chk-3","id":3,"is_savepoint":false,"latest_ack_timestamp":1798512437064,"num_acknowledged_subtasks":7,"num_subtasks":7,"persisted_data":0,"processed_data":0,"savepointFormat":null,"state_size":14,"status":"COMPLETED","tasks":{"01b754e7c92741c1962a13fda9a7b200":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":1,"id":3,"latest_ack_timestamp":1798512437064,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512437063},"494a84a610c745c7b749cde8b52e034d":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":1,"id":3,"latest_ack_timestamp":1798512437064,"num_acknowledged_subtasks":1,"num_subtasks":1,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512437063},"7c8be011a0fe46b3af4d3b69a250d3f8":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":1,"id":3,"latest_ack_timestamp":1798512437064,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512437063},"9bbea837ec364046aa3179eb2301a697":{"alignment_buffered":0,"checkpointed_size":14,"end_to_end_duration":1,"id":3,"latest_ack_timestamp":1798512437064,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":14,"status":"COMPLETED","trigger_timestamp":1798512437063}},"trigger_timestamp":1798512437063},{"alignment_buffered":0,"checkpoint_type":"CHECKPOINT","checkpointed_size":12,"discarded":false,"end_to_end_duration":0,"external_path":"/tmp/m15-data/checkpoints/5ca730a765be4d6cb88936626e9df7db/chk-2","id":2,"is_savepoint":false,"latest_ack_timestamp":1798512435813,"num_acknowledged_subtasks":7,"num_subtasks":7,"persisted_data":0,"processed_data":0,"savepointFormat":null,"state_size":12,"status":"COMPLETED","tasks":{"01b754e7c92741c1962a13fda9a7b200":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":0,"id":2,"latest_ack_timestamp":1798512435813,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512435813},"494a84a610c745c7b749cde8b52e034d":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":0,"id":2,"latest_ack_timestamp":1798512435813,"num_acknowledged_subtasks":1,"num_subtasks":1,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512435813},"7c8be011a0fe46b3af4d3b69a250d3f8":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":0,"id":2,"latest_ack_timestamp":1798512435813,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512435813},"9bbea837ec364046aa3179eb2301a697":{"alignment_buffered":0,"checkpointed_size":12,"end_to_end_duration":0,"id":2,"latest_ack_timestamp":1798512435813,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":12,"status":"COMPLETED","trigger_timestamp":1798512435813}},"trigger_timestamp":1798512435813},{"alignment_buffered":0,"checkpoint_type":"CHECKPOINT","checkpointed_size":12,"discarded":false,"end_to_end_duration":1,"external_path":"/tmp/m15-data/checkpoints/5ca730a765be4d6cb88936626e9df7db/chk-1","id":1,"is_savepoint":false,"latest_ack_timestamp":1798512434524,"num_acknowledged_subtasks":7,"num_subtasks":7,"persisted_data":0,"processed_data":0,"savepointFormat":null,"state_size":12,"status":"COMPLETED","tasks":{"01b754e7c92741c1962a13fda9a7b200":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":1,"id":1,"latest_ack_timestamp":1798512434524,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512434523},"494a84a610c745c7b749cde8b52e034d":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":1,"id":1,"latest_ack_timestamp":1798512434524,"num_acknowledged_subtasks":1,"num_subtasks":1,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512434523},"7c8be011a0fe46b3af4d3b69a250d3f8":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":1,"id":1,"latest_ack_timestamp":1798512434524,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512434523},"9bbea837ec364046aa3179eb2301a697":{"alignment_buffered":0,"checkpointed_size":12,"end_to_end_duration":1,"id":1,"latest_ack_timestamp":1798512434524,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":12,"status":"COMPLETED","trigger_timestamp":1798512434523}},"trigger_timestamp":1798512434523}],"latest":{"completed":{"alignment_buffered":0,"checkpoint_type":"CHECKPOINT","checkpointed_size":14,"discarded":false,"end_to_end_duration":1,"external_path":"/tmp/m15-data/checkpoints/5ca730a765be4d6cb88936626e9df7db/chk-4","id":4,"is_savepoint":false,"latest_ack_timestamp":1798512438324,"num_acknowledged_subtasks":7,"num_subtasks":7,"persisted_data":0,"processed_data":0,"savepointFormat":null,"state_size":14,"status":"COMPLETED","tasks":{"01b754e7c92741c1962a13fda9a7b200":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":1,"id":4,"latest_ack_timestamp":1798512438324,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512438323},"494a84a610c745c7b749cde8b52e034d":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":1,"id":4,"latest_ack_timestamp":1798512438324,"num_acknowledged_subtasks":1,"num_subtasks":1,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512438323},"7c8be011a0fe46b3af4d3b69a250d3f8":{"alignment_buffered":0,"checkpointed_size":0,"end_to_end_duration":1,"id":4,"latest_ack_timestamp":1798512438324,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":0,"status":"COMPLETED","trigger_timestamp":1798512438323},"9bbea837ec364046aa3179eb2301a697":{"alignment_buffered":0,"checkpointed_size":14,"end_to_end_duration":1,"id":4,"latest_ack_timestamp":1798512438324,"num_acknowledged_subtasks":2,"num_subtasks":2,"persisted_data":0,"processed_data":0,"state_size":14,"status":"COMPLETED","trigger_timestamp":1798512438323}},"trigger_timestamp":1798512438323},"failed":null,"restored":null,"savepoint":null},"summary":{"alignment_buffered":{"avg":0,"max":0,"min":0,"p50":0,"p90":0,"p95":0,"p99":0,"p999":0},"checkpointed_size":{"avg":13,"max":14,"min":12,"p50":12,"p90":14,"p95":14,"p99":14,"p999":14},"end_to_end_duration":{"avg":0,"max":1,"min":0,"p50":1,"p90":1,"p95":1,"p99":1,"p999":1},"persisted_data":{"avg":0,"max":0,"min":0,"p50":0,"p90":0,"p95":0,"p99":0,"p999":0},"processed_data":{"avg":0,"max":0,"min":0,"p50":0,"p90":0,"p95":0,"p99":0,"p999":0},"state_size":{"avg":13,"max":14,"min":12,"p50":12,"p90":14,"p95":14,"p99":14,"p999":14}}}
+
+=== JSON /jobmanager/config ===
+[{"key":"rest.address","value":"127.0.0.1"},{"key":"rest.port","value":"18085"},{"key":"rest.profiling.enabled","value":"false"}]
+
+=== JSON /jobs/5ca730a765be4d6cb88936626e9df7db/jobmanager/config ===
+[{"key":"rest.address","value":"127.0.0.1"},{"key":"rest.port","value":"18085"},{"key":"rest.profiling.enabled","value":"false"}]
+
+M15 Track 2 RETEST CDP audit
+time: 2026-12-28 18:47:20 PST
+base=http://127.0.0.1:18085 jid=5ca730a765be4d6cb88936626e9df7db state=running tmid=tm-0
+
+================================================================================================
+PAGE 01: 01_overview.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/overview
+Final URL       : http://127.0.0.1:18085/#/overview
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/01_overview.png (64873 bytes)
+Rendered Content: YES
+Body Text:
+Apache Flink Dashboard
+Overview
+Jobs
+Running Jobs
+Completed Jobs
+Task Managers
+Job Manager
+Submit New Job
+Version: 2.0.0 Commit: unknown Message:
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+Available Task Slots
+6
+Total Task Slots8Task Managers2
+Running Jobs
+1
+Finished1Canceled0Failed0
+Running Job List
+Job Name
+	
+Start Time
+	
+Duration
+	
+End Time
+	Tasks	
+Status
+
+M15-Live-Streaming-Pipeline	2026-12-28 18:47:13.297	11s 565ms	–	
+7 7
+	
+RUNNING
+Completed Job List
+Job Name
+	
+Start Time
+	
+Duration
+	
+End Time
+	Tasks	
+Status
+
+M15-Completed-Analytics-DAG	2026-12-28 18:47:12.281	266ms	2026-12-28 18:47:12.547	
+5 5
+	
+FINISHED
+Server Response Message List
+
+HTTP Requests (22 total | 2xx=22 3xx=0 4xx=0 5xx=0 404=0 500=0 no_status=0):
+  [200] GET http://127.0.0.1:18085/ [text/html]
+  [200] GET http://127.0.0.1:18085/runtime.a9f252ddc1b38472.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/polyfills.b61feeb5bc87c5c0.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/main.0ad72bff013cef50.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/styles.776962672da4f6d2.css [text/css]
+  [200] GET http://127.0.0.1:18085/assets/favicon/manifest.json [application/json]
+  [200] GET http://127.0.0.1:18085/config [application/json]
+  [200] GET http://127.0.0.1:18085/8008.b74a325807bd4585.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/7359.e55d99738ccd7051.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/513.4d72fbb53e229e7a.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/9247.a453931a771baf55.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/5703.36246ece15db8e59.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/5154.5e17c5a8001ab10f.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/3130.f8334b2c26716eb2.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/9227.a466e08e722a1832.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/8428.44ec7172ac02eba2.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/assets/images/flink.svg [image/svg+xml]
+  [200] GET http://127.0.0.1:18085/assets/favicon/favicon.ico [image/x-icon]
+  [200] GET http://127.0.0.1:18085/overview [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/overview [application/json]
+  [200] GET http://127.0.0.1:18085/overview [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/overview [application/json]
+Network loadingFailed (0):
+  (none)
+4xx/5xx Response Bodies (0):
+  (none)
+JS Console / Log / Exception Errors (0):
+  (none)
+
+================================================================================================
+PAGE 02: 02_jobs_list.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/job/running
+Final URL       : http://127.0.0.1:18085/#/job/running
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/02_jobs_list.png (41247 bytes)
+Rendered Content: YES
+Body Text:
+Apache Flink Dashboard
+Overview
+Jobs
+Running Jobs
+Completed Jobs
+Task Managers
+Job Manager
+Submit New Job
+Version: 2.0.0 Commit: unknown Message:
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+Running Jobs
+Job Name
+	
+Start Time
+	
+Duration
+	
+End Time
+	Tasks	
+Status
+
+M15-Live-Streaming-Pipeline	2026-12-28 18:47:13.297	24s 282ms	–	
+7 7
+	
+RUNNING
+
+HTTP Requests (6 total | 2xx=6 3xx=0 4xx=0 5xx=0 404=0 500=0 no_status=0):
+  [200] GET http://127.0.0.1:18085/2368.aa20d3413b3e15b8.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobs/overview [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/overview [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/overview [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/overview [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/overview [application/json]
+Network loadingFailed (0):
+  (none)
+4xx/5xx Response Bodies (0):
+  (none)
+JS Console / Log / Exception Errors (0):
+  (none)
+
+================================================================================================
+PAGE 03: 03_job_detail_overview_dag.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/overview
+Final URL       : http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/overview
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/03_job_detail_overview_dag.png (95678 bytes)
+Rendered Content: YES
+Body Text:
+Apache Flink Dashboard
+Overview
+Jobs
+Running Jobs
+Completed Jobs
+Task Managers
+Job Manager
+Submit New Job
+Version: 2.0.0 Commit: unknown Message:
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+M15-Live-Streaming-Pipeline
+Cancel Job
+Job ID	5ca730a765be4d6cb88936626e9df7db	Job State	
+RUNNING
+4
+	Actions	Job Manager Log
+Job Type	STREAMING	Start Time	2026-12-28 18:47:13.297	Duration	37s 27ms
+Overview
+Exceptions
+Data Skew
+TimeLine
+Checkpoints
+Configuration
+POINTWISE
+ALL_TO_ALL
+ALL_TO_ALL
+Source: Kafka Live Events
+Source: Kafka Live Events
+Parallelism: 2
+Backpressured (max): 25%
+Busy (max): 85%
+Data Skew: 0%
+Stateless Filter & Enrich
+Stateless Filter & Enrich
+Parallelism: 2
+Backpressured (max): 25%
+Busy (max): 85%
+Data Skew: 0%
+Tumbling EventTime Window
+Tumbling EventTime Window
+Parallelism: 2
+Backpressured (max): 25%
+Busy (max): 85%
+Data Skew: 0%
+Sink: Iceberg/Parquet Commit
+Sink: Iceberg/Parquet Commit
+Parallelism: 1
+Backpressured (max): 5%
+Busy (max): 85%
+Data Skew: 0%
+Name	
+Status
+	
+Bytes Received
+	
+Records Received
+	
+Bytes Sent
+	
+Records Sent
+	
+Parallelism
+	
+Start Time
+	
+Duration
+	
+End Time
+	Tasks
+										
+
+Source: Kafka Live Events
+	
+RUNNING
+	loading...	loading...	loading...	loading...	2	2026-12-28 18:47:13.297	37s 27ms	–	
+2
+
+
+Stateless Filter & Enrich
+	
+RUNNING
+	loading...	loading...	loading...	loading...	2	2026-12-28 18:47:13.297	37s 27ms	–	
+2
+
+
+Tumbling EventTime Window
+	
+RUNNING
+	loading...	loading...	loading...	loading...	2	2026-12-28 18:47:13.297	37s 27ms	–	
+2
+
+
+Sink: Iceberg/Parquet Commit
+	
+RUNNING
+	loading...	loading...	loading...	loading...	1	2026-12-28 18:47:13.297	37s 27ms	–	
+1
+
+HTTP Requests (54 total | 2xx=54 3xx=0 4xx=0 5xx=0 404=0 500=0 no_status=0):
+  [200] GET http://127.0.0.1:18085/3083.90c70648026cbeab.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/2000.c04c3981888160dd.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/4809.afa4925ffe5bcc44.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/8531.7476343f86cd03ef.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/7826.3033bab2552426c9.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/6576.86b98ae9c2d5b490.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/7748.f340421b378176a0.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/8235.4d27aca6a86b1cd7.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobs/overview [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/9bbea837ec364046aa3179eb2301a697/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/01b754e7c92741c1962a13fda9a7b200/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/7c8be011a0fe46b3af4d3b69a250d3f8/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/494a84a610c745c7b749cde8b52e034d/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/9bbea837ec364046aa3179eb2301a697/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/01b754e7c92741c1962a13fda9a7b200/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/7c8be011a0fe46b3af4d3b69a250d3f8/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/494a84a610c745c7b749cde8b52e034d/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/9bbea837ec364046aa3179eb2301a697/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/01b754e7c92741c1962a13fda9a7b200/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/7c8be011a0fe46b3af4d3b69a250d3f8/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/494a84a610c745c7b749cde8b52e034d/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/9bbea837ec364046aa3179eb2301a697/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/01b754e7c92741c1962a13fda9a7b200/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/7c8be011a0fe46b3af4d3b69a250d3f8/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/494a84a610c745c7b749cde8b52e034d/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/9bbea837ec364046aa3179eb2301a697/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/01b754e7c92741c1962a13fda9a7b200/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/7c8be011a0fe46b3af4d3b69a250d3f8/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/494a84a610c745c7b749cde8b52e034d/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/9bbea837ec364046aa3179eb2301a697/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/01b754e7c92741c1962a13fda9a7b200/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/7c8be011a0fe46b3af4d3b69a250d3f8/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/494a84a610c745c7b749cde8b52e034d/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/9bbea837ec364046aa3179eb2301a697/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/01b754e7c92741c1962a13fda9a7b200/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/7c8be011a0fe46b3af4d3b69a250d3f8/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/494a84a610c745c7b749cde8b52e034d/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/9bbea837ec364046aa3179eb2301a697/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/01b754e7c92741c1962a13fda9a7b200/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/7c8be011a0fe46b3af4d3b69a250d3f8/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/494a84a610c745c7b749cde8b52e034d/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/9bbea837ec364046aa3179eb2301a697/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/01b754e7c92741c1962a13fda9a7b200/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/7c8be011a0fe46b3af4d3b69a250d3f8/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/494a84a610c745c7b749cde8b52e034d/subtasks/metrics?get=backPressuredTimeMsPerSecond,busyTimeMsPerSecond,numRecordsInPerSecond [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/9bbea837ec364046aa3179eb2301a697/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/01b754e7c92741c1962a13fda9a7b200/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/7c8be011a0fe46b3af4d3b69a250d3f8/watermarks [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/vertices/494a84a610c745c7b749cde8b52e034d/watermarks [application/json]
+Network loadingFailed (0):
+  (none)
+4xx/5xx Response Bodies (0):
+  (none)
+JS Console / Log / Exception Errors (0):
+  (none)
+
+================================================================================================
+PAGE 04: 04_job_detail_checkpoints.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/checkpoints
+Final URL       : http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/checkpoints
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/04_job_detail_checkpoints.png (122200 bytes)
+Rendered Content: YES
+Body Text:
+Apache Flink Dashboard
+Overview
+Jobs
+Running Jobs
+Completed Jobs
+Task Managers
+Job Manager
+Submit New Job
+Version: 2.0.0 Commit: unknown Message:
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+M15-Live-Streaming-Pipeline
+Cancel Job
+Job ID	5ca730a765be4d6cb88936626e9df7db	Job State	
+RUNNING
+4
+	Actions	Job Manager Log
+Job Type	STREAMING	Start Time	2026-12-28 18:47:13.297	Duration	49s 625ms
+Overview
+Exceptions
+Data Skew
+TimeLine
+Checkpoints
+Configuration
+Overview
+History
+Summary
+Configuration
+Refresh
+Checkpoint Counts	Triggered: 30 In Progress: 0 Completed: 30 Failed: 0 Restored: 0
+Latest Completed Checkpoint	ID: 30 Completion Time: 2026-12-28 18:47:50.269 End to End Duration: 0ms Checkpointed Data Size: 18 B Full Checkpoint Data Size: 18 B
+
+Checkpoint Detail:Path: /tmp/m15-data/checkpoints/5ca730a765be4d6cb88936626e9df7db/chk-30 Discarded: - Checkpoint Type: aligned checkpoint
+Operators:
+	Name	Acknowledged	Latest Acknowledgment	End to End Duration	Checkpointed Data Size	Full Checkpoint Data Size	Processed (persisted) in-flight data
+
+	
+Source: Kafka Live Events
+	2/2 (100%)	2026-12-28 18:47:50.269	0ms	18 B	18 B	0 B (0 B)
+
+	
+Stateless Filter & Enrich
+	2/2 (100%)	2026-12-28 18:47:50.269	0ms	0 B	0 B	0 B (0 B)
+
+	
+Tumbling EventTime Window
+	2/2 (100%)	2026-12-28 18:47:50.269	0ms	0 B	0 B	0 B (0 B)
+
+	
+Sink: Iceberg/Parquet Commit
+	1/1 (100%)	2026-12-28 18:47:50.269	0ms	0 B	0 B	0 B (0 B)
+
+Latest Failed Checkpoint	None
+Latest Savepoint	None
+Latest Restore	None
+
+HTTP Requests (10 total | 2xx=10 3xx=0 4xx=0 5xx=0 404=0 500=0 no_status=0):
+  [200] GET http://127.0.0.1:18085/7435.f1fe07a09c59cf92.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/checkpoints [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/checkpoints/config [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/checkpoints/config [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/checkpoints/details/30 [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+Network loadingFailed (0):
+  (none)
+4xx/5xx Response Bodies (0):
+  (none)
+JS Console / Log / Exception Errors (0):
+  (none)
+
+================================================================================================
+PAGE 05: 05_job_detail_config.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/configuration
+Final URL       : http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/configuration
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/05_job_detail_config.png (67768 bytes)
+Rendered Content: YES
+Body Text:
+Apache Flink Dashboard
+Overview
+Jobs
+Running Jobs
+Completed Jobs
+Task Managers
+Job Manager
+Submit New Job
+Version: 2.0.0 Commit: unknown Message:
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+M15-Live-Streaming-Pipeline
+Cancel Job
+Job ID	5ca730a765be4d6cb88936626e9df7db	Job State	
+RUNNING
+4
+	Actions	Job Manager Log
+Job Type	STREAMING	Start Time	2026-12-28 18:47:13.297	Duration	1m 2s 318ms
+Overview
+Exceptions
+Data Skew
+TimeLine
+Checkpoints
+Configuration
+Execution Configuration
+Max. number of execution retries	Cluster level default restart strategy
+Job parallelism	 2 
+Object reuse mode	false
+User Configuration
+
+ No Data 
+
+HTTP Requests (12 total | 2xx=12 3xx=0 4xx=0 5xx=0 404=0 500=0 no_status=0):
+  [200] GET http://127.0.0.1:18085/6497.2d68c2632b6c8e6b.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/config [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/config [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/config [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/config [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/config [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/config [application/json]
+Network loadingFailed (0):
+  (none)
+4xx/5xx Response Bodies (0):
+  (none)
+JS Console / Log / Exception Errors (0):
+  (none)
+
+================================================================================================
+PAGE 06: 06_job_detail_exceptions.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/exceptions
+Final URL       : http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/exceptions
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/06_job_detail_exceptions.png (58846 bytes)
+Rendered Content: YES
+Body Text:
+Apache Flink Dashboard
+Overview
+Jobs
+Running Jobs
+Completed Jobs
+Task Managers
+Job Manager
+Submit New Job
+Version: 2.0.0 Commit: unknown Message:
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+M15-Live-Streaming-Pipeline
+Cancel Job
+Job ID	5ca730a765be4d6cb88936626e9df7db	Job State	
+RUNNING
+4
+	Actions	Job Manager Log
+Job Type	STREAMING	Start Time	2026-12-28 18:47:13.297	Duration	1m 15s 126ms
+Overview
+Exceptions
+Data Skew
+TimeLine
+Checkpoints
+Configuration
+Root Exception
+Exception History
+1
+No Root Exception
+
+HTTP Requests (14 total | 2xx=13 3xx=0 4xx=0 5xx=0 404=0 500=0 no_status=1):
+  [200] GET http://127.0.0.1:18085/6724.28a0a3a214cd7674.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/2444.a1d49959043e8349.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db/exceptions?maxExceptions=10 [application/json]
+  [200] GET http://127.0.0.1:18085/assets/vs/loader.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/assets/vs/editor/editor.main.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/assets/vs/editor/editor.main.css [text/css]
+  [200] GET http://127.0.0.1:18085/assets/vs/editor/editor.main.nls.js [application/javascript]
+  [NO-RESPONSE] GET http://127.0.0.1:18085/assets/vs/base/worker/workerMain.js []
+  [200] GET http://127.0.0.1:18085/assets/vs/basic-languages/apex/apex.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+  [200] GET http://127.0.0.1:18085/jobs/5ca730a765be4d6cb88936626e9df7db [application/json]
+Network loadingFailed (0):
+  (none)
+4xx/5xx Response Bodies (0):
+  (none)
+JS Console / Log / Exception Errors (0):
+  (none)
+
+================================================================================================
+PAGE 07: 07_taskmanagers_list.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/task-manager
+Final URL       : http://127.0.0.1:18085/#/task-manager
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/07_taskmanagers_list.png (47274 bytes)
+Rendered Content: YES
+Body Text:
+Apache Flink Dashboard
+Overview
+Jobs
+Running Jobs
+Completed Jobs
+Task Managers
+Job Manager
+Submit New Job
+Version: 2.0.0 Commit: unknown Message:
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+Task Managers
+Path, ID	
+Data Port
+	
+Last Heartbeat
+	
+All Slots
+	
+Free Slots
+	
+CPU Cores
+	
+Physical MEM
+	
+JVM Heap Size
+	
+Flink Managed MEM
+								
+tm-0
+tcp://127.0.0.1:16224/taskexecutor	-1	2026-12-28 18:48:40	4	4	0	0 B	0 B	0 B
+tm-1
+tcp://127.0.0.1:16225/taskexecutor	-1	2026-12-28 18:48:40	4	4	0	0 B	0 B	0 B
+
+HTTP Requests (7 total | 2xx=7 3xx=0 4xx=0 5xx=0 404=0 500=0 no_status=0):
+  [200] GET http://127.0.0.1:18085/common.f24b4f58cfbf3400.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/7444.3ab5e257c8b87f67.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/taskmanagers [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers [application/json]
+Network loadingFailed (0):
+  (none)
+4xx/5xx Response Bodies (0):
+  (none)
+JS Console / Log / Exception Errors (0):
+  (none)
+
+================================================================================================
+PAGE 08: 08_taskmanager_detail.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/task-manager/tm-0/metrics
+Final URL       : http://127.0.0.1:18085/#/task-manager/tm-0/metrics
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/08_taskmanager_detail.png (96490 bytes)
+Rendered Content: YES
+Body Text:
+Apache Flink Dashboard
+Overview
+Jobs
+Running Jobs
+Completed Jobs
+Task Managers
+Job Manager
+Submit New Job
+Version: 2.0.0 Commit: unknown Message:
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+tm-0
+Path	tcp://127.0.0.1:16224/taskexecutor	Free/All Slots	4 / 4
+Last Heartbeat	2026-12-28 18:48:53	Data Port	-1	CPU Cores	0
+Physical Memory	0 B	JVM Heap Size	0 B	Flink Managed Memory	0 B
+Metrics
+Logs
+Stdout
+Log List
+Thread Dump
+Profiler
+Memory
+Flink Memory Model	Effective Configuration 
+	Metric
+	Framework Heap	0 B	
+0%
+0 B / 0 B 
+
+Task Heap	0 B
+Managed Memory	0 B	
+0%
+0 B / 0 B
+Framework Off-Heap	0 B	
+
+Task Off-Heap	0 B
+Network	0 B	
+0%
+0 B / 0 B
+JVM Metaspace	0 B	
+0%
+0 B / 0 B
+JVM Overhead	0 B	
+Advanced
+JVM (Heap/Non-Heap) Memory
+Type	Committed	Used	Maximum
+Heap	0 B	0 B	0 B
+Non-Heap	0 B	0 B	0 B
+Outside JVM Memory
+Type	Count	Used	Capacity
+Direct	0	0 B	0 B
+Mapped	0	0 B	0 B
+Netty Shuffle Buffers
+Type	Count
+Available	
+Total	
+Garbage Collection
+Collector	Count	Time
+Resources
+Unassigned resources
+Type	Count
+CPU	
+0%
+0 / 0 cores
+Task Heap memory	
+0%
+0 / 0 MB
+Task Off-Heap memory	
+0%
+0 / 0 MB
+Managed memory	
+0%
+0 / 0 MB
+Network memory	
+0%
+0 / 0 MB
+Allocated slots
+#	Job ID	CPU (cores)	Task Heap memory (MB)	Task Off-Heap memory (MB)	Managed memory (MB)	Network memory (MB)
+
+HTTP Requests (20 total | 2xx=20 3xx=0 4xx=0 5xx=0 404=0 500=0 no_status=0):
+  [200] GET http://127.0.0.1:18085/7064.24e76bb44f9c646b.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/1801.f974c6db3134b5c6.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/assets/images/memory-model.svg [image/svg+xml]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0/metrics?get=Status.JVM.Memory.Heap.Used,Status.JVM.Memory.Heap.Max,Status.Shuffle.Netty.UsedMemory,Status.Shuffle.Netty.TotalMemory,Status.Flink.Memory.Managed.Used,Status.Flink.Memory.Managed.Total,Status.JVM.Memory.Metaspace.Used,Status.JVM.Memory.Metaspace.Max [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0/metrics?get=Status.JVM.Memory.Heap.Used,Status.JVM.Memory.Heap.Max,Status.Shuffle.Netty.UsedMemory,Status.Shuffle.Netty.TotalMemory,Status.Flink.Memory.Managed.Used,Status.Flink.Memory.Managed.Total,Status.JVM.Memory.Metaspace.Used,Status.JVM.Memory.Metaspace.Max [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0/metrics?get=Status.JVM.Memory.Heap.Used,Status.JVM.Memory.Heap.Max,Status.Shuffle.Netty.UsedMemory,Status.Shuffle.Netty.TotalMemory,Status.Flink.Memory.Managed.Used,Status.Flink.Memory.Managed.Total,Status.JVM.Memory.Metaspace.Used,Status.JVM.Memory.Metaspace.Max [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0/metrics?get=Status.JVM.Memory.Heap.Used,Status.JVM.Memory.Heap.Max,Status.Shuffle.Netty.UsedMemory,Status.Shuffle.Netty.TotalMemory,Status.Flink.Memory.Managed.Used,Status.Flink.Memory.Managed.Total,Status.JVM.Memory.Metaspace.Used,Status.JVM.Memory.Metaspace.Max [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0/metrics?get=Status.JVM.Memory.Heap.Used,Status.JVM.Memory.Heap.Max,Status.Shuffle.Netty.UsedMemory,Status.Shuffle.Netty.TotalMemory,Status.Flink.Memory.Managed.Used,Status.Flink.Memory.Managed.Total,Status.JVM.Memory.Metaspace.Used,Status.JVM.Memory.Metaspace.Max [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0 [application/json]
+  [200] GET http://127.0.0.1:18085/taskmanagers/tm-0/metrics?get=Status.JVM.Memory.Heap.Used,Status.JVM.Memory.Heap.Max,Status.Shuffle.Netty.UsedMemory,Status.Shuffle.Netty.TotalMemory,Status.Flink.Memory.Managed.Used,Status.Flink.Memory.Managed.Total,Status.JVM.Memory.Metaspace.Used,Status.JVM.Memory.Metaspace.Max [application/json]
+Network loadingFailed (0):
+  (none)
+4xx/5xx Response Bodies (0):
+  (none)
+JS Console / Log / Exception Errors (0):
+  (none)
+
+================================================================================================
+PAGE 09: 09_jobmanager_config.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/job-manager/config
+Final URL       : http://127.0.0.1:18085/#/job-manager/config
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/09_jobmanager_config.png (47158 bytes)
+Rendered Content: YES
+Body Text:
+Apache Flink Dashboard
+Overview
+Jobs
+Running Jobs
+Completed Jobs
+Task Managers
+Job Manager
+Submit New Job
+Version: 2.0.0 Commit: unknown Message:
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+Metrics
+Configuration
+Logs
+Stdout
+Log List
+Thread Dump
+Profiler
+Configurations
+rest.address	127.0.0.1
+rest.port	18085
+rest.profiling.enabled	false
+JVM
+version	Rust-Flink 2.0.0
+arch	x86_64
+options	
+Classpath
+
+HTTP Requests (4 total | 2xx=4 3xx=0 4xx=0 5xx=0 404=0 500=0 no_status=0):
+  [200] GET http://127.0.0.1:18085/1076.c285d52287dd5344.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/1241.a6facf1c885ba60b.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobmanager/config [application/json]
+  [200] GET http://127.0.0.1:18085/jobmanager/environment [application/json]
+Network loadingFailed (0):
+  (none)
+4xx/5xx Response Bodies (0):
+  (none)
+JS Console / Log / Exception Errors (0):
+  (none)
+
+================================================================================================
+PAGE 10: 10_jobmanager_logs.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/job-manager/log
+Final URL       : http://127.0.0.1:18085/#/job-manager/log
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/10_jobmanager_logs.png (40715 bytes)
+Rendered Content: YES
+Body Text:
+Apache Flink Dashboard
+Overview
+Jobs
+Running Jobs
+Completed Jobs
+Task Managers
+Job Manager
+Submit New Job
+Version: 2.0.0 Commit: unknown Message:
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+Metrics
+Configuration
+Logs
+Stdout
+Log List
+Thread Dump
+Profiler
+Log Name	
+Last Modified Time
+	
+Size (KB)
+		
+jobmanager.log	2026-12-28 18:49:06.653	0.22
+
+HTTP Requests (2 total | 2xx=2 3xx=0 4xx=0 5xx=0 404=0 500=0 no_status=0):
+  [200] GET http://127.0.0.1:18085/8859.5ef2971a0938f5d2.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jobmanager/logs [application/json]
+Network loadingFailed (0):
+  (none)
+4xx/5xx Response Bodies (0):
+  (none)
+JS Console / Log / Exception Errors (0):
+  (none)
+
+================================================================================================
+PAGE 11: 11_submit_new_job.png [PASS]
+================================================================================================
+Requested URL   : http://127.0.0.1:18085/#/submit
+Final URL       : http://127.0.0.1:18085/#/submit
+Screenshot Saved: /workspace/rust-flink/docs/reports/m15-evidence/screenshots/11_submit_new_job.png (36870 bytes)
+Rendered Content: YES
+Body Text:
+Apache Flink Dashboard
+Overview
+Jobs
+Running Jobs
+Completed Jobs
+Task Managers
+Job Manager
+Submit New Job
+Version: 2.0.0 Commit: unknown Message:
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+Uploaded Jars
+ Add New
+Name	Upload Time	Entry Class	
+
+
+No Data
+
+Plan Visualization
+
+HTTP Requests (7 total | 2xx=7 3xx=0 4xx=0 5xx=0 404=0 500=0 no_status=0):
+  [200] GET http://127.0.0.1:18085/8927.4c520c905acb3890.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/3596.d4d1e744e86d31da.js [application/javascript]
+  [200] GET http://127.0.0.1:18085/jars [application/json]
+  [200] GET http://127.0.0.1:18085/jars [application/json]
+  [200] GET http://127.0.0.1:18085/jars [application/json]
+  [200] GET http://127.0.0.1:18085/jars [application/json]
+  [200] GET http://127.0.0.1:18085/jars [application/json]
+Network loadingFailed (0):
+  (none)
+4xx/5xx Response Bodies (0):
+  (none)
+JS Console / Log / Exception Errors (0):
+  (none)
+
+SUMMARY JSON
+{
+  "verdict": "PASS",
+  "total_requests": 158,
+  "2xx": 157,
+  "4xx": 0,
+  "5xx": 0,
+  "404": 0,
+  "500": 0,
+  "js_errors": 0,
+  "network_failures": 0,
+  "pages": [
+    {
+      "index": 1,
+      "screenshot": "01_overview.png",
+      "bytes": 64873,
+      "requested_url": "http://127.0.0.1:18085/#/overview",
+      "final_url": "http://127.0.0.1:18085/#/overview",
+      "requests": 22,
+      "counts": {
+        "2xx": 22,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "404": 0,
+        "500": 0,
+        "no_status": 0
+      },
+      "js_errors": 0,
+      "pass": true
+    },
+    {
+      "index": 2,
+      "screenshot": "02_jobs_list.png",
+      "bytes": 41247,
+      "requested_url": "http://127.0.0.1:18085/#/job/running",
+      "final_url": "http://127.0.0.1:18085/#/job/running",
+      "requests": 6,
+      "counts": {
+        "2xx": 6,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "404": 0,
+        "500": 0,
+        "no_status": 0
+      },
+      "js_errors": 0,
+      "pass": true
+    },
+    {
+      "index": 3,
+      "screenshot": "03_job_detail_overview_dag.png",
+      "bytes": 95678,
+      "requested_url": "http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/overview",
+      "final_url": "http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/overview",
+      "requests": 54,
+      "counts": {
+        "2xx": 54,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "404": 0,
+        "500": 0,
+        "no_status": 0
+      },
+      "js_errors": 0,
+      "pass": true
+    },
+    {
+      "index": 4,
+      "screenshot": "04_job_detail_checkpoints.png",
+      "bytes": 122200,
+      "requested_url": "http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/checkpoints",
+      "final_url": "http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/checkpoints",
+      "requests": 10,
+      "counts": {
+        "2xx": 10,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "404": 0,
+        "500": 0,
+        "no_status": 0
+      },
+      "js_errors": 0,
+      "pass": true
+    },
+    {
+      "index": 5,
+      "screenshot": "05_job_detail_config.png",
+      "bytes": 67768,
+      "requested_url": "http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/configuration",
+      "final_url": "http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/configuration",
+      "requests": 12,
+      "counts": {
+        "2xx": 12,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "404": 0,
+        "500": 0,
+        "no_status": 0
+      },
+      "js_errors": 0,
+      "pass": true
+    },
+    {
+      "index": 6,
+      "screenshot": "06_job_detail_exceptions.png",
+      "bytes": 58846,
+      "requested_url": "http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/exceptions",
+      "final_url": "http://127.0.0.1:18085/#/job/running/5ca730a765be4d6cb88936626e9df7db/exceptions",
+      "requests": 14,
+      "counts": {
+        "2xx": 13,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "404": 0,
+        "500": 0,
+        "no_status": 1
+      },
+      "js_errors": 0,
+      "pass": true
+    },
+    {
+      "index": 7,
+      "screenshot": "07_taskmanagers_list.png",
+      "bytes": 47274,
+      "requested_url": "http://127.0.0.1:18085/#/task-manager",
+      "final_url": "http://127.0.0.1:18085/#/task-manager",
+      "requests": 7,
+      "counts": {
+        "2xx": 7,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "404": 0,
+        "500": 0,
+        "no_status": 0
+      },
+      "js_errors": 0,
+      "pass": true
+    },
+    {
+      "index": 8,
+      "screenshot": "08_taskmanager_detail.png",
+      "bytes": 96490,
+      "requested_url": "http://127.0.0.1:18085/#/task-manager/tm-0/metrics",
+      "final_url": "http://127.0.0.1:18085/#/task-manager/tm-0/metrics",
+      "requests": 20,
+      "counts": {
+        "2xx": 20,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "404": 0,
+        "500": 0,
+        "no_status": 0
+      },
+      "js_errors": 0,
+      "pass": true
+    },
+    {
+      "index": 9,
+      "screenshot": "09_jobmanager_config.png",
+      "bytes": 47158,
+      "requested_url": "http://127.0.0.1:18085/#/job-manager/config",
+      "final_url": "http://127.0.0.1:18085/#/job-manager/config",
+      "requests": 4,
+      "counts": {
+        "2xx": 4,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "404": 0,
+        "500": 0,
+        "no_status": 0
+      },
+      "js_errors": 0,
+      "pass": true
+    },
+    {
+      "index": 10,
+      "screenshot": "10_jobmanager_logs.png",
+      "bytes": 40715,
+      "requested_url": "http://127.0.0.1:18085/#/job-manager/log",
+      "final_url": "http://127.0.0.1:18085/#/job-manager/log",
+      "requests": 2,
+      "counts": {
+        "2xx": 2,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "404": 0,
+        "500": 0,
+        "no_status": 0
+      },
+      "js_errors": 0,
+      "pass": true
+    },
+    {
+      "index": 11,
+      "screenshot": "11_submit_new_job.png",
+      "bytes": 36870,
+      "requested_url": "http://127.0.0.1:18085/#/submit",
+      "final_url": "http://127.0.0.1:18085/#/submit",
+      "requests": 7,
+      "counts": {
+        "2xx": 7,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "404": 0,
+        "500": 0,
+        "no_status": 0
+      },
+      "js_errors": 0,
+      "pass": true
+    }
+  ]
+}
+VERDICT: PASS

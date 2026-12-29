@@ -1,0 +1,367 @@
+=== M18 Part B: 2 JM FileSystem HA + 3 TM Soak, kill -9 Failover & Memory Guardrail Log (2026-12-29 18:18:50 CST (UTC+8)) ===
+Topology: 2 JM (JM=512m, FileSystem HA) + 3 TM (TM=768m, 2 slots/TM = 6 slots, parallelism=3)
+HA Cluster Startup: 317.76 ms
+
+--- [B.1] 8-Round Soak Results (60,000 rec/round, 4096 keys, 1024B value, RocksDB sync-wal=false) ---
+[
+  {
+    "round": 1,
+    "job_id": "1f883dc05a1347769a2ffad5b31aecd2",
+    "state": "FINISHED",
+    "records": 60000,
+    "e2e_ms": 213.1,
+    "throughput_rps": 281557.95,
+    "shuffle_bytes": 1119860,
+    "ckpt_id": 4,
+    "ckpt_metadata_mib": 4.21,
+    "ckpt_duration_ms": 15,
+    "exact_ok": true,
+    "rss_snapshot": {
+      "jm-1": {
+        "alive": true,
+        "rss_mib": 14.64,
+        "hwm_mib": 33.54
+      },
+      "jm-2": {
+        "alive": true,
+        "rss_mib": 5.04,
+        "hwm_mib": 5.04
+      },
+      "tm-1": {
+        "alive": true,
+        "rss_mib": 15.02,
+        "hwm_mib": 16.36
+      },
+      "tm-2": {
+        "alive": true,
+        "rss_mib": 14.68,
+        "hwm_mib": 15.97
+      },
+      "tm-3": {
+        "alive": true,
+        "rss_mib": 15.07,
+        "hwm_mib": 16.28
+      }
+    }
+  },
+  {
+    "round": 2,
+    "job_id": "3263230d29c4412f8fcb622da223f2e8",
+    "state": "FINISHED",
+    "records": 60000,
+    "e2e_ms": 230.22,
+    "throughput_rps": 260620.28,
+    "shuffle_bytes": 1119860,
+    "ckpt_id": 4,
+    "ckpt_metadata_mib": 4.21,
+    "ckpt_duration_ms": 13,
+    "exact_ok": true,
+    "rss_snapshot": {
+      "jm-1": {
+        "alive": true,
+        "rss_mib": 16.69,
+        "hwm_mib": 35.25
+      },
+      "jm-2": {
+        "alive": true,
+        "rss_mib": 5.04,
+        "hwm_mib": 5.04
+      },
+      "tm-1": {
+        "alive": true,
+        "rss_mib": 16.29,
+        "hwm_mib": 16.36
+      },
+      "tm-2": {
+        "alive": true,
+        "rss_mib": 16.3,
+        "hwm_mib": 16.3
+      },
+      "tm-3": {
+        "alive": true,
+        "rss_mib": 16.8,
+        "hwm_mib": 16.8
+      }
+    }
+  },
+  {
+    "round": 3,
+    "job_id": "e84ea57b9ce74bca906032bb3d9c75b2",
+    "state": "FINISHED",
+    "records": 60000,
+    "e2e_ms": 212.17,
+    "throughput_rps": 282792.1,
+    "shuffle_bytes": 1119860,
+    "ckpt_id": 4,
+    "ckpt_metadata_mib": 4.21,
+    "ckpt_duration_ms": 13,
+    "exact_ok": true,
+    "rss_snapshot": {
+      "jm-1": {
+        "alive": true,
+        "rss_mib": 19.64,
+        "hwm_mib": 35.25
+      },
+      "jm-2": {
+        "alive": true,
+        "rss_mib": 5.04,
+        "hwm_mib": 5.04
+      },
+      "tm-1": {
+        "alive": true,
+        "rss_mib": 16.29,
+        "hwm_mib": 16.36
+      },
+      "tm-2": {
+        "alive": true,
+        "rss_mib": 16.31,
+        "hwm_mib": 16.31
+      },
+      "tm-3": {
+        "alive": true,
+        "rss_mib": 16.83,
+        "hwm_mib": 16.83
+      }
+    }
+  },
+  {
+    "round": 4,
+    "job_id": "87bd4b0a31d74780961dbf797cfb127f",
+    "state": "FINISHED",
+    "records": 60000,
+    "e2e_ms": 231.92,
+    "throughput_rps": 258709.9,
+    "shuffle_bytes": 1119860,
+    "ckpt_id": 4,
+    "ckpt_metadata_mib": 4.21,
+    "ckpt_duration_ms": 13,
+    "exact_ok": true,
+    "rss_snapshot": {
+      "jm-1": {
+        "alive": true,
+        "rss_mib": 26.62,
+        "hwm_mib": 35.25
+      },
+      "jm-2": {
+        "alive": true,
+        "rss_mib": 5.04,
+        "hwm_mib": 5.04
+      },
+      "tm-1": {
+        "alive": true,
+        "rss_mib": 16.3,
+        "hwm_mib": 16.36
+      },
+      "tm-2": {
+        "alive": true,
+        "rss_mib": 16.34,
+        "hwm_mib": 16.34
+      },
+      "tm-3": {
+        "alive": true,
+        "rss_mib": 16.85,
+        "hwm_mib": 16.85
+      }
+    }
+  },
+  {
+    "round": 5,
+    "job_id": "138589b70d2a4dbd8e9429cd7fd08ba2",
+    "state": "FINISHED",
+    "records": 60317,
+    "e2e_ms": 99.57,
+    "throughput_rps": 605774.83,
+    "shuffle_bytes": 1125684,
+    "ckpt_id": 5,
+    "ckpt_metadata_mib": 4.21,
+    "ckpt_duration_ms": 17,
+    "exact_ok": true,
+    "rss_snapshot": {
+      "jm-1": {
+        "alive": false,
+        "rss_mib": 0.0,
+        "hwm_mib": 0.0
+      },
+      "jm-2": {
+        "alive": true,
+        "rss_mib": 15.3,
+        "hwm_mib": 32.9
+      },
+      "tm-1": {
+        "alive": true,
+        "rss_mib": 17.48,
+        "hwm_mib": 17.48
+      },
+      "tm-2": {
+        "alive": true,
+        "rss_mib": 17.97,
+        "hwm_mib": 17.97
+      },
+      "tm-3": {
+        "alive": true,
+        "rss_mib": 18.67,
+        "hwm_mib": 18.67
+      }
+    }
+  },
+  {
+    "round": 6,
+    "job_id": "4b45b24094f44da897997fa52531e8c3",
+    "state": "FINISHED",
+    "records": 60000,
+    "e2e_ms": 182.09,
+    "throughput_rps": 329507.39,
+    "shuffle_bytes": 1119860,
+    "ckpt_id": 4,
+    "ckpt_metadata_mib": 4.21,
+    "ckpt_duration_ms": 12,
+    "exact_ok": true,
+    "rss_snapshot": {
+      "jm-1": {
+        "alive": false,
+        "rss_mib": 0.0,
+        "hwm_mib": 0.0
+      },
+      "jm-2": {
+        "alive": true,
+        "rss_mib": 18.33,
+        "hwm_mib": 37.05
+      },
+      "tm-1": {
+        "alive": true,
+        "rss_mib": 17.48,
+        "hwm_mib": 17.48
+      },
+      "tm-2": {
+        "alive": true,
+        "rss_mib": 18.29,
+        "hwm_mib": 18.29
+      },
+      "tm-3": {
+        "alive": true,
+        "rss_mib": 18.68,
+        "hwm_mib": 18.68
+      }
+    }
+  },
+  {
+    "round": 7,
+    "job_id": "b6bb395806944d7daaf8f3a4dee74d2c",
+    "state": "FINISHED",
+    "records": 60000,
+    "e2e_ms": 180.15,
+    "throughput_rps": 333055.79,
+    "shuffle_bytes": 1119860,
+    "ckpt_id": 4,
+    "ckpt_metadata_mib": 4.21,
+    "ckpt_duration_ms": 14,
+    "exact_ok": true,
+    "rss_snapshot": {
+      "jm-1": {
+        "alive": false,
+        "rss_mib": 0.0,
+        "hwm_mib": 0.0
+      },
+      "jm-2": {
+        "alive": true,
+        "rss_mib": 21.25,
+        "hwm_mib": 37.16
+      },
+      "tm-1": {
+        "alive": true,
+        "rss_mib": 17.48,
+        "hwm_mib": 17.48
+      },
+      "tm-2": {
+        "alive": true,
+        "rss_mib": 18.29,
+        "hwm_mib": 18.29
+      },
+      "tm-3": {
+        "alive": true,
+        "rss_mib": 18.68,
+        "hwm_mib": 18.68
+      }
+    }
+  },
+  {
+    "round": 8,
+    "job_id": "2ae2b84d7e994ebb8d868b833b0a3d90",
+    "state": "FINISHED",
+    "records": 60000,
+    "e2e_ms": 178.52,
+    "throughput_rps": 336096.8,
+    "shuffle_bytes": 1119860,
+    "ckpt_id": 4,
+    "ckpt_metadata_mib": 4.21,
+    "ckpt_duration_ms": 14,
+    "exact_ok": true,
+    "rss_snapshot": {
+      "jm-1": {
+        "alive": false,
+        "rss_mib": 0.0,
+        "hwm_mib": 0.0
+      },
+      "jm-2": {
+        "alive": true,
+        "rss_mib": 21.38,
+        "hwm_mib": 38.66
+      },
+      "tm-1": {
+        "alive": true,
+        "rss_mib": 17.48,
+        "hwm_mib": 17.48
+      },
+      "tm-2": {
+        "alive": true,
+        "rss_mib": 18.29,
+        "hwm_mib": 18.29
+      },
+      "tm-3": {
+        "alive": true,
+        "rss_mib": 18.68,
+        "hwm_mib": 18.68
+      }
+    }
+  }
+]
+
+--- [B.2] Real kill -9 Active JM Failover & Checkpoint Restore (0-loss / 0-dup) ---
+{
+  "killed_leader_id": "jm-1",
+  "killed_pid": 512295,
+  "new_leader_id": "jm-2",
+  "new_leader_pid": 512296,
+  "new_rest_addr": "127.0.0.1:18086",
+  "failover_and_3tm_reregister_ms": 261.81,
+  "promoted_logged": true,
+  "restored_from_ckpt_dir": "/tmp/bench-m18/partb/checkpoints/87bd4b0a31d74780961dbf797cfb127f/chk-4",
+  "restored_from_ckpt_id": 4,
+  "restore_0loss_0dup": true,
+  "restored_id_observed": 4
+}
+
+--- [B.3] Standalone Memory Guardrail Real Verification (<64m rejection + 64m 85% soft / 100% hard exit 137) ---
+{
+  "illegal_32m_jm": {
+    "exit_code": 1,
+    "stderr": "Error: RhError { code: Config, message: \"jobmanager.memory.process.size must be at least 64 MiB, got 33554432 bytes\", source: None }"
+  },
+  "illegal_32m_tm": {
+    "exit_code": 1,
+    "stderr": "Error: RhError { code: Config, message: \"taskmanager.memory.process.size must be at least 64 MiB, got 33554432 bytes\", source: None }"
+  },
+  "tm_64m_pressure": {
+    "configured_limit_mib": 64,
+    "soft_watermark_mib": 54.4,
+    "observed_peak_rss_mib": 155.28,
+    "exit_code": 137,
+    "soft_watermark_logged": true,
+    "hard_limit_logged": true,
+    "log_lines": [
+      "2026-12-29T10:16:34.838429Z  INFO flink_cluster: Standalone process RSS limit and TaskManager budget, JVM worker -Xms32m -Xmx32m role=TaskManager limit_bytes=67108864 limit_mib=64 taskmanager_budget_bytes=TaskManagerMemoryConfiguration { framework_heap: 5200937, framework_off_heap: 5200937, task_heap: 15602811, task_off_heap: 0, network_memory: 5200937, managed_memory: 20803748, jvm_metaspace: 6710886, jvm_overhead: 8388608, total_flink_memory: 52009370, total_process_memory: 67108864 }",
+      "2026-12-29T10:16:35.338968Z  WARN flink_cluster::memory: Process under memory pressure, pausing admission role=TaskManager rss_bytes=189140992 limit_bytes=67108864",
+      "2026-12-29T10:16:35.339025Z ERROR flink_cluster::memory: Process RSS hard limit reached role=TaskManager rss_bytes=189140992 rss_mib=180 limit_bytes=67108864 limit_mib=64"
+    ]
+  }
+}

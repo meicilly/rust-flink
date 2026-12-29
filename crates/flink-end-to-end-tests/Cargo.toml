@@ -1,0 +1,25 @@
+[package]
+name = "flink-end-to-end-tests"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+flink-core.workspace = true
+rh-common-config.workspace = true
+rh-common-error.workspace = true
+flink-cluster.workspace = true
+flink-clients.workspace = true
+flink-dist.workspace = true
+flink-quickstart.workspace = true
+flink-sql-gateway.workspace = true
+flink-sql-client.workspace = true
+flink-sql-jdbc-driver.workspace = true
+flink-connectors.workspace = true
+flink-formats.workspace = true
+flink-test-utils.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true

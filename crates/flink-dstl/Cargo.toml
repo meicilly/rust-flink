@@ -1,0 +1,11 @@
+[package]
+name = "flink-dstl"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+rh-common-error = { path = "../rh-common-error" }
+flink-core = { path = "../flink-core" }
+flink-state = { path = "../flink-state" }
+tokio = { workspace = true }
+serde = { workspace = true }

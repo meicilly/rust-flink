@@ -1,0 +1,81 @@
+[2026-12-29 15:58:12 CST] ======================================================================
+[2026-12-29 15:58:12 CST] M17 Track 3: Real 2 JM (Active + Standby HA) + 3 TM + RocksDB Chaos & Savepoint Drill
+[2026-12-29 15:58:12 CST] ======================================================================
+[2026-12-29 15:58:12 CST] Started jm-1: PID=199637 binary=flink-jobmanager
+[2026-12-29 15:58:13 CST] [HA-INIT] JM1 elected Active in 50.3ms: pid=199637 rpc=127.0.0.1:17123 rest=127.0.0.1:19081 session=762e71269b504998923584d65a498e1f
+[2026-12-29 15:58:13 CST] Started jm-2: PID=199652 binary=flink-jobmanager
+[2026-12-29 15:58:13 CST] [HA-INIT] JM2 standing by cleanly: PID=199652
+[2026-12-29 15:58:13 CST] Started tm-1: PID=199653 binary=flink-taskmanager
+[2026-12-29 15:58:13 CST] Started tm-2: PID=199654 binary=flink-taskmanager
+[2026-12-29 15:58:13 CST] Started tm-3: PID=199655 binary=flink-taskmanager
+[2026-12-29 15:58:13 CST] [HA-INIT] 3 TaskManagers registered on Active JM1 in 11.2ms: ['tm-1', 'tm-2', 'tm-3'] (total slots=12)
+[2026-12-29 15:58:13 CST] 
+[2026-12-29 15:58:13 CST] --- [CHAOS 1] kill -9 Active JM -> Standby Takeover + Auto Job Recovery ---
+[2026-12-29 15:58:13 CST] [CHAOS 1] Submitted job=7bfda4b31cc540dda0e30f1cc6024174 (parallelism=3, target_per_subtask=1500, total_records=4500)
+[2026-12-29 15:58:14 CST] [CHAOS 1] Pre-kill checkpoints completed=2 latest_id=2 meta=_metadata subtasks=[(162, 13041), (162, 13041), (162, 13041)]
+[2026-12-29 15:58:14 CST] [CHAOS 1] Executed kill -9 on Active JM1 (PID=199637)
+[2026-12-29 15:58:14 CST] [CHAOS 1] Standby JM2 promoted to Active in 101.8ms! pid=199652 rest=127.0.0.1:19082 new_session=7205bb0169e5408a9d6f52959604f37b
+[2026-12-29 15:58:14 CST] [CHAOS 1] All 3 TMs reconnected to new Active JM2 in 304.6ms: ['tm-1', 'tm-2', 'tm-3']
+[2026-12-29 15:58:21 CST] [CHAOS 1] PASS! state=FINISHED restored_from_chk=2 total_completed_ckpts=18 post_subtask_states=[(1448, 1047628), (1447, 1046181), (1447, 1046181)] (Exactly-Once sum==n*(n-1)/2 verified, 0 loss, 0 duplicate)
+[2026-12-29 15:58:21 CST] Started jm-1b: PID=199721 binary=flink-jobmanager
+[2026-12-29 15:58:22 CST] [CHAOS 1] Restored 2-JM HA topology: Active=jm-2 (PID=199652), Standby=jm-1b (PID=199721)
+[2026-12-29 15:58:22 CST] 
+[2026-12-29 15:58:22 CST] --- [CHAOS 2] kill -9 TaskManager (tm-1) -> Heartbeat Timeout + Reschedule + Checkpoint Recovery ---
+[2026-12-29 15:58:22 CST] [CHAOS 2] Submitted job=72f7eabcf27146079d4d657b19a0f56f (parallelism=4, target_per_subtask=1500, total_records=6000)
+[2026-12-29 15:58:23 CST] [CHAOS 2] Pre-kill checkpoints completed=2 subtasks=[(163, 13203), (162, 13041), (162, 13041), (163, 13203)]
+[2026-12-29 15:58:23 CST] [CHAOS 2] Executed kill -9 on tm-1 (PID=199653)
+[2026-12-29 15:58:26 CST] [CHAOS 2] Active JM2 evicted dead tm-1 in 3139.5ms; remaining TMs=['tm-2', 'tm-3']
+[2026-12-29 15:58:33 CST] [CHAOS 2] PASS! state=FINISHED restored_from_chk=2 total_completed_ckpts=19 post_subtask_states=[(1480, 1094460), (1501, 1125750), (1501, 1125750), (1479, 1092981)] (Exactly-Once 0 loss, 0 duplicate)
+[2026-12-29 15:58:33 CST] Started tm-1b: PID=199817 binary=flink-taskmanager
+[2026-12-29 15:58:33 CST] [CHAOS 2] Restored 3-TM topology: ['tm-1b', 'tm-2', 'tm-3'] (PIDs: tm-1b=199817, tm-2=199654, tm-3=199655)
+[2026-12-29 15:58:33 CST] 
+[2026-12-29 15:58:33 CST] --- [CHAOS 3] kill -9 External JVM Worker (JvmOperatorWorkerMain) -> Isolation + Auto-Restart ---
+[2026-12-29 15:58:33 CST] [CHAOS 3] Built real Flink 2.0.0 user JAR: /tmp/m17-data/track3/chaos/Track3ChaosMap.jar (2105 bytes)
+[2026-12-29 15:58:33 CST] [CHAOS 3] Submitted JVM Worker job=1ab5826f771d43559f0bd3f423b24f85 (records=300, expected_sum=45150, max_restarts=3)
+[2026-12-29 15:58:34 CST] [CHAOS 3] Pre-kill checkpoints=1, JVM Worker PIDs=[199873, 199901], Rust TM PIDs=[199817, 199654, 199655]
+[2026-12-29 15:58:34 CST] [CHAOS 3] Executed kill -9 on external JVM Worker PID=199873
+[2026-12-29 15:58:37 CST] [CHAOS 3] PASS! Crash isolation verified (JM2 PID=199652 alive, all 3 Rust TM PIDs=[199817, 199654, 199655] alive), respawned JVM Worker PID(s)=[199925, 199957], state=FINISHED, ValueState total_seen=300/300 total_sum=45150/45150 (Exactly-Once 0 loss, 0 duplicate)
+[2026-12-29 15:58:37 CST] 
+[2026-12-29 15:58:37 CST] --- [SAVEPOINT] Trigger Savepoint -> Stop Job -> Restore from Savepoint -> Verify Consistency ---
+[2026-12-29 15:58:37 CST] [SAVEPOINT] Submitted job=cc9c096dc6144219bd52c6de849507d4 (parallelism=2, target_per_subtask=2500)
+[2026-12-29 15:58:38 CST] [SAVEPOINT] Job running with checkpoints=2; triggering savepoint + cancel to /tmp/m17-data/track3/chaos/savepoints
+[2026-12-29 15:58:38 CST] [SAVEPOINT] Trigger accepted: request-id=3c80bd6f1378470aa37b486db8a5c320
+[2026-12-29 15:58:38 CST] [SAVEPOINT] Savepoint persisted: path=/tmp/m17-data/track3/chaos/savepoints/savepoint-3-18f5aa85e0a67aa6-30be4-52 metadata_size=350B stopped_state=FINISHED saved_subtasks=[(162, 13041), (162, 13041)]
+[2026-12-29 15:58:38 CST] [SAVEPOINT] Submitted restored job=a11b14a7e73b43d6a1a5ff106227fdb9 from savepoint=/tmp/m17-data/track3/chaos/savepoints/savepoint-3-18f5aa85e0a67aa6-30be4-52
+[2026-12-29 15:58:47 CST] [SAVEPOINT] PASS! Restored job=a11b14a7e73b43d6a1a5ff106227fdb9 state=FINISHED restored_is_savepoint=True saved_subtasks=[(162, 13041), (162, 13041)] -> final_chk_subtasks=[(2465, 3036880), (2463, 3031953)] (100% consistent, 0 loss, 0 duplicate)
+[2026-12-29 15:58:47 CST] 
+[2026-12-29 15:58:47 CST] ======================================================================
+[2026-12-29 15:58:47 CST] ALL 3 CHAOS KILL-9 DRILLS + SAVEPOINT RESTORE PASSED 100% (EXACTLY-ONCE 0 LOSS, 0 DUPLICATE)!
+[2026-12-29 15:58:47 CST] ======================================================================
+[2026-12-29 16:00:11 CST] 
+[2026-12-29 16:00:53 CST] 
+[2026-12-29 16:00:53 CST] ======================================================================
+[2026-12-29 16:00:53 CST] M17 Track 3: 15-Minute (900s) Continuous High-Load Soak Test
+[2026-12-29 16:00:53 CST] Topology: 2 JM (Active + Standby HA) + 3 TM (12 slots) + RocksDB + 12s Periodic Checkpoints
+[2026-12-29 16:00:53 CST] ======================================================================
+[2026-12-29 16:00:53 CST] [SOAK] Started jm-active: PID=202269
+[2026-12-29 16:00:53 CST] [SOAK] Started jm-standby: PID=202276
+[2026-12-29 16:00:53 CST] [SOAK] Started tm-1: PID=202285
+[2026-12-29 16:00:53 CST] [SOAK] Started tm-2: PID=202286
+[2026-12-29 16:00:53 CST] [SOAK] Started tm-3: PID=202287
+[2026-12-29 16:00:53 CST] [SOAK] 2 JM HA + 3 TM (12 slots) online and healthy.
+[2026-12-29 16:00:53 CST] [SOAK] Submitted sustained job=0dac061419d94b818c650aad41169a99 (parallelism=12, step_delay_ms=0, checkpoint_interval=12000ms)
+[2026-12-29 16:01:06 CST] [SOAK] Warmup complete in 12.3s (chk-1, records=192,232,278, initial_rate=15,669,419.0 rec/s). Starting 900s sampling...
+[2026-12-29 16:01:06 CST] [SOAK t=  0s] total_rss=31.35MiB (JM1=7.7,JM2=4.9,TM=6.3/6.2/6.2) fds=115 threads=13 rate=15,669,419 rec/s ckpts=1 dur=0ms size=312B
+[2026-12-29 16:02:06 CST] [SOAK t= 60s] total_rss=31.61MiB (JM1=7.9,JM2=4.9,TM=6.3/6.2/6.2) fds=115 threads=13 rate=12,778,564 rec/s ckpts=5 dur=0ms size=324B
+[2026-12-29 16:03:06 CST] [SOAK t=120s] total_rss=31.71MiB (JM1=8.0,JM2=4.9,TM=6.3/6.2/6.2) fds=115 threads=13 rate=12,870,414 rec/s ckpts=10 dur=0ms size=348B
+[2026-12-29 16:04:06 CST] [SOAK t=180s] total_rss=31.80MiB (JM1=8.1,JM2=4.9,TM=6.3/6.2/6.2) fds=115 threads=13 rate=12,892,134 rec/s ckpts=15 dur=0ms size=348B
+[2026-12-29 16:05:06 CST] [SOAK t=240s] total_rss=31.92MiB (JM1=8.2,JM2=4.9,TM=6.4/6.2/6.2) fds=115 threads=13 rate=12,675,826 rec/s ckpts=20 dur=1ms size=348B
+[2026-12-29 16:06:06 CST] [SOAK t=300s] total_rss=31.98MiB (JM1=8.3,JM2=4.9,TM=6.4/6.2/6.2) fds=115 threads=13 rate=12,869,507 rec/s ckpts=25 dur=0ms size=348B
+[2026-12-29 16:07:06 CST] [SOAK t=360s] total_rss=32.08MiB (JM1=8.4,JM2=4.9,TM=6.4/6.2/6.2) fds=115 threads=13 rate=12,865,273 rec/s ckpts=30 dur=0ms size=360B
+[2026-12-29 16:08:06 CST] [SOAK t=420s] total_rss=32.06MiB (JM1=8.3,JM2=4.9,TM=6.4/6.3/6.2) fds=115 threads=13 rate=12,831,064 rec/s ckpts=35 dur=1ms size=360B
+[2026-12-29 16:09:06 CST] [SOAK t=480s] total_rss=32.10MiB (JM1=8.4,JM2=4.9,TM=6.4/6.3/6.2) fds=115 threads=13 rate=12,849,267 rec/s ckpts=40 dur=1ms size=360B
+[2026-12-29 16:10:06 CST] [SOAK t=540s] total_rss=32.18MiB (JM1=8.4,JM2=4.9,TM=6.4/6.3/6.2) fds=115 threads=13 rate=12,790,181 rec/s ckpts=45 dur=1ms size=360B
+[2026-12-29 16:11:06 CST] [SOAK t=600s] total_rss=32.18MiB (JM1=8.4,JM2=4.9,TM=6.4/6.3/6.2) fds=115 threads=13 rate=12,845,071 rec/s ckpts=50 dur=1ms size=360B
+[2026-12-29 16:12:06 CST] [SOAK t=660s] total_rss=32.20MiB (JM1=8.5,JM2=4.9,TM=6.4/6.3/6.2) fds=115 threads=13 rate=12,905,955 rec/s ckpts=55 dur=0ms size=360B
+[2026-12-29 16:13:06 CST] [SOAK t=720s] total_rss=32.22MiB (JM1=8.5,JM2=4.9,TM=6.4/6.3/6.2) fds=115 threads=13 rate=12,749,490 rec/s ckpts=60 dur=1ms size=360B
+[2026-12-29 16:14:06 CST] [SOAK t=780s] total_rss=32.61MiB (JM1=8.9,JM2=4.9,TM=6.4/6.3/6.2) fds=115 threads=13 rate=12,877,804 rec/s ckpts=65 dur=1ms size=372B
+[2026-12-29 16:15:06 CST] [SOAK t=840s] total_rss=32.29MiB (JM1=8.6,JM2=4.9,TM=6.4/6.3/6.2) fds=115 threads=13 rate=12,749,191 rec/s ckpts=70 dur=1ms size=372B
+[2026-12-29 16:16:06 CST] [SOAK t=900s] total_rss=32.31MiB (JM1=8.6,JM2=4.9,TM=6.4/6.3/6.2) fds=115 threads=13 rate=12,787,555 rec/s ckpts=75 dur=0ms size=372B
+[2026-12-29 16:16:06 CST] [SOAK] COMPLETED 900s! Total records processed during 15min soak=14,233,320,675, overall avg_rate=15,814,796.9 rec/s, total_ckpts=75
+[2026-12-29 16:16:06 CST] [SOAK] All 5 cluster processes stopped cleanly.

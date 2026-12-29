@@ -1,0 +1,131 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rh-common-error",
+    "crates/rh-common-config",
+    "crates/rh-common-telemetry",
+    "crates/rh-common-fs",
+    "crates/flink-core",
+    "crates/flink-rpc",
+    "crates/flink-network",
+    "crates/flink-state",
+    "crates/flink-state-rocksdb",
+    "crates/flink-state-forst",
+    "crates/flink-runtime-control",
+    "crates/flink-streaming-runtime",
+    "crates/flink-cluster",
+    "crates/flink-dstl",
+    "crates/flink-statebackend-changelog",
+    "crates/flink-statebackend-heap-spillable",
+    "crates/flink-filesystems",
+    "crates/flink-formats",
+    "crates/flink-runtime-web",
+    "crates/flink-clients",
+    "crates/flink-connectors",
+    "crates/flink-libraries",
+    "crates/flink-container",
+    "crates/flink-kubernetes",
+    "crates/flink-yarn",
+    "crates/flink-table-common",
+    "crates/flink-table-api",
+    "crates/flink-table-planner",
+    "crates/flink-table-runtime",
+    "crates/flink-datastream",
+    "crates/flink-metrics",
+    "crates/flink-sql-gateway",
+    "crates/flink-sql-client",
+    "crates/flink-sql-jdbc-driver",
+    "crates/flink-python",
+    "crates/flink-models",
+    "crates/flink-state-processing-api",
+    "crates/flink-queryable-state",
+    "crates/flink-external-resources",
+    "crates/flink-dist",
+    "crates/flink-quickstart",
+    "crates/flink-test-utils",
+    "crates/flink-architecture-tests",
+    "crates/flink-docs",
+    "crates/flink-examples",
+    "crates/flink-walkthroughs",
+    "crates/flink-fs-tests",
+    "crates/flink-yarn-tests",
+    "crates/flink-tests",
+    "crates/flink-end-to-end-tests",
+    "crates/flink-it",
+]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "Apache-2.0"
+rust-version = "1.85"
+
+[workspace.dependencies]
+async-trait = "0.1"
+bytes = "1"
+lz4_flex = "0.11"
+zstd = "0.13"
+parking_lot = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "~1.16", features = ["v4", "serde"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls-pemfile = "2"
+
+rh-common-error = { path = "crates/rh-common-error" }
+rh-common-config = { path = "crates/rh-common-config" }
+rh-common-telemetry = { path = "crates/rh-common-telemetry" }
+rh-common-fs = { path = "crates/rh-common-fs" }
+flink-core = { path = "crates/flink-core" }
+flink-rpc = { path = "crates/flink-rpc" }
+flink-network = { path = "crates/flink-network" }
+flink-state = { path = "crates/flink-state" }
+flink-state-rocksdb = { path = "crates/flink-state-rocksdb" }
+flink-state-forst = { path = "crates/flink-state-forst" }
+flink-runtime-control = { path = "crates/flink-runtime-control" }
+flink-streaming-runtime = { path = "crates/flink-streaming-runtime" }
+flink-cluster = { path = "crates/flink-cluster" }
+flink-dstl = { path = "crates/flink-dstl" }
+flink-statebackend-changelog = { path = "crates/flink-statebackend-changelog" }
+flink-statebackend-heap-spillable = { path = "crates/flink-statebackend-heap-spillable" }
+flink-filesystems = { path = "crates/flink-filesystems" }
+flink-formats = { path = "crates/flink-formats" }
+flink-runtime-web = { path = "crates/flink-runtime-web" }
+flink-clients = { path = "crates/flink-clients" }
+flink-connectors = { path = "crates/flink-connectors" }
+flink-libraries = { path = "crates/flink-libraries" }
+flink-container = { path = "crates/flink-container" }
+flink-kubernetes = { path = "crates/flink-kubernetes" }
+flink-yarn = { path = "crates/flink-yarn" }
+flink-table-common = { path = "crates/flink-table-common" }
+flink-table-api = { path = "crates/flink-table-api" }
+flink-table-planner = { path = "crates/flink-table-planner" }
+flink-table-runtime = { path = "crates/flink-table-runtime" }
+flink-datastream = { path = "crates/flink-datastream" }
+flink-metrics = { path = "crates/flink-metrics" }
+flink-sql-gateway = { path = "crates/flink-sql-gateway" }
+flink-sql-client = { path = "crates/flink-sql-client" }
+flink-sql-jdbc-driver = { path = "crates/flink-sql-jdbc-driver" }
+flink-python = { path = "crates/flink-python" }
+flink-models = { path = "crates/flink-models" }
+flink-state-processing-api = { path = "crates/flink-state-processing-api" }
+flink-queryable-state = { path = "crates/flink-queryable-state" }
+flink-external-resources = { path = "crates/flink-external-resources" }
+flink-dist = { path = "crates/flink-dist" }
+flink-quickstart = { path = "crates/flink-quickstart" }
+flink-test-utils = { path = "crates/flink-test-utils" }
+flink-architecture-tests = { path = "crates/flink-architecture-tests" }
+flink-docs = { path = "crates/flink-docs" }
+flink-examples = { path = "crates/flink-examples" }
+flink-walkthroughs = { path = "crates/flink-walkthroughs" }
+flink-fs-tests = { path = "crates/flink-fs-tests" }
+flink-yarn-tests = { path = "crates/flink-yarn-tests" }
+flink-tests = { path = "crates/flink-tests" }
+flink-end-to-end-tests = { path = "crates/flink-end-to-end-tests" }
+flink-it = { path = "crates/flink-it" }

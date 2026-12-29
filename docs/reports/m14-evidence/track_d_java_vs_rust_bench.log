@@ -1,0 +1,69 @@
+========================================================================
+ M14 Track D: Java Apache Flink 2.0.0 vs Rust-Flink (--release) Bench
+========================================================================
+Timestamp (local): 2026-12-28 07:02:22 PST
+Host             : Linux 6.12.115+ x86_64 GNU/Linux | CPUs: 8 | RAM: 15Gi
+Java Version     : openjdk version "17.0.21.1" 2026-11-17
+Java Flink       : Version: 2.0.0, Commit ID: cc017da
+Rustc Version    : rustc 1.85.1 (4eb161250 2025-03-15)
+Java Memory Cfg  : JM=768m, TM=1024m (minimal resource config)
+Reserved Ports   : Java REST=18082 RPC=16223 | Rust REST=18083 RPC=16323
+------------------------------------------------------------------------
+[Phase 0] Building Rust-Flink --release binaries in /tmp/flink-m14-bench-target ...
+   Compiling flink-connectors v0.1.0 (/workspace/rust-flink/crates/flink-connectors)
+   Compiling flink-streaming-runtime v0.1.0 (/workspace/rust-flink/crates/flink-streaming-runtime)
+   Compiling flink-runtime-control v0.1.0 (/workspace/rust-flink/crates/flink-runtime-control)
+   Compiling flink-table-runtime v0.1.0 (/workspace/rust-flink/crates/flink-table-runtime)
+   Compiling flink-runtime-web v0.1.0 (/workspace/rust-flink/crates/flink-runtime-web)
+   Compiling flink-yarn v0.1.0 (/workspace/rust-flink/crates/flink-yarn)
+   Compiling flink-datastream v0.1.0 (/workspace/rust-flink/crates/flink-datastream)
+   Compiling flink-cluster v0.1.0 (/workspace/rust-flink/crates/flink-cluster)
+   Compiling flink-tests v0.1.0 (/workspace/rust-flink/crates/flink-tests)
+    Finished `release` profile [optimized] target(s) in 30.20s
+   Compiling flink-clients v0.1.0 (/workspace/rust-flink/crates/flink-clients)
+   Compiling flink-cluster v0.1.0 (/workspace/rust-flink/crates/flink-cluster)
+    Finished `release` profile [optimized] target(s) in 7.81s
+[Phase 1] Generating deterministic golden datasets in /tmp/m14-data/java_flink_bench/data ...
+  Generated wordcount_input.txt: 5,949,963 bytes
+  Generated window_events.csv: 1,756,178 bytes
+  Generated orders.csv: 2,857,262 bytes
+[Phase 2] Configuring & starting Java Apache Flink 2.0.0 (JM=768m, TM=1024m, REST=18082, RPC=16223)...
+  Java Flink 2.0.0 ready in 6182.2 ms (TMs=1, slots=4)
+  [Java] WordCount: 800,000 tokens, P50=3390.3 ms, 235,964 rec/s
+  [Java] KeyedWindow: 100,000 events -> 3200 windows, P50=7259.5 ms, 13,775 rec/s
+  [Java] StateBackend(hashmap): 5 checkpoints, avg=25.2 ms, P50=12.0 ms, P99=80.0 ms
+  [Java] StateBackend(rocksdb): 6 checkpoints, avg=48.7 ms, P50=49.0 ms, P99=55.0 ms
+  [Java] StateBackend(forst): 5 checkpoints, avg=48.4 ms, P50=54.0 ms, P99=57.0 ms
+  [Java] SQL Agg: 100,000 rows -> 64 groups, P50=6820.4 ms, 14,662 rec/s
+[Phase 2] Capturing Java Flink 2.0.0 Web UI screenshot...
+-rw-r--r-- 1 box box 128K Dec 28 07:04 /workspace/rust-flink/docs/reports/m14-evidence/screenshots/track_d_java_flink2_webui.png
+[Phase 2] Stopping Java Apache Flink 2.0.0 cluster...
+[Phase 2] Java Apache Flink 2.0.0 stopped cleanly.
+[Phase 3] Starting Rust-Flink (--release) cluster (REST=18083, RPC=16323)...
+  Rust-Flink ready in 112.27 ms (TMs=1, slots=4)
+REST endpoint: 127.0.0.1:18083
+Submitted job ec76c4d4a454475aa6b6d9493fbab0f8 (FINISHED)
+[Phase 3] Running Rust-Flink (--release) workloads...
+  Rust-Flink cluster Peak RSS: JM=6.50 MiB + TM=5.56 MiB = 12.05 MiB
+[Phase 3] Capturing Rust-Flink Bench Web UI screenshot...
+-rw-r--r-- 1 box box 72K Dec 28 07:05 /workspace/rust-flink/docs/reports/m14-evidence/screenshots/track_d_rust_flink_bench_webui.png
+[Phase 3] Rust-Flink cluster stopped cleanly.
+[Phase 4] Verifying 100% line-by-line Oracle Parity (Java Flink 2.0.0 vs Rust-Flink)...
+  [PARITY 100%] wordcount     :     64 lines | sha256=12897fa7bcebc06c... | diff=0
+  [PARITY 100%] keyed_window  :   3200 lines | sha256=633a4e2ba2960c7f... | diff=0
+  [PARITY 100%] sql_agg       :     64 lines | sha256=0fd5e3c769515514... | diff=0
+  [PARITY 100%] state_backend : HashMap == RocksDB == ForSt | checksum=25,550,376
+
+==================== SUMMARY COMPARISON ====================
+Cold-Start Time : Java=6182.2 ms | Rust=112.27 ms
+Cluster Peak RSS: Java=1311.72 MiB | Rust=12.05 MiB
+Workload wordcount    | Java:   3390.3 ms (   235,964 rec/s) | Rust:   62.01 ms (  12,901,485 rec/s, P50=148.4us P99=241.6us, RSS=3.97MiB)
+Workload keyed_window | Java:   7259.5 ms (    13,775 rec/s) | Rust:   49.15 ms (   2,034,702 rec/s, P50=114.1us P99=266.0us, RSS=11.14MiB)
+Workload sql_agg      | Java:   6820.4 ms (    14,662 rec/s) | Rust:  357.16 ms (     279,989 rec/s, P50=830.7us P99=2232.1us, RSS=30.58MiB)
+StateBackend hashmap  | Rust:  1,267,065 ops/s (P50=0.51us P99=0.89us, CP avg=1.89ms, RSS=5.21MiB) | Java CP avg=25.2 ms
+StateBackend rocksdb  | Rust:      1,399 ops/s (P50=689.92us P99=1098.19us, CP avg=4.18ms, RSS=5.94MiB) | Java CP avg=48.7 ms
+StateBackend forst    | Rust:    490,197 ops/s (P50=1.61us P99=2.99us, CP avg=2.33ms, RSS=5.50MiB) | Java CP avg=48.4 ms
+============================================================
+[Phase 4] Rendering terminal evidence screenshot...
+-rw-r--r-- 1 box box 238K Dec 28 07:05 /workspace/rust-flink/docs/reports/m14-evidence/screenshots/track_d_java_vs_rust_bench_terminal.png
+[DONE] M14 Track D benchmark completed successfully.

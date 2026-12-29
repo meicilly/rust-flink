@@ -1,0 +1,100 @@
+=== M17 Track 2 — Step 1: Real Apache Kafka 3.9.0 KRaft (2PC Exactly-Once) ===
+Timestamp: 2026-12-28 22:30:42 PST
+
+$ /opt/m14-services/kafka/bin/kafka-topics.sh --version
+3.9.0
+
+$ cat /tmp/m17-data/track2/kafka/format.log
+Formatting metadata directory /tmp/m17-data/track2/kafka/data with metadata.version 3.9-IV0.
+
+$ grep -E '^(process.roles|listeners|offsets.topic|transaction.state.log|num.partitions)' /tmp/m17-data/track2/kafka/server.properties
+process.roles=broker,controller
+listeners=PLAINTEXT://127.0.0.1:19092,CONTROLLER://127.0.0.1:19093
+num.partitions=1
+offsets.topic.replication.factor=1
+transaction.state.log.replication.factor=1
+transaction.state.log.min.isr=1
+
+$ ps -p 5200 -o pid,rss,vsz,comm
+    PID   RSS    VSZ COMMAND
+   5200 315764 6110744 java
+$ tr '\0' ' ' < /proc/5200/cmdline | head -c 350
+/workspace/rust-flink/tools/jdk/bin/java -Xms128m -Xmx256m -server -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+ExplicitGCInvokesConcurrent -XX:MaxInlineLevel=15 -Djava.awt.headless=true -Xlog:gc*:file=/tmp/m17-data/track2/kafka/logs/kafkaServer-gc.log:time,tags:filecount=10,filesize=100M -Dcom.sun.management.jmxr
+
+$ ss -tlnp | grep -E '19092|19093'
+LISTEN 0      50     [::ffff:127.0.0.1]:19093            *:*    users:(("java",pid=5200,fd=146))         
+LISTEN 0      50     [::ffff:127.0.0.1]:19092            *:*    users:(("java",pid=5200,fd=174))         
+
+$ M14_REAL_KAFKA_ADDR=127.0.0.1:19092 /home/box/.cargo/bin/cargo +1.85.1-x86_64-unknown-linux-gnu test --target-dir /tmp/flink-m17-target -p flink-connectors kafka -- --nocapture
+   Compiling proc-macro2 v1.0.113
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.192
+   Compiling serde_core v1.0.230
+   Compiling serde v1.0.230
+   Compiling cfg-if v1.0.5
+   Compiling thiserror v2.0.27
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.18
+   Compiling getrandom v0.3.4
+   Compiling cc v1.16.0
+   Compiling hashbrown v0.17.2
+   Compiling equivalent v1.0.3
+   Compiling winnow v0.7.15
+   Compiling zmij v1.0.23
+   Compiling zeroize v1.9.2
+   Compiling bytes v1.12.2
+   Compiling toml_write v0.1.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling syn v3.0.12
+   Compiling indexmap v2.15.0
+   Compiling untrusted v0.9.0
+   Compiling serde_json v1.0.157
+   Compiling itoa v1.0.19
+   Compiling getrandom v0.2.17
+   Compiling memchr v2.8.4
+   Compiling rustls v0.23.49
+   Compiling socket2 v0.6.7
+   Compiling mio v1.2.6
+   Compiling once_cell v1.21.4
+   Compiling subtle v2.6.1
+   Compiling pin-project-lite v0.2.19
+   Compiling rustls-pemfile v2.2.0
+   Compiling ring v0.17.14
+   Compiling serde_derive v1.0.230
+   Compiling thiserror-impl v2.0.27
+   Compiling tokio-macros v2.7.2
+   Compiling async-trait v0.1.95
+   Compiling tokio v1.55.1
+   Compiling rh-common-error v0.1.0 (/workspace/rust-flink/crates/rh-common-error)
+   Compiling rustls-webpki v0.103.17
+   Compiling toml_datetime v0.6.11
+   Compiling serde_spanned v0.6.9
+   Compiling uuid v1.16.0
+   Compiling toml_edit v0.22.27
+   Compiling flink-core v0.1.0 (/workspace/rust-flink/crates/flink-core)
+   Compiling rh-common-fs v0.1.0 (/workspace/rust-flink/crates/rh-common-fs)
+   Compiling toml v0.8.23
+   Compiling rh-common-config v0.1.0 (/workspace/rust-flink/crates/rh-common-config)
+   Compiling flink-table-common v0.1.0 (/workspace/rust-flink/crates/flink-table-common)
+   Compiling tokio-rustls v0.26.6
+   Compiling flink-formats v0.1.0 (/workspace/rust-flink/crates/flink-formats)
+   Compiling flink-filesystems v0.1.0 (/workspace/rust-flink/crates/flink-filesystems)
+   Compiling flink-connectors v0.1.0 (/workspace/rust-flink/crates/flink-connectors)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.22s
+     Running unittests src/lib.rs (/tmp/flink-m17-target/debug/deps/flink_connectors-f058679db0003cbe)
+
+running 10 tests
+test kafka::real_kafka_tests::classic_frames_and_response_headers ... ok
+test kafka::real_kafka_tests::test_crc32c_and_zigzag_varint_codec ... ok
+test kafka::real_kafka_tests::batch_fields_crc_and_partial_fetch ... ok
+test kafka::real_kafka_tests::interleaved_aborts_do_not_hide_other_producers_or_later_commits ... ok
+test connector_tests::kafka_transactions_and_recovery ... ok
+test kafka::real_kafka_tests::zigzag_known_bytes_and_invalid_inputs ... ok
+test kafka::real_kafka_tests::test_record_batch_v2_roundtrip_transactional_and_control_skipping ... ok
+test connector_tests::kafka_table_formats_and_group_offsets ... ok
+test kafka::real_kafka_tests::tcp_json_mock_keeps_its_frame_and_transactions ... ok
+test kafka::real_kafka_tests::test_real_kafka_produce_consume_2pc_and_checkpoint_restore ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 122 filtered out; finished in 0.63s
+

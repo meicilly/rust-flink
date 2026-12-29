@@ -1,0 +1,16 @@
+[package]
+name = "flink-state-rocksdb"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+default = []
+rocksdb-native = []
+
+[dependencies]
+flink-core.workspace = true
+flink-state.workspace = true
+rh-common-error.workspace = true
+rh-common-fs.workspace = true

@@ -1,0 +1,49 @@
+=== M17 Track 2 — Step 5c: Real Apache Pulsar 3.3.2 Standalone (Native Binary Protocol v2) ===
+Timestamp: 2026-12-28 23:26:09 PST
+
+$ JAVA_HOME=/workspace/rust-flink/tools/jdk /opt/m17-services/pulsar/bin/pulsar version
+Current version of pulsar is: 3.3.2
+Git Revision f547100542f2af7d8cd23f4e56269fb3d1f8101e
+Git Branch branch-3.3
+Built by Lari Hotari <lhotari@apache.org> on Laris-MacBook-Pro.local at 2024-10-04T19:05:16+0300
+
+$ curl -s http://127.0.0.1:8080/admin/v2/brokers/health
+ok
+
+$ ps -p 140159 -o pid,rss,vsz,comm
+    PID   RSS    VSZ COMMAND
+ 140159 1417924 39563844 java
+$ tr '\0' ' ' < /proc/140159/cmdline | grep -oE '(-Xms[0-9a-zA-Z]+|-Xmx[0-9a-zA-Z]+|-XX:MaxDirectMemorySize=[0-9a-zA-Z]+)' | tr '\n' ' '
+-Xms256m -Xmx512m -XX:MaxDirectMemorySize=256m 
+
+$ ss -tlnp | grep -E '6650|8080'
+LISTEN 0      4096         0.0.0.0:8080       0.0.0.0:*    users:(("java",pid=140159,fd=464))                                          
+LISTEN 0      4096         0.0.0.0:6650       0.0.0.0:*    users:(("java",pid=140159,fd=463))                                          
+
+$ M17_REAL_PULSAR_ADDR=127.0.0.1:6650 /home/box/.cargo/bin/cargo +1.85.1-x86_64-unknown-linux-gnu test --target-dir /tmp/flink-m17-target -p flink-connectors pulsar -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (/tmp/flink-m17-target/debug/deps/flink_connectors-f058679db0003cbe)
+
+running 18 tests
+test pulsar::tests::binary_base_command_and_message_id_match_pulsar_proto ... ok
+test pulsar::tests::binary_metadata_crc32c_and_corrupt_frames ... ok
+test pulsar::tests::count_and_byte_batches_and_nontransactional_checkpoints ... ok
+test pulsar::tests::failed_collect_never_advances_and_returned_split_resumes ... ok
+test pulsar::tests::exactly_once_checkpoint_visibility_replay_and_rollback ... ok
+test pulsar::tests::discovery_and_crash_restore_preserve_pending_and_assigned_cursors ... ok
+test pulsar::tests::routing_is_per_topic_and_key_hash_is_stable_across_writers ... ok
+test pulsar::tests::shared_consumer_join_cannot_steal_an_in_flight_message ... ok
+test pulsar::tests::future_timestamp_seek_survives_an_idle_checkpoint ... ok
+test pulsar::tests::start_and_stop_boundaries_distinguish_publish_and_event_time ... ok
+test pulsar::tests::subscription_ownership_sharing_and_failover ... ok
+test pulsar::tests::staged_batch_retries_and_partial_commit_replay_are_idempotent ... ok
+test pulsar::tests::multi_topic_round_robin_and_failed_decode_does_not_acknowledge ... ok
+test pulsar::tests::table_option_validation_and_source_only_subscription ... ok
+Pulsar server_version=Pulsar Server3.3.2 protocol_version=17
+test pulsar::tests::loopback_transactions_and_recovery_use_tcp ... ok
+test pulsar::tests::table_registry_formats_routing_and_subscription_offsets ... ok
+test pulsar::tests::binary_sink_source_ping_ack_and_seek_across_ledgers ... ok
+test pulsar::tests::test_real_pulsar_binary_produce_consume_ack_and_checkpoint_restore ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 125 filtered out; finished in 0.84s
+

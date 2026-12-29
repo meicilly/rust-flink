@@ -1,0 +1,12 @@
+[package]
+name = "flink-state-forst"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+flink-core.workspace = true
+flink-state.workspace = true
+rh-common-error.workspace = true
+rh-common-fs.workspace = true

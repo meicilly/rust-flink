@@ -1,0 +1,12 @@
+[package]
+name = "flink-rpc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+flink-core.workspace = true
+rh-common-error.workspace = true
+tokio = { workspace = true, features = ["net", "io-util"] }

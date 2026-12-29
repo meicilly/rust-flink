@@ -1,0 +1,60 @@
+=== M17 Track 2 — Step 5b: Real Elasticsearch 8.17.0 (HTTP/1.1 Bulk Sink + Search Source) ===
+Timestamp: 2026-12-28 23:08:23 PST
+
+$ /opt/m17-services/elasticsearch/bin/elasticsearch --version
+Version: 8.17.0, Build: tar/2b6a7fed44faa321997703718f07ee0420804b41/2024-12-11T12:08:05.663969764Z, JVM: 23
+
+$ curl -s http://127.0.0.1:19200/
+{
+  "name" : "m17-node-1",
+  "cluster_name" : "flink-m17-es",
+  "cluster_uuid" : "gS0Ky5GcQgKEZKl5hxYugA",
+  "version" : {
+    "number" : "8.17.0",
+    "build_flavor" : "default",
+    "build_type" : "tar",
+    "build_hash" : "2b6a7fed44faa321997703718f07ee0420804b41",
+    "build_date" : "2024-12-11T12:08:05.663969764Z",
+    "build_snapshot" : false,
+    "lucene_version" : "9.12.0",
+    "minimum_wire_compatibility_version" : "7.17.0",
+    "minimum_index_compatibility_version" : "7.0.0"
+  },
+  "tagline" : "You Know, for Search"
+}
+
+$ ps -p 97264 -o pid,rss,vsz,comm
+    PID   RSS    VSZ COMMAND
+  97264 682312 6205296 java
+$ tr '\0' ' ' < /proc/97264/cmdline | grep -oE '(-Xms[0-9a-zA-Z]+|-Xmx[0-9a-zA-Z]+)' | tr '\n' ' '
+-Xms256m -Xmx256m 
+
+$ ss -tlnp | grep -E '19200|19300'
+LISTEN 0      4096   [::ffff:127.0.0.1]:19300            *:*    users:(("java",pid=97264,fd=541))                                          
+LISTEN 0      4096   [::ffff:127.0.0.1]:19200            *:*    users:(("java",pid=97264,fd=543))                                          
+
+$ M17_REAL_ES_ADDR=http://127.0.0.1:19200 /home/box/.cargo/bin/cargo +1.85.1-x86_64-unknown-linux-gnu test --target-dir /tmp/flink-m17-target -p flink-connectors elasticsearch -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (/tmp/flink-m17-target/debug/deps/flink_connectors-f058679db0003cbe)
+
+running 16 tests
+test elasticsearch::http::http_response_framing ... ok
+test elasticsearch::tests::bulk_wire_actions_and_count_trigger ... ok
+test elasticsearch::tests::a_rejected_old_value_cannot_overwrite_a_later_value_for_the_same_id ... ok
+test elasticsearch::tests::index_path_byte_trigger_counts_metadata_utf8_and_newlines ... ok
+test elasticsearch::tests::memory_factory_without_primary_key_is_insert_only ... ok
+test elasticsearch::tests::invalid_options_fail_for_both_roles_before_connecting ... ok
+test elasticsearch::tests::malformed_bulk_responses_cannot_acknowledge_writes ... ok
+test elasticsearch::tests::checkpoint_waits_for_acknowledgement_and_commit_is_idempotent ... ok
+test elasticsearch::tests::scroll_recovery_handles_a_cursor_advanced_after_the_checkpoint ... ok
+test elasticsearch::tests::permanent_item_errors_are_not_retried_or_counted_as_acknowledged ... ok
+test elasticsearch::tests::retry_503_and_only_rejected_items ... ok
+test elasticsearch::tests::idle_interval_flush_and_in_process_query ... ok
+test elasticsearch::tests::exhausted_retries_preserve_only_unacknowledged_actions ... ok
+test elasticsearch::tests::search_by_shard_and_term_restores_reader_and_enumerator_mid_page ... ok
+test elasticsearch::tests::sql_factories_round_trip_both_versions_and_composite_keys ... ok
+Elasticsearch cluster_name=flink-m17-es version.number=8.17.0
+test elasticsearch::tests::test_real_elasticsearch_bulk_sink_search_source_and_checkpoint_restore ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 123 filtered out; finished in 0.76s
+

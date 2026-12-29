@@ -1,0 +1,338 @@
+==============================================================================
+M17 TRACK 4 RAW BENCHMARK & PARITY LOG — 2026-12-29 16:35:52 CST (UTC+8)
+==============================================================================
+Hardware: 8 vCPU (x86_64 Linux), 15 GiB RAM, 0 Swap, Serial Exclusive Execution
+Java Engine: Apache Flink 2.0.0 (/workspace/rust-flink/tools/flink-2.0.0), Temurin OpenJDK 17.0.21.1, JM=768m / TM=1024m / 4 slots, REST=18087, RPC=16423
+Rust Engine: Rust-Flink (--release, rustc 1.85.1, --target-dir /tmp/flink-m17-target), 1 JM + 1 TM / 4 slots, REST=18088, RPC=16523
+
+--- PHASE 1: GOLDEN DATASETS & REAL JAVAC-COMPILED JARS ---
+  data/wordcount_input.txt              size= 7,200,000 B  sha256=f16e0581ad8ad994787e7cf39a9ce2515f59727b06188826a88dd885a7329d71
+  data/window_events.csv                size= 1,436,445 B  sha256=a80a0b56536d3fdc5f28068b9eec6a3a7145bf5df1c8fba46ef86e3601c92900
+  data/orders.csv                       size= 2,857,262 B  sha256=e23b1e158843c18b5f79076b1a7b3fe2fb8eaf5eae383159b6cb831598019dd2
+  jars/rocksdb_state_bench.jar          size=     4,907 B  sha256=d8905a0c171cc9f7dfa7624e1ba6e54ef6b4a3a8c205a15dd94d373fe1b79463
+  jars/track4_native_pushdown.jar       size=     1,598 B  sha256=82b561c757730002f5957be9b02eabd039cabc1111cfe67d514bc58a53ed3b06
+  jars/track4_stateful_udf.jar          size=     4,917 B  sha256=f87fc56cebdfd48da8819b74a7476e14d296bfab4bf60f2b49090ae94714f1fc
+
+--- PHASE 2: JAVA APACHE FLINK 2.0.0 RAW RESULTS (JSON) ---
+{
+  "engine": "Java Apache Flink 2.0.0",
+  "jm_mem": "768m",
+  "tm_mem": "1024m",
+  "rest_port": 18087,
+  "rpc_port": 16423,
+  "cold_start_ms": 5079.09,
+  "overview": {
+    "taskmanagers": 1,
+    "slots-total": 4,
+    "slots-available": 4,
+    "jobs-running": 0,
+    "jobs-finished": 0,
+    "jobs-cancelled": 0,
+    "jobs-failed": 0,
+    "flink-version": "2.0.0",
+    "flink-commit": "cc017da"
+  },
+  "wordcount": {
+    "records": 800000,
+    "distinct_words": 256,
+    "samples_ms": [
+      5384.26,
+      3203.52,
+      3310.38
+    ],
+    "p50_ms": 3310.38,
+    "p95_ms": 5384.26,
+    "p99_ms": 5384.26,
+    "throughput_rps": 241664.1,
+    "peak_rss_mib": 949.14,
+    "rss_by_pid": {
+      "227918": 361.54,
+      "228460": 587.6
+    },
+    "checkpoint_ms": null,
+    "sha256": "4c0e766081d1815483c692febdbed62b403c1ca3cfb9aa2209df18f4d03f7bbf"
+  },
+  "keyed_window": {
+    "records": 100000,
+    "windows_emitted": 1280,
+    "samples_ms": [
+      7447.8,
+      6511.28,
+      6552.45
+    ],
+    "p50_ms": 6552.45,
+    "p95_ms": 7447.8,
+    "p99_ms": 7447.8,
+    "throughput_rps": 15261.47,
+    "peak_rss_mib": 1123.95,
+    "rss_by_pid": {
+      "227918": 396.44,
+      "228460": 727.51
+    },
+    "checkpoint_ms": null,
+    "sha256": "4adf7c94ec4f5843682c005d21082e43cd336948390abbac6b1c229ad14ee486"
+  },
+  "sql_agg": {
+    "records": 100000,
+    "output_groups": 64,
+    "samples_ms": [
+      6104.44,
+      6085.73,
+      6076.57
+    ],
+    "p50_ms": 6085.73,
+    "p95_ms": 6104.44,
+    "p99_ms": 6104.44,
+    "throughput_rps": 16431.88,
+    "peak_rss_mib": 1229.29,
+    "rss_by_pid": {
+      "227918": 414.58,
+      "228460": 814.71
+    },
+    "checkpoint_ms": null,
+    "sha256": "0fd5e3c7695155143b8cde31e373d56807ffae4dbc5bfe895cebe57a02aa9551"
+  },
+  "rocksdb_state": {
+    "records": 50000,
+    "keys": 1024,
+    "elapsed_ms": 169.452,
+    "throughput_rps": 295067.96,
+    "op_p50_ms": 0.002053,
+    "op_p95_ms": 0.002908,
+    "op_p99_ms": 0.004183,
+    "checksum": 25550376,
+    "checkpoints_completed": 6,
+    "checkpoint_samples_ms": [
+      61.0,
+      35.0,
+      38.0,
+      42.0,
+      39.0,
+      30.0
+    ],
+    "checkpoint_avg_ms": 40.83,
+    "checkpoint_p50_ms": 38.0,
+    "checkpoint_p99_ms": 61.0,
+    "peak_rss_mib": 1309.34,
+    "rss_by_pid": {
+      "227918": 459.4,
+      "228460": 849.94
+    }
+  },
+  "jar_5a_native": {
+    "records": 200,
+    "output_count": 200,
+    "output_sum": 20100,
+    "samples_ms": [
+      2421.46,
+      1776.39,
+      1905.94
+    ],
+    "p50_ms": 1905.94,
+    "p95_ms": 2421.46,
+    "p99_ms": 2421.46,
+    "throughput_rps": 104.94,
+    "peak_rss_mib": 612.01,
+    "checkpoint_ms": null
+  },
+  "jar_5b_udf": {
+    "records": 1000,
+    "output_lines": 1000,
+    "samples_ms": [
+      1893.46,
+      1806.31,
+      1814.38
+    ],
+    "p50_ms": 1814.38,
+    "p95_ms": 1893.46,
+    "p99_ms": 1893.46,
+    "throughput_rps": 551.15,
+    "checkpoints_completed": 2,
+    "checkpoint_samples_ms": [
+      7.0,
+      898.0
+    ],
+    "checkpoint_avg_ms": 452.5,
+    "peak_rss_mib": 1317.03,
+    "rss_by_pid": {
+      "227918": 463.71,
+      "228460": 853.32
+    },
+    "sha256": "f8492f2333e1f6e5858a7a9f0b0ff309a49674ae3a265f7b49d9ec3f2e9d5624"
+  },
+  "peak_rss_mib_overall": 1317.03
+}
+
+--- PHASE 3: RUST-FLINK (--release) RAW RESULTS (JSON) ---
+{
+  "engine": "Rust-Flink (--release)",
+  "rest_port": 18088,
+  "rpc_port": 16523,
+  "cold_start_ms": 110.27,
+  "overview": {
+    "taskmanagers": 1,
+    "slots-total": 4,
+    "slots-available": 4,
+    "jobs-running": 0,
+    "jobs-finished": 0,
+    "jobs-cancelled": 0,
+    "jobs-failed": 0,
+    "flink-version": "0.1.0"
+  },
+  "wordcount": {
+    "records": 800000,
+    "distinct_words": 256,
+    "samples_ms": [
+      107.613,
+      115.922,
+      104.516
+    ],
+    "p50_ms": 107.613,
+    "p95_ms": 115.922,
+    "p99_ms": 115.922,
+    "batch_p50_ms": 0.2622,
+    "batch_p99_ms": 0.4112,
+    "throughput_rps": 7434046.07,
+    "peak_rss_mib": 17.32,
+    "rss_breakdown_mib": {
+      "jm": 7.11,
+      "tm": 6.18,
+      "bench": 4.03
+    },
+    "checkpoint_ms": null,
+    "sha256": "4c0e766081d1815483c692febdbed62b403c1ca3cfb9aa2209df18f4d03f7bbf"
+  },
+  "keyed_window": {
+    "records": 100000,
+    "windows_emitted": 1280,
+    "samples_ms": [
+      39.029,
+      36.582,
+      49.969
+    ],
+    "p50_ms": 39.029,
+    "p95_ms": 49.969,
+    "p99_ms": 49.969,
+    "batch_p50_ms": 0.0847,
+    "batch_p99_ms": 0.2319,
+    "throughput_rps": 2562197.34,
+    "peak_rss_mib": 24.58,
+    "rss_breakdown_mib": {
+      "jm": 7.11,
+      "tm": 6.18,
+      "bench": 11.29
+    },
+    "checkpoint_ms": null,
+    "sha256": "4adf7c94ec4f5843682c005d21082e43cd336948390abbac6b1c229ad14ee486"
+  },
+  "sql_agg": {
+    "records": 100000,
+    "output_groups": 64,
+    "samples_ms": [
+      314.834,
+      329.865,
+      317.188
+    ],
+    "p50_ms": 317.188,
+    "p95_ms": 329.865,
+    "p99_ms": 329.865,
+    "batch_p50_ms": 0.8079,
+    "batch_p99_ms": 0.9782,
+    "throughput_rps": 315270.44,
+    "peak_rss_mib": 44.03,
+    "rss_breakdown_mib": {
+      "jm": 7.11,
+      "tm": 6.18,
+      "bench": 30.74
+    },
+    "checkpoint_ms": null,
+    "sha256": "0fd5e3c7695155143b8cde31e373d56807ffae4dbc5bfe895cebe57a02aa9551"
+  },
+  "rocksdb_state": {
+    "records": 50000,
+    "keys": 1024,
+    "elapsed_ms": 28538.242,
+    "throughput_rps": 1752.04,
+    "op_p50_ms": 0.551378,
+    "op_p95_ms": 0.700544,
+    "op_p99_ms": 0.814755,
+    "checksum": 25550376,
+    "checkpoints_completed": 5,
+    "checkpoint_samples_ms": [
+      3.499,
+      2.716,
+      2.721,
+      3.893,
+      3.257
+    ],
+    "checkpoint_avg_ms": 3.217,
+    "checkpoint_p50_ms": 3.257,
+    "checkpoint_p99_ms": 3.893,
+    "peak_rss_mib": 19.4,
+    "rss_breakdown_mib": {
+      "jm": 7.3,
+      "tm": 6.18,
+      "bench": 5.92
+    }
+  },
+  "jar_5a_native": {
+    "records": 200,
+    "job_id": "dbb9c412593f4c39b256fe73f976973e",
+    "samples_ms": [
+      3693.83,
+      3694.45,
+      3674.87
+    ],
+    "p50_ms": 3693.83,
+    "p95_ms": 3694.45,
+    "p99_ms": 3694.45,
+    "throughput_rps": 54.14,
+    "jvm_worker_hits": 0,
+    "peak_rss_mib": 14.33,
+    "checkpoint_ms": null,
+    "execution_result": {},
+    "job_state": "FINISHED"
+  },
+  "jar_5b_udf": {
+    "records": 1000,
+    "output_lines": 1000,
+    "samples_ms": [
+      12769.77,
+      12772.57,
+      12731.16
+    ],
+    "p50_ms": 12769.77,
+    "p95_ms": 12772.57,
+    "p99_ms": 12772.57,
+    "throughput_rps": 78.31,
+    "jvm_worker_pids_seen": [
+      242402,
+      243239,
+      243702,
+      244137
+    ],
+    "jvm_worker_peak_rss_mib": 103.92,
+    "checkpoints_completed": 2,
+    "checkpoint_samples_ms": [
+      0.0,
+      1.0
+    ],
+    "checkpoint_avg_ms": 0.5,
+    "peak_rss_mib": 119.63,
+    "rss_breakdown_mib": {
+      "jm": 9.23,
+      "tm": 6.48,
+      "jvm_worker": 103.92
+    },
+    "sha256": "f8492f2333e1f6e5858a7a9f0b0ff309a49674ae3a265f7b49d9ec3f2e9d5624"
+  },
+  "cluster_only_rss_mib": 15.71
+}
+
+--- PHASE 4: OUTPUT SEMANTIC EQUIVALENCE (diff -u & SHA-256 / CHECKSUM) ---
+  [PASS] W1 WordCount (wordcount.tsv): diff_exit=0 sha256=4c0e766081d1815483c692febdbed62b403c1ca3cfb9aa2209df18f4d03f7bbf
+  [PASS] W2 Keyed Window 10s (keyed_window.tsv): diff_exit=0 sha256=4adf7c94ec4f5843682c005d21082e43cd336948390abbac6b1c229ad14ee486
+  [PASS] W3 SQL Aggregate (sql_agg.tsv): diff_exit=0 sha256=0fd5e3c7695155143b8cde31e373d56807ffae4dbc5bfe895cebe57a02aa9551
+  [PASS] W5b Java JAR jvm_worker (jar_5b.csv): diff_exit=0 sha256=f8492f2333e1f6e5858a7a9f0b0ff309a49674ae3a265f7b49d9ec3f2e9d5624
+  [PASS] W4 RocksDB Stateful (50,000 ops / 1,024 keys): Java checksum=25550376 vs Rust checksum=25550376
+  [PASS] W5a Java JAR rust_native (200 Longs): Java count=200 sum=20100 | Rust state=FINISHED jvm_worker_hits=0

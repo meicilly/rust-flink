@@ -1,0 +1,19 @@
+[package]
+name = "rust-flink-examples"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+resolver = "2"
+
+[dependencies]
+flink-core = { path = "../crates/flink-core" }
+flink-network = { path = "../crates/flink-network" }
+flink-runtime-control = { path = "../crates/flink-runtime-control" }
+flink-state = { path = "../crates/flink-state" }
+flink-streaming-runtime = { path = "../crates/flink-streaming-runtime" }
+rh-common-error = { path = "../crates/rh-common-error" }
+rh-common-fs = { path = "../crates/rh-common-fs" }

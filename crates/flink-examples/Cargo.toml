@@ -1,0 +1,24 @@
+[package]
+name = "flink-examples"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+flink-core.workspace = true
+flink-datastream.workspace = true
+flink-libraries.workspace = true
+flink-table-api.workspace = true
+flink-table-common.workspace = true
+flink-table-planner.workspace = true
+flink-table-runtime.workspace = true
+flink-connectors.workspace = true
+flink-formats.workspace = true
+flink-streaming-runtime.workspace = true
+flink-cluster.workspace = true
+flink-state.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true

@@ -1,0 +1,17 @@
+[package]
+name = "flink-statebackend-changelog"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+rh-common-error = { path = "../rh-common-error" }
+flink-core = { path = "../flink-core" }
+flink-state = { path = "../flink-state" }
+flink-dstl = { path = "../flink-dstl" }
+tokio = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+rh-common-fs = { path = "../rh-common-fs" }
+flink-state-rocksdb = { path = "../flink-state-rocksdb" }
+flink-state-forst = { path = "../flink-state-forst" }

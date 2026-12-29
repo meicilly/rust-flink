@@ -1,0 +1,18 @@
+[package]
+name = "flink-datastream"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+flink-connectors.workspace = true
+flink-core.workspace = true
+flink-runtime-control.workspace = true
+serde_json.workspace = true
+flink-state.workspace = true
+flink-streaming-runtime.workspace = true
+rh-common-config.workspace = true
+rh-common-error.workspace = true
+serde.workspace = true
+tokio.workspace = true

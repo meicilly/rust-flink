@@ -1,0 +1,9 @@
+Flink, rust! FLINK.
+Rust-Hadoop: Flink 2.0.0
+stream stream, BATCH... Stream
+
+Key_1	key_2 KEY_1; 42
+state + timer = state
+Rust, Flink; batch 42.
+--- !!! ---
+Timer stream FLINK—key_2

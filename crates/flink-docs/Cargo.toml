@@ -1,0 +1,16 @@
+[package]
+name = "flink-docs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+flink-core.workspace = true
+rh-common-config.workspace = true
+rh-common-error.workspace = true
+flink-connectors.workspace = true
+flink-formats.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true

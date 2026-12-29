@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rust-Flink Web UI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script>
+    // Start the cluster read while the app loads. Older monitors list jobs only at /jobs.
+    const initialOverview = fetch('/overview').catch(() => null);
+    const legacyJobs = () => fetch('/jobs');
+  </script>
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h6a3 3 0 0 1 3 3v6M15 12l3 3 3-3M6 9v6a3 3 0 0 0 3 3h2"/></symbol>
+      <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Zm0 0v5h5M9 12h6m-6 4h6"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 13A9 9 0 1 1 11 3.2 7 7 0 0 0 20.8 13Z"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="rotate" viewBox="0 0 24 24"><path d="M20 5v5h-5M4 19v-5h5m11-4a8 8 0 0 0-14-3m-2 7a8 8 0 0 0 14 3"/></symbol>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5.5 5.5"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="#overview" class="brand" aria-label="Rust-Flink Web UI">
+        <svg aria-hidden="true" width="35" height="32" viewBox="0 0 36 32" fill="none" stroke-width="4.5">
+          <path stroke="#ff884d" d="M1 7h7q4 0 7 5l5 8q3 5 7 5h8"/>
+          <path stroke="#ffb175" d="M1 25h7q4 0 7-5l5-8q3-5 7-5h8"/>
+        </svg>Rust-Flink
+      </a>
+      <nav aria-label="Monitor">
+        <a href="#overview"><svg class="icon"><use href="#grid"/></svg>Overview</a>
+        <a href="#jobs"><svg class="icon"><use href="#flow"/></svg>Job explorer</a>
+        <a href="#logs"><svg class="icon"><use href="#file"/></svg>Logs</a>
+      </nav>
+      <span id="version"></span>
+      <button id="theme" class="bare" aria-label="Toggle color theme">
+        <svg class="icon"><use href="#moon"/></svg>
+      </button>
+      <a href="#submit" class="button primary"><svg class="icon"><use href="#plus"/></svg>Submit job</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-title">
+      <h1 id="heading">Cluster overview</h1>
+      <div class="tools" id="refresh-tools">
+        <span id="updated" role="status">Connecting…</span>
+        <label class="with-icon" id="auto-refresh"><svg class="icon"><use href="#clock"/></svg>
+          <select id="interval" aria-label="Auto refresh">
+            <option value="0">Auto off</option><option value="5">Every 5s</option>
+            <option value="10" selected>Every 10s</option><option value="30">Every 30s</option>
+            <option value="60">Every 1m</option>
+          </select>
+        </label>
+        <button id="refresh"><svg class="icon"><use href="#rotate"/></svg>Refresh</button>
+      </div>
+    </div>
+    <div class="notice error" id="error" role="alert" hidden></div>
+    <noscript>Enable JavaScript to use the Rust-Flink dashboard.</noscript>
+
+    <section id="overview" aria-label="Cluster and jobs overview">
+      <div class="metrics">
+        <article class="panel">
+          <h2>Job status</h2>
+          <div class="distribution">
+            <div id="ring"><div><strong id="total">–</strong>Total</div></div>
+            <dl class="legend">
+              <div><dt class="running">Running</dt><dd id="running">–</dd></div>
+              <div><dt class="finished">Finished</dt><dd id="finished">–</dd></div>
+              <div><dt class="failed">Failed</dt><dd id="failed">–</dd></div>
+              <div><dt class="cancelled">Canceled</dt><dd id="cancelled">–</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="panel slots">
+          <h2>Task slots</h2>
+          <div class="metric"><strong id="free">–</strong><span id="capacity"></span> available</div>
+          <div id="slot-bar"></div>
+          <div class="slot-info"><span id="used"></span><span id="utilization"></span></div>
+        </article>
+        <article class="panel workers">
+          <h2>TaskManagers</h2>
+          <div class="metric"><strong id="tm-count">–</strong> registered</div>
+          <a id="worker-logs" href="#logs">View logs <svg class="icon"><use href="#arrow"/></svg></a>
+          <svg class="servers" viewBox="0 0 112 96" aria-hidden="true">
+            <defs>
+              <g id="rack" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6">
+                <path d="m54 2 45 17-42 19L12 21Z" fill="var(--sky)"/>
+                <path d="m12 21 45 17v13L12 34Z" fill="var(--paper)"/>
+                <path d="m57 38 42-19v13L57 51Z" fill="var(--tint)"/>
+                <path d="m20 30 12 4.5m12 4.5 2 .7m3 1 2 .7" stroke-width="2.5"/>
+              </g>
+            </defs>
+            <use href="#rack" y="41"/><use href="#rack" y="22"/><use href="#rack" y="3"/>
+          </svg>
+        </article>
+      </div>
+      <article class="panel">
+        <div class="panel-heading">
+          <h2>Jobs <span id="job-count" class="count">0</span></h2>
+          <div class="tools">
+            <label class="with-icon"><svg class="icon"><use href="#search"/></svg>
+              <input id="job-filter" type="search" placeholder="Search name or ID" aria-label="Search jobs">
+            </label>
+            <select id="status-filter" aria-label="Filter jobs by status"><option value="">All statuses</option></select>
+          </div>
+        </div>
+        <div class="scroll job-list">
+          <table>
+            <thead><tr><th>Job name</th><th>Status</th><th>Job ID</th><th>Latest checkpoint</th><th>Actions</th></tr></thead>
+            <tbody id="jobs"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="empty-jobs" hidden></div>
+      </article>
+    </section>
+
+    <section id="explorer" aria-label="Job explorer" hidden>
+      <div class="tools job-picker">
+        <select id="job-select" aria-label="Select job"></select>
+        <span id="job-state"></span><code id="job-id"></code><span id="duration"></span>
+      </div>
+      <div class="panel empty" id="no-plan" hidden></div>
+      <div id="diagnostics" hidden>
+        <article class="panel" id="topology">
+          <div class="panel-heading">
+            <h2>Job DAG topology</h2>
+            <div class="tools"><span id="plan-info"></span>
+              <button id="zoom-out" aria-label="Zoom out">−</button>
+              <button id="fit" title="Fit to width">Fit</button>
+              <button id="zoom-in" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+          <div class="scroll" id="canvas">
+            <svg id="dag" role="group" aria-label="Operator graph">
+              <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z"/></marker></defs>
+              <g id="links"></g><g id="nodes"></g>
+            </svg>
+          </div>
+          <div class="selection">Selected operator <strong id="operator"></strong><code id="vertex-id"></code></div>
+        </article>
+        <div class="samples">
+          <article class="panel" id="backpressure">
+            <div class="panel-heading"><h2>Backpressure</h2><span id="peak"></span></div>
+            <div class="key">
+              <span class="ok">OK ≤ 10%</span><span class="low">LOW ≤ 50%</span><span class="high">HIGH &gt; 50%</span>
+            </div>
+            <div class="scroll" id="subtasks"></div>
+          </article>
+          <article class="panel" id="flamegraph">
+            <div class="panel-heading">
+              <h2>Flame graph</h2>
+              <div class="switch" role="group" aria-label="Flame graph type">
+                <button value="on_cpu" aria-pressed="true">On-CPU</button>
+                <button value="off_cpu" aria-pressed="false">Off-CPU</button>
+                <button value="full" aria-pressed="false">Full</button>
+              </div>
+            </div>
+            <div class="tools flame-tools">
+              <span id="sample-count"></span>
+              <button class="bare" id="reset" disabled><svg class="icon"><use href="#rotate"/></svg>Reset zoom</button>
+            </div>
+            <div class="scroll"><div id="frames"></div></div>
+            <p>Hover for sample counts. Select a frame to zoom in.</p>
+            <div id="tooltip" role="tooltip" hidden></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="logs" aria-label="JobManager and TaskManager log viewer" hidden>
+      <article class="panel">
+        <form class="panel-heading" id="log-options">
+          <label>Log source<select id="log-source"><option value="">JobManager</option></select></label>
+          <label>Tail lines<input id="tail" type="number" required min="0" value="200"></label>
+          <label>Filter lines<input id="keyword" type="search" placeholder="Enter keyword"></label>
+          <span id="line-count" role="status"></span>
+        </form>
+        <pre tabindex="0" id="log-lines"></pre>
+      </article>
+    </section>
+
+    <section id="submit" aria-label="Submit JobGraph" hidden>
+      <script type="application/json" id="example-graph">
+        {
+          "job_id": "00000000000000000000000000000001",
+          "job_name": "Order enrichment",
+          "vertices": [
+            {
+              "id": "00000000000000000000000000000011",
+              "name": "Orders", "parallelism": 1, "operator_ids": [], "inputs": [],
+              "results": [{
+                "id": "00000000000000000000000000000021",
+                "producer": "00000000000000000000000000000011",
+                "result_type": "PipelinedBounded"
+              }]
+            },
+            {
+              "id": "00000000000000000000000000000012",
+              "name": "Products", "parallelism": 1, "operator_ids": [], "inputs": [],
+              "results": [{
+                "id": "00000000000000000000000000000022",
+                "producer": "00000000000000000000000000000012",
+                "result_type": "Blocking"
+              }]
+            },
+            {
+              "id": "00000000000000000000000000000013",
+              "name": "Enrich orders", "parallelism": 1, "operator_ids": [],
+              "inputs": [
+                {
+                  "source": "00000000000000000000000000000021",
+                  "target": "00000000000000000000000000000013",
+                  "distribution_pattern": "Pointwise", "is_forward": true,
+                  "is_broadcast": false, "type_number": 0
+                },
+                {
+                  "source": "00000000000000000000000000000022",
+                  "target": "00000000000000000000000000000013",
+                  "distribution_pattern": "AllToAll", "is_forward": false,
+                  "is_broadcast": true, "type_number": 1
+                }
+              ],
+              "results": [{
+                "id": "00000000000000000000000000000023",
+                "producer": "00000000000000000000000000000013",
+                "result_type": "Pipelined"
+              }]
+            },
+            {
+              "id": "00000000000000000000000000000014",
+              "name": "Order sink", "parallelism": 1, "operator_ids": [], "results": [],
+              "inputs": [{
+                "source": "00000000000000000000000000000023",
+                "target": "00000000000000000000000000000014",
+                "distribution_pattern": "Pointwise", "is_forward": true,
+                "is_broadcast": false, "type_number": 0
+              }]
+            }
+          ]
+        }
+      </script>
+      <form id="job-form" class="panel">
+        <div class="editor">
+          <div class="panel-heading"><h2><label for="graph">JobGraph JSON</label></h2>
+            <button type="button" id="example">Load example</button>
+          </div>
+          <textarea id="graph" required spellcheck="false" autocomplete="off" placeholder='Paste a JobGraph with "job_id", "job_name" and "vertices" here.'></textarea>
+        </div>
+        <div class="options">
+          <h2>Submission settings</h2>
+          <label>Parallelism override<input id="parallelism" type="number" min="1" placeholder="Use vertex parallelism"></label>
+          <label>Restore from savepoint<input id="fromSavepoint" placeholder="Optional savepoint path"></label>
+          <label class="check"><input id="allowNonRestoredState" type="checkbox">Allow non-restored state</label>
+          <label>Dynamic properties<textarea id="dynamicProperties" rows="4" spellcheck="false" placeholder="key=value, one per line"></textarea></label>
+          <button class="primary" id="submit-job">Submit JobGraph<svg class="icon"><use href="#arrow"/></svg></button>
+          <div id="result" role="status" hidden></div>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

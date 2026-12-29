@@ -1,0 +1,58 @@
+=== M17 Track 2 — Step 5a: Real MongoDB 8.0.4 (Native BSON OP_MSG Wire Protocol) ===
+Timestamp: 2026-12-28 22:57:02 PST
+
+$ /opt/m17-services/mongodb/bin/mongod --version
+db version v8.0.4
+Build Info: {
+    "version": "8.0.4",
+    "gitVersion": "bc35ab4305d9920d9d0491c1c9ef9b72383d31f9",
+    "openSSLVersion": "OpenSSL 3.5.10 1 Dec 2026",
+    "modules": [],
+    "allocator": "tcmalloc-google",
+    "environment": {
+        "distmod": "debian12",
+        "distarch": "x86_64",
+        "target_arch": "x86_64"
+    }
+}
+
+$ ps -p 60461 -o pid,rss,vsz,args
+    PID   RSS    VSZ COMMAND
+  60461 127164 3704116 /opt/m17-services/mongodb/bin/mongod --dbpath /tmp/m17-data/track2/mongodb/db --bind_ip 127.0.0.1 --port 27017 --wiredTigerCacheSizeGB 0.25 --logpath /tmp/m17-data/track2/mongodb/mongod.log --pidfilepath /tmp/m17-data/track2/mongodb/mongod.pid --fork
+
+$ ss -tlnp | grep 27017
+LISTEN 0      4096       127.0.0.1:27017      0.0.0.0:*    users:(("mongod",pid=60461,fd=10))       
+
+$ M17_REAL_MONGO_ADDR=127.0.0.1:27017 /home/box/.cargo/bin/cargo +1.85.1-x86_64-unknown-linux-gnu test --target-dir /tmp/flink-m17-target -p flink-connectors mongodb -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (/tmp/flink-m17-target/debug/deps/flink_connectors-f058679db0003cbe)
+
+running 25 tests
+test mongodb::tests::bson_round_trip_scalars_arrays_and_extended_types ... ok
+test mongodb::tests::disabled_checkpoint_flush_still_drains_on_end_of_input_or_close ... ok
+test mongodb::tests::empty_collections_and_empty_ranges_terminate ... ok
+test mongodb::tests::bson_rejects_malformed_lengths_values_and_nesting ... ok
+test mongodb::tests::mixed_id_types_and_invalid_chunk_metadata ... ok
+test mongodb::tests::op_msg_bson_command_order_and_small_cursor_widths ... ok
+test mongodb::tests::lost_prepare_acknowledgement_never_repeats_a_staged_increment ... ok
+test mongodb::tests::ordered_partial_retries_preserve_only_the_unacknowledged_suffix ... ok
+test mongodb::tests::ordered_tcp_bulk_row_trigger_checkpoint_and_receipt_replay ... ok
+test mongodb::tests::exactly_once_stages_multiple_flushes_and_recovers_committer_on_both_backends ... ok
+test mongodb::tests::live_cursor_expiry_read_timeout_and_early_close ... ok
+test mongodb::tests::factory_rejects_invalid_options_for_both_roles_before_connecting ... ok
+test mongodb::tests::returned_pagination_split_preserves_base_skip_and_remaining_limit ... ok
+test mongodb::tests::store_bulk_counts_ordered_updates_and_immutable_ids ... ok
+test mongodb::tests::registry_insert_only_generated_ids_and_explicit_id_upserts ... ok
+test mongodb::tests::loopback_ping_find_get_more_push_down_filter_and_projection ... ok
+test mongodb::tests::standard_commands_preserve_order_counts_and_partial_retry ... ok
+test mongodb::tests::wire_frames_reject_invalid_lengths_opcodes_and_truncated_payloads ... ok
+test mongodb::tests::transaction_retry_abort_on_drop_and_atomic_commit_failure ... ok
+test mongodb::tests::registry_sql_composite_key_round_trip_filter_projection_and_tombstone ... ok
+test mongodb::tests::partition_strategies_cover_every_match_once_in_both_transports ... ok
+test mongodb::tests::interval_flushes_idle_writer_and_surfaces_timer_errors ... ok
+test mongodb::tests::serialized_checkpoint_restores_unassigned_and_partly_read_splits_after_crash ... ok
+test mongodb::tests::transient_errors_back_off_and_permanent_errors_fail_immediately ... ok
+test mongodb::tests::test_real_mongodb_sink_source_upsert_cursor_and_checkpoint_restore ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 112 filtered out; finished in 0.03s
+

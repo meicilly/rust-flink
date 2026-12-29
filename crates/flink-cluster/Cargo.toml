@@ -1,0 +1,23 @@
+[package]
+name = "flink-cluster"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+flink-core.workspace = true
+flink-rpc.workspace = true
+flink-runtime-control.workspace = true
+flink-runtime-web.workspace = true
+flink-kubernetes.workspace = true
+flink-state.workspace = true
+flink-yarn.workspace = true
+rh-common-config.workspace = true
+rh-common-error.workspace = true
+rh-common-fs.workspace = true
+rh-common-telemetry.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["net", "io-util", "signal"] }
+tracing.workspace = true

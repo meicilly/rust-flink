@@ -1,0 +1,14 @@
+[package]
+name = "flink-table-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+flink-core.workspace = true
+flink-table-common.workspace = true
+rh-common-config.workspace = true
+rh-common-error.workspace = true
+serde.workspace = true
+serde_json.workspace = true

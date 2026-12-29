@@ -1,0 +1,53 @@
+=== M14 Track B — Phase 3: Real MariaDB 11.8.9 (MySQL Binary Protocol + Binlog v4 ROW CDC) ===
+Timestamp: 2026-12-28 07:29:15 PST
+
+$ /usr/sbin/mariadbd --version
+/usr/sbin/mariadbd  Ver 11.8.9-MariaDB-0+deb13u1 from Debian for debian-linux-gnu on x86_64 (-- Please help get to 10k stars at https://github.com/MariaDB/Server)
+
+$ ps -p $(cat /tmp/m14-data/mysql/mysql.pid) -o pid,rss,args | cut -c1-400   # 输出被 cut 截断，下一行补全 /proc/<pid>/cmdline 原文
+    PID   RSS COMMAND
+3449191 122956 /usr/sbin/mariadbd --no-defaults --datadir=/tmp/m14-data/mysql/data --tmpdir=/tmp/m14-data/mysql/tmp --socket=/tmp/m14-data/mysql/mysql.sock --pid-file=/tmp/m14-data/mysql/mysql.pid --bind-address=127.0.0.1 --port=13306 --server-id=13306 --log-bin=/tmp/m14-data/mysql/data/mysql-bin --binlog-format=ROW --binlog-row-image=FULL --innodb-buffer-pool-size=64M --max-connections=20 --perfo
+
+$ tr '\0' ' ' < /proc/$(cat /tmp/m14-data/mysql/mysql.pid)/cmdline
+/usr/sbin/mariadbd --no-defaults --datadir=/tmp/m14-data/mysql/data --tmpdir=/tmp/m14-data/mysql/tmp --socket=/tmp/m14-data/mysql/mysql.sock --pid-file=/tmp/m14-data/mysql/mysql.pid --bind-address=127.0.0.1 --port=13306 --server-id=13306 --log-bin=/tmp/m14-data/mysql/data/mysql-bin --binlog-format=ROW --binlog-row-image=FULL --innodb-buffer-pool-size=64M --max-connections=20 --performance-schema=OFF --log-error=/tmp/m14-data/mysql/mysql.log
+
+$ mariadb -h 127.0.0.1 -P 13306 -u root -e "SELECT @@version, @@log_bin, @@binlog_format, @@binlog_row_image, @@binlog_checksum, @@server_id, @@innodb_buffer_pool_size, @@max_connections, @@performance_schema\\G"
+WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.
+*************************** 1. row ***************************
+                version: 11.8.9-MariaDB-0+deb13u1 from Debian-log
+                log_bin: 1
+          binlog_format: ROW
+       binlog_row_image: FULL
+        binlog_checksum: CRC32
+              server_id: 13306
+innodb_buffer_pool_size: 67108864
+        max_connections: 20
+     performance_schema: 0
+
+$ ss -tlnp | grep 13306
+LISTEN 0      54         127.0.0.1:13306      0.0.0.0:*    users:(("mariadbd",pid=3449191,fd=27))   
+
+$ M14_REAL_MYSQL_ADDR=127.0.0.1:13306 cargo +1.85.1 test -p flink-connectors --target-dir /tmp/flink-m14-conn-target mysql_binlog_cdc -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (/tmp/flink-m14-conn-target/debug/deps/flink_connectors-f058679db0003cbe)
+
+running 8 tests
+test cdc::mysql_binlog_cdc::tests::column_definitions_and_text_rows ... ok
+test cdc::mysql_binlog_cdc::tests::binary_columns_decimal_bit_and_long_char ... ok
+test cdc::mysql_binlog_cdc::tests::format_description_crc32_and_rotate ... ok
+test cdc::mysql_binlog_cdc::tests::handshake_v10_response_and_native_password ... ok
+test cdc::mysql_binlog_cdc::tests::v1_rows_filtering_and_zero_end_positions ... ok
+test cdc::mysql_binlog_cdc::tests::table_map_write_update_delete_v2_and_xid ... ok
+test cdc::mysql_binlog_cdc::tests::packet_framing_and_partial_read_timeout ... ok
+MySQL protocol v10, server 11.8.9-MariaDB-0+deb13u1 from Debian-log
+2 snapshot rows at BinlogOffset { file: "mysql-bin.000001", position: 21210, gtid_set: None }
+Row image positions [21783, 22079, 22079, 22314], committed at BinlogOffset { file: "mysql-bin.000001", position: 22345, gtid_set: None }
+Row image positions [22636], committed at BinlogOffset { file: "mysql-bin.000001", position: 22667, gtid_set: None }
+Row image positions [23252, 23252], committed at BinlogOffset { file: "mysql-bin.000001", position: 23283, gtid_set: None }
+Row image positions [24170], committed at BinlogOffset { file: "mysql-bin.000001", position: 24201, gtid_set: None }
+Row image positions [24170], committed at BinlogOffset { file: "mysql-bin.000001", position: 24201, gtid_set: None }
+test cdc::mysql_binlog_cdc::tests::test_real_mysql_binlog_row_cdc_snapshot_incremental_and_restore ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 124 filtered out; finished in 0.28s
+
+EXIT=0

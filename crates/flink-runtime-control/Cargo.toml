@@ -1,0 +1,23 @@
+[package]
+name = "flink-runtime-control"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+flink-core.workspace = true
+flink-filesystems.workspace = true
+flink-network.workspace = true
+flink-rpc.workspace = true
+flink-state.workspace = true
+rh-common-error.workspace = true
+rh-common-fs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+flink-streaming-runtime.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }

@@ -1,0 +1,108 @@
+=== M17 Track 2 — Step 4a: Real MinIO S3 (S3FileSystem Read/Write/List/Rename/Multipart/Race) ===
+Timestamp: 2026-12-28 22:33:09 PST
+
+$ /opt/m14-services/minio/minio --version
+minio version RELEASE.2025-09-07T16-13-09Z (commit-id=07c3a429bfed433e49018cb0f78a52145d4bedeb)
+Runtime: go1.24.6 linux/amd64
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Copyright: 2015-2025 MinIO, Inc.
+
+$ ps -p 13983 -o pid,rss,vsz,args
+    PID   RSS    VSZ COMMAND
+  13983 126268 1534736 /opt/m14-services/minio/minio server /tmp/m17-data/track2/minio/data --address 127.0.0.1:19001 --console-address 127.0.0.1:19002
+
+$ ss -tlnp | grep -E '19001|19002'
+LISTEN 0      4096       127.0.0.1:19001      0.0.0.0:*    users:(("minio",pid=13983,fd=7))         
+LISTEN 0      4096       127.0.0.1:19002      0.0.0.0:*    users:(("minio",pid=13983,fd=8))         
+LISTEN 0      4096           [::1]:19001         [::]:*    users:(("minio",pid=13983,fd=6))         
+
+>>> Running S3 scenario: objects
+BEGIN objects S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+exists/stat/GET s3://flink-m14-test/objects/data/hello.txt bytes=10 mtime_ms=1798525989000 identical=true
+exists/stat/GET s3://flink-m14-test/objects/data/bytes.bin bytes=512 mtime_ms=1798525989000 identical=true
+exists/stat/GET s3://flink-m14-test/objects/data/多级/标点 +%&#?/深层/file '中文' +%#?&<x>= ~.txt bytes=11 mtime_ms=1798525989000 identical=true
+exists/stat/GET s3://flink-m14-test/objects/data/large.bin bytes=1100123 mtime_ms=1798525989000 identical=true
+exists/stat/GET s3://flink-m14-test/objects/data-old/other bytes=7 mtime_ms=1798525989000 identical=true
+LIST s3://flink-m14-test/objects [("/objects/data", true, 0), ("/objects/data-old", true, 0)]
+LIST s3://flink-m14-test/objects/data [("/objects/data/bytes.bin", false, 512), ("/objects/data/hello.txt", false, 10), ("/objects/data/large.bin", false, 1100123), ("/objects/data/多级", true, 0)]
+LIST s3://flink-m14-test/objects/data/多级/标点 +%&#?/深层 [("/objects/data/多级/标点 +%&#?/深层/file '中文' +%#?&<x>= ~.txt", false, 11)]
+duplicate PUT: Io: PutObject failed with HTTP 412
+missing: Io: GetObject failed with HTTP 404
+exists/stat/GET s3://flink-m14-test/objects/data/移动 +%&#?.txt bytes=11 mtime_ms=1798525989000 identical=true
+exists/stat/GET s3://flink-m14-test/objects/data/hello.txt bytes=3 mtime_ms=1798525989000 identical=true
+exists/stat/GET s3://flink-m14-test/objects/data-old/other bytes=7 mtime_ms=1798525989000 identical=true
+single file DELETE / recursive DELETE / prefix isolation OK
+PASS objects
+>>> Running S3 scenario: multipart
+BEGIN multipart S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+exists/stat/GET s3://flink-m14-test/multipart/分片 +&.bin bytes=6291519 mtime_ms=1798525990000 identical=true
+exists/stat/GET s3://flink-m14-test/multipart/大文件新路径.bin bytes=6291519 mtime_ms=1798525990000 identical=true
+multipart threshold/part_size=5242880 parts=2
+PASS multipart
+>>> Running S3 scenario: exclusive
+BEGIN exclusive S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+rename NoOverwrite to existing file: Err(RhError { code: Io, message: "destination exists", source: None }) src_exists=true dst=[107, 101, 101, 112]
+PASS exclusive
+>>> Running S3 scenario: implicit
+BEGIN implicit S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+rename_atomic rejected prefix as required: Io: GetObject failed with HTTP 404
+rename_directory(s3://flink-m14-test/implicit/from, s3://flink-m14-test/implicit/to, NoOverwrite) source_is_dir=true
+exists/stat/GET s3://flink-m14-test/implicit/from-other/keep bytes=8 mtime_ms=1798525990000 identical=true
+LIST s3://flink-m14-test/implicit/to [("/implicit/to/a", false, 1), ("/implicit/to/empty-child", true, 0), ("/implicit/to/中文 +%&", true, 0)]
+exists/stat/GET s3://flink-m14-test/implicit/to/a bytes=1 mtime_ms=1798525990000 identical=true
+exists/stat/GET s3://flink-m14-test/implicit/to/中文 +%&/deep/x?#<> bytes=2 mtime_ms=1798525990000 identical=true
+PASS implicit
+>>> Running S3 scenario: marked
+BEGIN marked S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+rename_atomic rejected prefix as required: Io: GetObject failed with HTTP 404
+rename_directory(s3://flink-m14-test/marked/from, s3://flink-m14-test/marked/to, NoOverwrite) source_is_dir=true
+exists/stat/GET s3://flink-m14-test/marked/from-other/keep bytes=8 mtime_ms=1798525990000 identical=true
+LIST s3://flink-m14-test/marked/to [("/marked/to/a", false, 1), ("/marked/to/empty-child", true, 0), ("/marked/to/中文 +%&", true, 0)]
+exists/stat/GET s3://flink-m14-test/marked/to/a bytes=1 mtime_ms=1798525990000 identical=true
+exists/stat/GET s3://flink-m14-test/marked/to/中文 +%&/deep/x?#<> bytes=2 mtime_ms=1798525990000 identical=true
+PASS marked
+>>> Running S3 scenario: trailing
+BEGIN trailing S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+rename_atomic rejected prefix as required: Io: expected an object key, got a directory
+rename_directory(s3://flink-m14-test/trailing/from/, s3://flink-m14-test/trailing/to/, NoOverwrite) source_is_dir=true
+exists/stat/GET s3://flink-m14-test/trailing/from-other/keep bytes=8 mtime_ms=1798525990000 identical=true
+LIST s3://flink-m14-test/trailing/to/ [("/trailing/to/a", false, 1), ("/trailing/to/empty-child", true, 0), ("/trailing/to/中文 +%&", true, 0)]
+exists/stat/GET s3://flink-m14-test/trailing/to/a bytes=1 mtime_ms=1798525990000 identical=true
+exists/stat/GET s3://flink-m14-test/trailing/to/中文 +%&/deep/x?#<> bytes=2 mtime_ms=1798525990000 identical=true
+PASS trailing
+>>> Running S3 scenario: empty
+BEGIN empty S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+rename_atomic rejected prefix as required: Io: GetObject failed with HTTP 404
+rename_directory(s3://flink-m14-test/empty/from, s3://flink-m14-test/empty/to, NoOverwrite) source_is_dir=true
+exists/stat/GET s3://flink-m14-test/empty/from-other/keep bytes=8 mtime_ms=1798525990000 identical=true
+LIST s3://flink-m14-test/empty/to []
+PASS empty
+>>> Running S3 scenario: nonrecursive
+BEGIN nonrecursive S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+delete nonempty dir without trailing slash, recursive=false: Err(RhError { code: Io, message: "directory not empty", source: None }) exists=true
+PASS nonrecursive
+>>> Running S3 scenario: conflicts
+BEGIN conflicts S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+refused nonempty directory NoOverwrite: Io: directory not empty
+exists/stat/GET s3://flink-m14-test/conflicts/src/x bytes=4 mtime_ms=1798525990000 identical=true
+exists/stat/GET s3://flink-m14-test/conflicts/dst/keep bytes=4 mtime_ms=1798525990000 identical=true
+refused nonempty directory Overwrite: Io: directory not empty
+exists/stat/GET s3://flink-m14-test/conflicts/src/x bytes=4 mtime_ms=1798525990000 identical=true
+exists/stat/GET s3://flink-m14-test/conflicts/dst/keep bytes=4 mtime_ms=1798525990000 identical=true
+exists/stat/GET s3://flink-m14-test/conflicts/dst/x bytes=4 mtime_ms=1798525990000 identical=true
+PASS conflicts
+>>> Running S3 scenario: pages
+BEGIN pages S3FileSystem endpoint=http://127.0.0.1:19001 path_style=true bucket=s3://flink-m14-test/
+LIST multi-page all 1003 keys sorted, first=s3://flink-m14-test/pages/multi/key-0000 last=s3://flink-m14-test/pages/multi/key-1002
+exists/stat/GET s3://flink-m14-test/pages/multi-new/key-0000 bytes=1 mtime_ms=1798525992000 identical=true
+exists/stat/GET s3://flink-m14-test/pages/multi-new/key-0999 bytes=1 mtime_ms=1798525995000 identical=true
+exists/stat/GET s3://flink-m14-test/pages/multi-new/key-1000 bytes=1 mtime_ms=1798525995000 identical=true
+exists/stat/GET s3://flink-m14-test/pages/multi-new/key-1002 bytes=1 mtime_ms=1798525995000 identical=true
+rename_directory moved 1003 keys across pages, source absent
+PASS pages
+A1 scenarios total=10 failed=0
+
+>>> Running S3 8-way exclusive-write race
+multipart NoOverwrite to existing object: Err(RhError { code: Io, message: "CompleteMultipartUpload failed with HTTP 412", source: None }); final_len=8
+write_atomic NoOverwrite 8 writers: winners=[3] stored=3 entries=2 expected=2
+PASS conditional multipart + concurrent exclusive write_atomic

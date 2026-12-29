@@ -1,0 +1,10 @@
+[package]
+name = "rh-common-fs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rh-common-error.workspace = true
+uuid.workspace = true

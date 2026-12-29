@@ -1,0 +1,562 @@
+=== M18 Part A: 100% Apples-to-Apples Distributed Benchmark Log (2026-12-29 18:18:50 CST (UTC+8)) ===
+Topology: 1 JM + 2 TM (JM=768m, TM=1024m, 2 slots/TM = 4 slots, parallelism=2, strictly serial)
+Java Flink: Apache Flink 2.0.0 (/workspace/rust-flink/tools/flink-2.0.0, Temurin JDK 17.0.21.1)
+Rust-Flink: --release binaries (/tmp/flink-m18-mem-target/release/flink-jobmanager & flink-taskmanager)
+
+--- [Evidence 1] Java Flink 2.0.0 /proc/<pid>/cmdline (-Xms/-Xmx) ---
+{
+  "jm_0_pid_504896": {
+    "flags": [
+      "-Xmx201326592",
+      "-Xms201326592"
+    ],
+    "main": [
+      "org.apache.flink.runtime.entrypoint.StandaloneSessionClusterEntrypoint"
+    ]
+  },
+  "tm_0_pid_505456": {
+    "flags": [
+      "-Xmx161061270",
+      "-Xms161061270",
+      "-XX:MaxDirectMemorySize=201326592"
+    ],
+    "main": [
+      "org.apache.flink.runtime.taskexecutor.TaskManagerRunner"
+    ]
+  },
+  "tm_1_pid_506016": {
+    "flags": [
+      "-Xmx161061270",
+      "-Xms161061270",
+      "-XX:MaxDirectMemorySize=201326592"
+    ],
+    "main": [
+      "org.apache.flink.runtime.taskexecutor.TaskManagerRunner"
+    ]
+  }
+}
+
+--- [Evidence 2] Java Flink 2.0.0 GET /jobmanager/config (memory/port/backend) ---
+[
+  {
+    "key": "blob.server.port",
+    "value": "44373"
+  },
+  {
+    "key": "taskmanager.memory.process.size",
+    "value": "1024m"
+  },
+  {
+    "key": "jobmanager.memory.off-heap.size",
+    "value": "134217728b"
+  },
+  {
+    "key": "jobmanager.memory.jvm-overhead.min",
+    "value": "201326592b"
+  },
+  {
+    "key": "jobmanager.memory.process.size",
+    "value": "768m"
+  },
+  {
+    "key": "jobmanager.rpc.port",
+    "value": "16223"
+  },
+  {
+    "key": "rest.port",
+    "value": "18082"
+  },
+  {
+    "key": "jobmanager.memory.jvm-metaspace.size",
+    "value": "268435456b"
+  },
+  {
+    "key": "state.backend.type",
+    "value": "rocksdb"
+  },
+  {
+    "key": "jobmanager.memory.heap.size",
+    "value": "201326592b"
+  },
+  {
+    "key": "jobmanager.memory.jvm-overhead.max",
+    "value": "201326592b"
+  }
+]
+
+--- [Evidence 3] Java Flink 2.0.0 GET /taskmanagers ---
+[
+  {
+    "id": "127.0.0.1:37767-d4b0a9",
+    "slots": 2,
+    "hardware": {
+      "cpuCores": 8,
+      "physicalMemory": 15169069056,
+      "freeMemory": 161480704,
+      "managedMemory": 241591914
+    },
+    "memoryConfiguration": {
+      "frameworkHeap": 134217728,
+      "taskHeap": 26843542,
+      "frameworkOffHeap": 134217728,
+      "taskOffHeap": 0,
+      "networkMemory": 67108864,
+      "managedMemory": 241591914,
+      "jvmMetaspace": 268435456,
+      "jvmOverhead": 201326592,
+      "totalFlinkMemory": 603979776,
+      "totalProcessMemory": 1073741824
+    }
+  },
+  {
+    "id": "127.0.0.1:43473-0de057",
+    "slots": 2,
+    "hardware": {
+      "cpuCores": 8,
+      "physicalMemory": 15169069056,
+      "freeMemory": 161480704,
+      "managedMemory": 241591914
+    },
+    "memoryConfiguration": {
+      "frameworkHeap": 134217728,
+      "taskHeap": 26843542,
+      "frameworkOffHeap": 134217728,
+      "taskOffHeap": 0,
+      "networkMemory": 67108864,
+      "managedMemory": 241591914,
+      "jvmMetaspace": 268435456,
+      "jvmOverhead": 201326592,
+      "totalFlinkMemory": 603979776,
+      "totalProcessMemory": 1073741824
+    }
+  }
+]
+
+--- [Evidence 4] Rust-Flink GET /v1/jobmanager/config (memory/port/rocksdb) ---
+[
+  {
+    "key": "rest.port",
+    "value": "18083"
+  },
+  {
+    "key": "jobmanager.memory.process.size",
+    "value": "805306368"
+  }
+]
+
+--- [Evidence 5] Rust-Flink GET /v1/taskmanagers ---
+[
+  {
+    "blocked": false,
+    "dataPort": -1,
+    "freeResource": {
+      "cpuCores": 8.0,
+      "managedMemory": 327,
+      "networkMemory": 81,
+      "taskHeapMemory": 245,
+      "taskOffHeapMemory": 0
+    },
+    "freeSlots": 2,
+    "hardware": {
+      "cpuCores": 8,
+      "freeMemory": 858993460,
+      "managedMemory": 343597384,
+      "physicalMemory": 1073741824
+    },
+    "id": "tm-1",
+    "jmxPort": -1,
+    "memoryConfiguration": {
+      "frameworkHeap": 85899346,
+      "frameworkOffHeap": 85899346,
+      "jvmMetaspace": 107374182,
+      "jvmOverhead": 107374182,
+      "managedMemory": 343597384,
+      "networkMemory": 85899346,
+      "taskHeap": 257698038,
+      "taskOffHeap": 0,
+      "totalFlinkMemory": 858993460,
+      "totalProcessMemory": 1073741824
+    },
+    "path": "tcp://127.0.0.1:41491/taskexecutor",
+    "slotsNumber": 2,
+    "timeSinceLastHeartbeat": 1798539271083,
+    "totalResource": {
+      "cpuCores": 8.0,
+      "managedMemory": 327,
+      "networkMemory": 81,
+      "taskHeapMemory": 245,
+      "taskOffHeapMemory": 0
+    }
+  },
+  {
+    "blocked": false,
+    "dataPort": -1,
+    "freeResource": {
+      "cpuCores": 8.0,
+      "managedMemory": 327,
+      "networkMemory": 81,
+      "taskHeapMemory": 245,
+      "taskOffHeapMemory": 0
+    },
+    "freeSlots": 2,
+    "hardware": {
+      "cpuCores": 8,
+      "freeMemory": 858993460,
+      "managedMemory": 343597384,
+      "physicalMemory": 1073741824
+    },
+    "id": "tm-2",
+    "jmxPort": -1,
+    "memoryConfiguration": {
+      "frameworkHeap": 85899346,
+      "frameworkOffHeap": 85899346,
+      "jvmMetaspace": 107374182,
+      "jvmOverhead": 107374182,
+      "managedMemory": 343597384,
+      "networkMemory": 85899346,
+      "taskHeap": 257698038,
+      "taskOffHeap": 0,
+      "totalFlinkMemory": 858993460,
+      "totalProcessMemory": 1073741824
+    },
+    "path": "tcp://127.0.0.1:38773/taskexecutor",
+    "slotsNumber": 2,
+    "timeSinceLastHeartbeat": 1798539271083,
+    "totalResource": {
+      "cpuCores": 8.0,
+      "managedMemory": 327,
+      "networkMemory": 81,
+      "taskHeapMemory": 245,
+      "taskOffHeapMemory": 0
+    }
+  }
+]
+
+--- [Evidence 6] Rust-Flink D4b JvmOperatorWorkerMain /proc/<pid>/cmdline (-Xms/-Xmx) ---
+[
+  {
+    "pid": 509496,
+    "flags": [
+      "-Xms64m",
+      "-Xmx245m",
+      "--socket",
+      "/tmp/flink-jvm-181c4e0d8cc6e9cc.sock"
+    ],
+    "cmdline_excerpt": "/workspace/rust-flink/tools/jdk/bin/java -Xms64m -Xmx245m -cp /workspace/rust-flink/tools/flink-jvm-bridge/flink-jvm-bridge.jar:/workspace/rust-flink/tools/flink-2.0.0/lib/* org.apache.flink.rustbridge.JvmOperatorWorkerMain --socket /tmp/flink-jvm-181c4e0d8cc6e9cc.sock",
+    "rss_mib": 100.72,
+    "hwm_mib": 100.72
+  },
+  {
+    "pid": 509536,
+    "flags": [
+      "-Xms64m",
+      "-Xmx245m",
+      "--socket",
+      "/tmp/flink-jvm-7efd47f8aebbef37.sock"
+    ],
+    "cmdline_excerpt": "/workspace/rust-flink/tools/jdk/bin/java -Xms64m -Xmx245m -cp /workspace/rust-flink/tools/flink-jvm-bridge/flink-jvm-bridge.jar:/workspace/rust-flink/tools/flink-2.0.0/lib/* org.apache.flink.rustbridge.JvmOperatorWorkerMain --socket /tmp/flink-jvm-7efd47f8aebbef37.sock",
+    "rss_mib": 101.36,
+    "hwm_mib": 101.36
+  }
+]
+
+--- [Part A Complete Results: Java Flink 2.0.0] ---
+{
+  "cold_start_ms": 6872.95,
+  "D1_word_count": {
+    "job_id": "b853fdaf9782a2b86df91ef0ce81f046",
+    "state": "FINISHED",
+    "records": 100000,
+    "keys": 1024,
+    "e2e_ms": 3593.48,
+    "flink_duration_ms": 894,
+    "throughput_e2e_rps": 27828.18,
+    "output_rows": 1024,
+    "sha256": "1730f883029ada88d21557c986cf957a4a3dd39d240d79f63f98d7b3ac2ae0b3",
+    "mem": {
+      "jm_rss_mib": 348.3,
+      "jm_hwm_mib": 348.3,
+      "tm_rss_mib": [
+        333.28,
+        289.31
+      ],
+      "tm_hwm_mib": [
+        341.2,
+        297.2
+      ],
+      "total_hwm_mib": 986.7,
+      "total_rss_mib": 970.89
+    }
+  },
+  "D2_keyed_window": {
+    "job_id": "42f6fe54d040de099c2fee7015b63c56",
+    "state": "FINISHED",
+    "records": 100000,
+    "keys": 512,
+    "e2e_ms": 3087.48,
+    "flink_duration_ms": 284,
+    "throughput_e2e_rps": 32388.87,
+    "output_rows": 50176,
+    "sha256": "00f9b2a7e4667631fa45ad47182582200778b1a67a19be7c3067fe73a940f389",
+    "mem": {
+      "jm_rss_mib": 351.55,
+      "jm_hwm_mib": 361.18,
+      "tm_rss_mib": [
+        369.66,
+        289.52
+      ],
+      "tm_hwm_mib": [
+        369.66,
+        297.2
+      ],
+      "total_hwm_mib": 1028.04,
+      "total_rss_mib": 1010.73
+    }
+  },
+  "D3_rocksdb_state": {
+    "job_id": "dd67164656024bcce954289d4ffe850b",
+    "state": "FINISHED",
+    "records": 40000,
+    "keys": 4096,
+    "value_size_bytes": 1024,
+    "e2e_ms": 3075.35,
+    "flink_duration_ms": 430,
+    "throughput_e2e_rps": 13006.65,
+    "output_rows": 4096,
+    "sha256": "c68a992da5788f20d94e58079e789de0d80f159616c448938f57d6698417a8a4",
+    "mem": {
+      "jm_rss_mib": 361.19,
+      "jm_hwm_mib": 369.93,
+      "tm_rss_mib": [
+        403.18,
+        289.59
+      ],
+      "tm_hwm_mib": [
+        432.32,
+        297.2
+      ],
+      "total_hwm_mib": 1099.45,
+      "total_rss_mib": 1053.96
+    },
+    "ckpt_completed": 2,
+    "ckpt_state_size_bytes": 441390,
+    "ckpt_duration_ms": 20,
+    "ckpt_disk_bytes": 0
+  },
+  "D4a_jar_native_pushdown": {
+    "job_id": "6d040c69f8b1bf8bd61b1063d866a678",
+    "state": "FINISHED",
+    "records": 1000,
+    "e2e_ms": 3183.12,
+    "flink_duration_ms": 152,
+    "throughput_e2e_rps": 314.16,
+    "mem": {
+      "jm_rss_mib": 375.84,
+      "jm_hwm_mib": 375.84,
+      "tm_rss_mib": [
+        397.98,
+        289.8
+      ],
+      "tm_hwm_mib": [
+        432.32,
+        297.2
+      ],
+      "total_hwm_mib": 1105.36,
+      "total_rss_mib": 1063.62
+    }
+  },
+  "D4b_jar_jvm_worker": {
+    "job_id": "38f440b9b5c6ccc1abbf3e9be34f9228",
+    "state": "FINISHED",
+    "records": 400,
+    "e2e_ms": 3166.4,
+    "flink_duration_ms": 138,
+    "throughput_e2e_rps": 126.33,
+    "output_rows": 400,
+    "sha256": "0543ca5e751421666fac55fad523af64053185ed44dd17bc429075cd243f9a23",
+    "mem": {
+      "jm_rss_mib": 387.07,
+      "jm_hwm_mib": 394.18,
+      "tm_rss_mib": [
+        418.12,
+        289.81
+      ],
+      "tm_hwm_mib": [
+        432.32,
+        297.2
+      ],
+      "total_hwm_mib": 1123.7,
+      "total_rss_mib": 1095.0
+    }
+  }
+}
+
+--- [Part A Complete Results: Rust-Flink --release] ---
+{
+  "cold_start_ms": 322.06,
+  "D1_word_count": {
+    "job_id": "6ddf205504bc41c8aa083e0a3674ac57",
+    "state": "FINISHED",
+    "records": 100000,
+    "keys": 1024,
+    "e2e_ms": 106.97,
+    "throughput_e2e_rps": 934841.54,
+    "shuffle_bytes_sent": 1370096,
+    "shuffle_bytes_received": 1370096,
+    "output_rows": 1024,
+    "sha256": "1730f883029ada88d21557c986cf957a4a3dd39d240d79f63f98d7b3ac2ae0b3",
+    "sha_match_java": true,
+    "mem": {
+      "jm_rss_mib": 9.16,
+      "jm_hwm_mib": 9.16,
+      "tm_rss_mib": [
+        8.19,
+        8.13
+      ],
+      "tm_hwm_mib": [
+        8.19,
+        8.13
+      ],
+      "total_hwm_mib": 25.48,
+      "total_rss_mib": 25.48
+    }
+  },
+  "D2_keyed_window": {
+    "job_id": "9bdbaeb58d7c47d69127c259e07a812e",
+    "state": "FINISHED",
+    "records": 100000,
+    "keys": 512,
+    "e2e_ms": 165.63,
+    "throughput_e2e_rps": 603755.36,
+    "shuffle_bytes_sent": 1432900,
+    "shuffle_bytes_received": 1432900,
+    "output_rows": 50176,
+    "sha256": "00f9b2a7e4667631fa45ad47182582200778b1a67a19be7c3067fe73a940f389",
+    "sha_match_java": true,
+    "mem": {
+      "jm_rss_mib": 13.51,
+      "jm_hwm_mib": 15.18,
+      "tm_rss_mib": [
+        15.23,
+        14.81
+      ],
+      "tm_hwm_mib": [
+        15.78,
+        15.32
+      ],
+      "total_hwm_mib": 46.28,
+      "total_rss_mib": 43.55
+    }
+  },
+  "D3_rocksdb_state": {
+    "job_id": "c1fd1eb945334b73adaf75ad608117ff",
+    "state": "FINISHED",
+    "records": 40000,
+    "keys": 4096,
+    "value_size_bytes": 1024,
+    "e2e_ms": 209.4,
+    "throughput_e2e_rps": 191021.97,
+    "shuffle_bytes_sent": 539644,
+    "output_rows": 4096,
+    "sha256": "c68a992da5788f20d94e58079e789de0d80f159616c448938f57d6698417a8a4",
+    "sha_match_java": true,
+    "mem": {
+      "jm_rss_mib": 15.91,
+      "jm_hwm_mib": 33.19,
+      "tm_rss_mib": [
+        20.79,
+        20.46
+      ],
+      "tm_hwm_mib": [
+        22.64,
+        22.21
+      ],
+      "total_hwm_mib": 78.04,
+      "total_rss_mib": 57.16
+    },
+    "ckpt_completed": 4,
+    "ckpt_id": 4,
+    "ckpt_state_size_bytes": 4419084,
+    "ckpt_metadata_bytes": 4419401,
+    "ckpt_metadata_mib": 4.21,
+    "ckpt_duration_ms": 20,
+    "restore_job_id": "13a7b103cbb74b07a981cd455818e40d",
+    "restore_e2e_ms": 94.69,
+    "restore_0loss_0dup": true,
+    "restored_ckpt_id": 4
+  },
+  "D4a_jar_native_pushdown": {
+    "job_id": "8046bed994a04734936c105053b892d6",
+    "state": "FINISHED",
+    "records": 1000,
+    "e2e_ms": 688.06,
+    "throughput_e2e_rps": 1453.36,
+    "jvm_worker_seen_count": 0,
+    "mem": {
+      "jm_rss_mib": 27.49,
+      "jm_hwm_mib": 36.21,
+      "tm_rss_mib": [
+        21.8,
+        21.48
+      ],
+      "tm_hwm_mib": [
+        22.64,
+        22.21
+      ],
+      "total_hwm_mib": 81.06,
+      "total_rss_mib": 70.77
+    }
+  },
+  "D4b_jar_jvm_worker": {
+    "job_id": "db0748f7344343a18050c67cecc8cd41",
+    "state": "FINISHED",
+    "records": 400,
+    "e2e_ms": 1826.26,
+    "throughput_e2e_rps": 219.03,
+    "output_rows": 400,
+    "sha256": "2d498abb87733814be644a724d1720f721a07d78ebadb7bcb767911b64518d56",
+    "sha_match_java": false,
+    "mem": {
+      "jm_rss_mib": 27.95,
+      "jm_hwm_mib": 36.21,
+      "tm_rss_mib": [
+        21.8,
+        21.48
+      ],
+      "tm_hwm_mib": [
+        22.64,
+        22.21
+      ],
+      "total_hwm_mib": 81.06,
+      "total_rss_mib": 71.23
+    },
+    "jvm_workers": [
+      {
+        "pid": 509496,
+        "flags": [
+          "-Xms64m",
+          "-Xmx245m",
+          "--socket",
+          "/tmp/flink-jvm-181c4e0d8cc6e9cc.sock"
+        ],
+        "cmdline_excerpt": "/workspace/rust-flink/tools/jdk/bin/java -Xms64m -Xmx245m -cp /workspace/rust-flink/tools/flink-jvm-bridge/flink-jvm-bridge.jar:/workspace/rust-flink/tools/flink-2.0.0/lib/* org.apache.flink.rustbridge.JvmOperatorWorkerMain --socket /tmp/flink-jvm-181c4e0d8cc6e9cc.sock",
+        "rss_mib": 100.72,
+        "hwm_mib": 100.72
+      },
+      {
+        "pid": 509536,
+        "flags": [
+          "-Xms64m",
+          "-Xmx245m",
+          "--socket",
+          "/tmp/flink-jvm-7efd47f8aebbef37.sock"
+        ],
+        "cmdline_excerpt": "/workspace/rust-flink/tools/jdk/bin/java -Xms64m -Xmx245m -cp /workspace/rust-flink/tools/flink-jvm-bridge/flink-jvm-bridge.jar:/workspace/rust-flink/tools/flink-2.0.0/lib/* org.apache.flink.rustbridge.JvmOperatorWorkerMain --socket /tmp/flink-jvm-7efd47f8aebbef37.sock",
+        "rss_mib": 101.36,
+        "hwm_mib": 101.36
+      }
+    ],
+    "jvm_workers_total_hwm_mib": 202.08,
+    "total_with_workers_hwm_mib": 283.14
+  }
+}

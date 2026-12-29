@@ -1,0 +1,114 @@
+=== M16 TRACK 3 RAW E2E & CDP AUDIT LOG ===
+{
+  "timestamp_pst": "2026-12-28 20:51:30 PST",
+  "uploaded_jars": {
+    "jar1_native": "b513873248f7465b81650e92852497aa",
+    "jar2_jvm_worker": "845473e053ba4a47955d9e0bfb384adf"
+  },
+  "webui_jobs": {
+    "jar1_jid": "0baa8f7a0f39456781d52ff198488eae",
+    "jar1_worker_seen": 0,
+    "jar2_jid": "151ac093532b4e17bd21cef00018c538"
+  },
+  "cdp_audits": [
+    {
+      "page": "01_submit_jars_uploaded",
+      "total_http": 22,
+      "http_2xx_3xx": 22,
+      "http_errors": [],
+      "load_failures": [],
+      "console_errors": [],
+      "runtime_exceptions": []
+    },
+    {
+      "page": "02_jar_show_plan",
+      "total_http": 3,
+      "http_2xx_3xx": 3,
+      "http_errors": [],
+      "load_failures": [],
+      "console_errors": [],
+      "runtime_exceptions": []
+    },
+    {
+      "page": "03_native_pushdown_job",
+      "total_http": 14,
+      "http_2xx_3xx": 14,
+      "http_errors": [],
+      "load_failures": [],
+      "console_errors": [],
+      "runtime_exceptions": []
+    },
+    {
+      "page": "04_jvm_worker_job_dag",
+      "total_http": 7,
+      "http_2xx_3xx": 7,
+      "http_errors": [],
+      "load_failures": [],
+      "console_errors": [],
+      "runtime_exceptions": []
+    },
+    {
+      "page": "05_jvm_worker_checkpoints",
+      "total_http": 6,
+      "http_2xx_3xx": 6,
+      "http_errors": [],
+      "load_failures": [],
+      "console_errors": [],
+      "runtime_exceptions": []
+    },
+    {
+      "page": "06_overview_clusters",
+      "total_http": 3,
+      "http_2xx_3xx": 3,
+      "http_errors": [],
+      "load_failures": [],
+      "console_errors": [],
+      "runtime_exceptions": []
+    }
+  ],
+  "total_http_requests": 55,
+  "total_http_4xx_5xx": 0,
+  "total_load_failures": 0,
+  "total_console_errors": 0,
+  "total_runtime_exceptions": 0
+}
+
+=== CLI / WORKER / NEGATIVE TEST SUMMARY ===
+$ # 1. Compile two real Java Flink 2.0.0 user JARs with JDK 17 javac + jar
+$ tools/jdk/bin/javac --release 17 -cp 'tools/flink-2.0.0/lib/*' -d classes_native NativePushdownJob.java
+$ tools/jdk/bin/jar cfe m16_native_pushdown.jar org.rustflink.m16.NativePushdownJob -C classes_native .
+$ tools/jdk/bin/javac --release 17 -cp 'tools/flink-2.0.0/lib/*' -d classes_jvm StatefulJvmWorkerJob.java
+$ tools/jdk/bin/jar cfe m16_stateful_jvm_worker.jar org.rustflink.m16.StatefulJvmWorkerJob -C classes_jvm .
+  -> m16_native_pushdown.jar      (Main-Class: org.rustflink.m16.NativePushdownJob)   [m16.execution_mode = rust_native]
+  -> m16_stateful_jvm_worker.jar  (Main-Class: org.rustflink.m16.StatefulJvmWorkerJob)[m16.execution_mode = jvm_worker]
+
+$ # 2. JAR 1 (rust_native pushdown) via CLI flink run — ZERO JVM Worker proof
+$ flink -m 127.0.0.1:18086 run /tmp/m16-data/jars/m16_native_pushdown.jar cli
+  REST endpoint: 127.0.0.1:18086
+  Submitted job daf109c4d73446f9bf367182703814c4 (RUNNING)
+  Job daf109c4d73446f9bf367182703814c4 is FINISHED
+  [ps aux monitor] JvmOperatorWorkerMain spawned = 0 (ZERO extra JVM memory)
+
+$ # 3. JAR 2 (jvm_worker stateful + UDS + 2 Savepoints/Checkpoints) via CLI flink run
+$ flink -m 127.0.0.1:18086 run -d /tmp/m16-data/jars/m16_stateful_jvm_worker.jar /tmp/m16-data/output 400 verify
+  REST endpoint: 127.0.0.1:18086
+  Submitted job 834ca9e1ef774b2a8d69e00d2eaf8689 (RUNNING)
+  [UDS Worker 0] pid=4074279 socket=/tmp/flink-jvm-c1724e7ae9a75f81.sock task=jvm-stateful-running-sum  (VmRSS=102,616 kB)
+  [UDS Worker 1] pid=4074307 socket=/tmp/flink-jvm-0e6db22cde8d5753.sock task=jvm-stateful-running-sum  (VmRSS=90,392 kB)
+  [Checkpoint]   pid=4074279 subtask=0 chk_id=1 chk_ts=1798519716852 processed=76
+  [Checkpoint]   pid=4074307 subtask=1 chk_id=1 chk_ts=1798519716852 processed=0
+  [Checkpoint]   pid=4074279 subtask=0 chk_id=2 chk_ts=1798519717850 processed=166
+  [Checkpoint]   pid=4074307 subtask=1 chk_id=2 chk_ts=1798519717850 processed=0
+  [Verification] records=400 | final ValueState per key={1:100, 2:200, 3:300, 4:400} | sum=50500 | OK
+  [Post-Finish]  JvmOperatorWorkerMain leftover processes = 0 (cleanly reaped)
+
+$ # 4. Negative Test: Corrupted JAR -> HTTP 400 & CLI Error (Cluster stays HTTP 200 healthy)
+$ curl -X POST -F 'jarfile=@corrupted_bad.jar' http://127.0.0.1:18086/jars/upload
+  {"errors":["Invalid JAR/ZIP or JobGraph: Invalid JobGraph submission: expected value at line 1 column 1"]}
+  HTTP_STATUS:400
+$ flink -m 127.0.0.1:18086 run /tmp/m16-data/jars/corrupted_bad.jar   # exit_code=1
+  flink: Config: JAR extractor failed (exit status: 1): JAR graph extraction failed: java.io.IOException: Cannot read JAR/ZIP /tmp/m16-data/jars/corrupted_bad.jar: zip END header not found
+  	at org.apache.flink.rustbridge.JarGraphExtractorMain.readManifest(JarGraphExtractorMain.java:135)
+  	at org.apache.flink.rustbridge.JarGraphExtractorMain.extract(JarGraphExtractorMain.java:67)
+  	at org.apache.flink.rustbridge.JarGraphExtractorMain.main(JarGraphExtractorMain.java:38)
+  [Cluster Health] GET /overview -> HTTP 200 (taskmanagers=2, slots-available=8/8)

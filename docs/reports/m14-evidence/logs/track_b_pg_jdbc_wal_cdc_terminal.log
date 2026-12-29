@@ -1,0 +1,46 @@
+=== M14 Track B — Phase 2: Real PostgreSQL 17.12 (JDBC v3 + WAL Logical Replication CDC) ===
+Timestamp: 2026-12-28 07:12:44 PST
+
+$ /usr/lib/postgresql/17/bin/postgres --version
+postgres (PostgreSQL) 17.12 (Debian 17.12-0+deb13u1)
+
+$ psql -h 127.0.0.1 -p 15432 -U postgres -d postgres -c 'SHOW wal_level; SHOW shared_buffers; SHOW max_connections; SHOW work_mem;'
+wal_level=logical, shared_buffers=32MB, max_connections=20, work_mem=4MB, max_replication_slots=4, max_wal_senders=4
+
+$ ss -tlnp | grep 15432
+LISTEN 0      40         127.0.0.1:15432      0.0.0.0:*    users:(("postgres",pid=3379462,fd=6))                                        
+
+$ M14_REAL_PG_ADDR=127.0.0.1:15432 cargo +1.85.1 test -p flink-connectors --target-dir /tmp/flink-m14-conn-target real_pg -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (/tmp/flink-m14-conn-target/debug/deps/flink_connectors-f058679db0003cbe)
+
+running 6 tests
+test jdbc::real_pg_tests::pg_v3_ready_status_and_diagnostics ... ok
+test jdbc::real_pg_tests::pg_v3_description_and_typed_data_row ... ok
+test jdbc::real_pg_tests::pg_v3_startup_and_authentication ... ok
+test jdbc::real_pg_tests::pg_v3_field_values_and_sql_literals ... ok
+test jdbc::real_pg_tests::jdbc_writer_batch_and_reader_snapshot_in_memory ... ok
+Connected to PostgreSQL 17.12 (Debian 17.12-0+deb13u1) at 127.0.0.1:15432
+test jdbc::real_pg_tests::test_real_postgres_jdbc_source_sink_and_transactions ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 118 filtered out; finished in 0.04s
+
+
+$ M14_REAL_PG_ADDR=127.0.0.1:15432 cargo +1.85.1 test -p flink-connectors --target-dir /tmp/flink-m14-conn-target pg_logical_cdc -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running unittests src/lib.rs (/tmp/flink-m14-conn-target/debug/deps/flink_connectors-f058679db0003cbe)
+
+running 7 tests
+test cdc::pg_logical_cdc::tests::postgres_lsn_round_trip ... ok
+test cdc::pg_logical_cdc::tests::pgoutput_rejects_malformed_frames ... ok
+test cdc::pg_logical_cdc::tests::idle_and_requested_feedback_only_confirm_saved_wal ... ok
+test cdc::pg_logical_cdc::tests::pgoutput_key_only_update_delete_and_nulls ... ok
+test cdc::pg_logical_cdc::tests::wal_headers_and_standby_status ... ok
+test cdc::pg_logical_cdc::tests::pgoutput_transaction_and_typed_tuples ... ok
+PostgreSQL 17.12 (Debian 17.12-0+deb13u1), PostgresSystemInfo { systemid: 7724367368863899863, timeline: 1, xlogpos: 23157608 }
+xid 784 delivered 4 images, checkpoint 0/161B4D8
+xid 785 delivered 3 images, checkpoint 0/161B608
+test cdc::pg_logical_cdc::tests::test_real_postgres_wal_logical_cdc_snapshot_incremental_and_restore ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 117 filtered out; finished in 0.05s
+

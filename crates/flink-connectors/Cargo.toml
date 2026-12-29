@@ -1,0 +1,19 @@
+[package]
+name = "flink-connectors"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+async-trait = { workspace = true }
+rh-common-error = { path = "../rh-common-error" }
+flink-core = { path = "../flink-core" }
+flink-filesystems = { path = "../flink-filesystems" }
+flink-formats = { path = "../flink-formats" }
+tokio = { workspace = true, features = ["net", "io-util"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+flink-table-common = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }

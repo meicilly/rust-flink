@@ -1,0 +1,12 @@
+[package]
+name = "flink-runtime-web"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+rh-common-error = { path = "../rh-common-error" }
+flink-core = { path = "../flink-core" }
+flink-runtime-control = { path = "../flink-runtime-control" }
+tokio = { workspace = true, features = ["net", "io-util"] }
+serde = { workspace = true }
+serde_json = { workspace = true }

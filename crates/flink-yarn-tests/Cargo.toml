@@ -1,0 +1,21 @@
+[package]
+name = "flink-yarn-tests"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+flink-core.workspace = true
+rh-common-config.workspace = true
+rh-common-error.workspace = true
+flink-yarn.workspace = true
+flink-filesystems.workspace = true
+flink-test-utils.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+bytes.workspace = true
+rustls.workspace = true
+tokio-rustls.workspace = true
+rustls-pemfile.workspace = true

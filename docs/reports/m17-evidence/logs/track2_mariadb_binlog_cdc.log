@@ -1,0 +1,43 @@
+=== M17 Track 2 — Step 3: Real MariaDB 11.8.9 (MySQL Binary Protocol + Binlog v4 ROW CDC) ===
+Timestamp: 2026-12-28 22:31:50 PST
+
+$ /usr/sbin/mariadbd --version
+/usr/sbin/mariadbd  Ver 11.8.9-MariaDB-0+deb13u1 from Debian for debian-linux-gnu on x86_64 (-- Please help get to 10k stars at https://github.com/MariaDB/Server)
+
+$ ps -p 9277 -o pid,rss,vsz,comm
+    PID   RSS    VSZ COMMAND
+   9277 119140 8591225384 mariadbd
+$ tr '\0' ' ' < /proc/9277/cmdline
+/usr/sbin/mariadbd --no-defaults --datadir=/tmp/m17-data/track2/mariadb/data --tmpdir=/tmp/m17-data/track2/mariadb/tmp --socket=/tmp/m17-data/track2/mariadb/mysql.sock --pid-file=/tmp/m17-data/track2/mariadb/mysql.pid --bind-address=127.0.0.1 --port=13306 --server-id=13306 --log-bin=/tmp/m17-data/track2/mariadb/data/mysql-bin --binlog-format=ROW --binlog-row-image=FULL --innodb-buffer-pool-size=64M --max-connections=20 --performance-schema=OFF --log-error=/tmp/m17-data/track2/mariadb/mysql.log 
+
+$ mariadb -h 127.0.0.1 -P 13306 -u root -e "SELECT @@version, @@log_bin, @@binlog_format, @@binlog_row_image, @@binlog_checksum, @@innodb_buffer_pool_size, @@max_connections, @@performance_schema;"
+WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.
+@@version	@@log_bin	@@binlog_format	@@binlog_row_image	@@binlog_checksum	@@innodb_buffer_pool_size	@@max_connections	@@performance_schema
+11.8.9-MariaDB-0+deb13u1 from Debian-log	1	ROW	FULL	CRC32	67108864	20	0
+
+$ ss -tlnp | grep 13306
+LISTEN 0      54         127.0.0.1:13306      0.0.0.0:*    users:(("mariadbd",pid=9277,fd=27))      
+
+$ M14_REAL_MYSQL_ADDR=127.0.0.1:13306 /home/box/.cargo/bin/cargo +1.85.1-x86_64-unknown-linux-gnu test --target-dir /tmp/flink-m17-target -p flink-connectors mysql_binlog_cdc -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (/tmp/flink-m17-target/debug/deps/flink_connectors-f058679db0003cbe)
+
+running 8 tests
+test cdc::mysql_binlog_cdc::tests::packet_framing_and_partial_read_timeout ... ok
+test cdc::mysql_binlog_cdc::tests::column_definitions_and_text_rows ... ok
+test cdc::mysql_binlog_cdc::tests::format_description_crc32_and_rotate ... ok
+test cdc::mysql_binlog_cdc::tests::handshake_v10_response_and_native_password ... ok
+test cdc::mysql_binlog_cdc::tests::binary_columns_decimal_bit_and_long_char ... ok
+test cdc::mysql_binlog_cdc::tests::v1_rows_filtering_and_zero_end_positions ... ok
+test cdc::mysql_binlog_cdc::tests::table_map_write_update_delete_v2_and_xid ... ok
+MySQL protocol v10, server 11.8.9-MariaDB-0+deb13u1 from Debian-log
+2 snapshot rows at BinlogOffset { file: "mysql-bin.000001", position: 1512, gtid_set: None }
+Row image positions [2079, 2369, 2369, 2598], committed at BinlogOffset { file: "mysql-bin.000001", position: 2629, gtid_set: None }
+Row image positions [2914], committed at BinlogOffset { file: "mysql-bin.000001", position: 2945, gtid_set: None }
+Row image positions [3524, 3524], committed at BinlogOffset { file: "mysql-bin.000001", position: 3555, gtid_set: None }
+Row image positions [4436], committed at BinlogOffset { file: "mysql-bin.000001", position: 4467, gtid_set: None }
+Row image positions [4436], committed at BinlogOffset { file: "mysql-bin.000001", position: 4467, gtid_set: None }
+test cdc::mysql_binlog_cdc::tests::test_real_mysql_binlog_row_cdc_snapshot_incremental_and_restore ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 124 filtered out; finished in 0.27s
+

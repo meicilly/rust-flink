@@ -1,0 +1,16 @@
+[package]
+name = "flink-state"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+bytes.workspace = true
+flink-core.workspace = true
+flink-network.workspace = true
+parking_lot.workspace = true
+rh-common-error.workspace = true
+rh-common-fs.workspace = true
+tokio.workspace = true
+flink-filesystems.workspace = true
